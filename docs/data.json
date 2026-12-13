@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-13T14:59:47.521Z",
+ "lastCheck": "2026-12-13T15:02:37.009Z",
  "warnings": [],
  "regions": [
   "고창",
@@ -60,6 +60,16 @@
   "어르신"
  ],
  "items": [
+  {
+   "key": "jeongeup-ofr:51232",
+   "source": "jeongeup_notice",
+   "title": "2027년 목재문화체험장 프로그램 운영 강사 모집 재공고",
+   "link": "http://eminwon.jeongeup.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=51232",
+   "firstSeen": "2026-12-13T15:02:37.009Z",
+   "deadline": "2026-12-16",
+   "closed": false,
+   "deadlineChecked": true
+  },
   {
    "key": "jeongeup-ofr:51217",
    "source": "jeongeup_notice",
