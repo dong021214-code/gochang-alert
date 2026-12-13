@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="고창 공고">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" href="icon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>고창 강사 공고 알림</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>고창 강사 공고</h1>
+      <div id="lastCheck" class="muted">불러오는 중…</div>
+    </div>
+    <button id="btnReload" class="primary">새로고침</button>
+  </header>
+
+  <div id="warnings"></div>
+
+  <nav id="tabs" class="tabs"></nav>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="제목 검색">
+  </div>
+  <div class="toolbar sub">
+    <label class="check"><input id="hideClosed" type="checkbox"> 마감 지난 공고 숨기기</label>
+    <button id="btnReadAll" class="link">모두 읽음</button>
+  </div>
+
+  <main id="list"></main>
+  <div id="empty" class="empty" hidden>표시할 공고가 없어요.</div>
+
+  <footer class="muted">
+    3시간마다 자동으로 확인해요 · 키워드: <span id="keywords"></span><br>
+    아이폰: 사파리 공유 버튼 → <b>홈 화면에 추가</b>하면 앱처럼 쓸 수 있어요.
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

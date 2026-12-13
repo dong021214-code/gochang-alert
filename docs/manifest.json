@@ -1,0 +1,9 @@
+{
+  "name": "고창 강사 공고 알림",
+  "short_name": "고창 공고",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fb",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "icon.png", "sizes": "256x256", "type": "image/png" }]
+}

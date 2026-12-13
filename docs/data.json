@@ -1,0 +1,99 @@
+{
+ "lastCheck": "2026-12-13T13:14:16.812Z",
+ "warnings": [],
+ "sources": [
+  {
+   "id": "bokun",
+   "name": "노인복지관"
+  },
+  {
+   "id": "gochang_job",
+   "name": "군청 채용"
+  },
+  {
+   "id": "gochang_notice",
+   "name": "군청 고시"
+  },
+  {
+   "id": "gochang_board",
+   "name": "군청 공지"
+  },
+  {
+   "id": "health",
+   "name": "보건소"
+  },
+  {
+   "id": "daangn",
+   "name": "당근알바"
+  }
+ ],
+ "keywords": [
+  "강사",
+  "지도자",
+  "실버",
+  "시니어",
+  "어르신"
+ ],
+ "items": [
+  {
+   "key": "gochang:839606",
+   "source": "gochang_job",
+   "title": "2027년 고창시니어클럽 사회복지사(계약직) 채용",
+   "link": "https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000083&menuCd=DOM_000000104003005002&dataSid=839606",
+   "firstSeen": "2026-12-13T13:14:16.812Z",
+   "deadline": "2026-12-17",
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "gochang:838125",
+   "source": "gochang_job",
+   "title": "2027년 고창시니어클럽 노인일자리 및 사회활동지원사업 일자리담당자 안전전담인력 채용공고",
+   "link": "https://www.gochang.go.kr/board/view.gochang?boardId=BBS_0000083&menuCd=DOM_000000104003005002&dataSid=838125",
+   "firstSeen": "2026-12-13T13:14:16.812Z",
+   "deadline": "2026-11-26",
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "daangn:cj6e77bsrd3r",
+   "source": "daangn",
+   "title": "운전학원 강사",
+   "link": "https://jobs.daangn.com/job-posts/%EC%9A%B4%EC%A0%84%ED%95%99%EC%9B%90-%EA%B0%95%EC%82%AC-cj6e77bsrd3r",
+   "firstSeen": "2026-12-13T13:14:16.812Z",
+   "deadline": "2026-12-14",
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "daangn:1weyfgobuu3v",
+   "source": "daangn",
+   "title": "[행복실버케어&우리들요양원] 주간간호사, 요양보호사채용",
+   "link": "https://jobs.daangn.com/job-posts/%ED%96%89%EB%B3%B5%EC%8B%A4%EB%B2%84%EC%BC%80%EC%96%B4-%EC%9A%B0%EB%A6%AC%EB%93%A4%EC%9A%94%EC%96%91%EC%9B%90-%EC%A3%BC%EA%B0%84%EA%B0%84%ED%98%B8%EC%82%AC-%EC%9A%94%EC%96%91%EB%B3%B4%ED%98%B8%EC%82%AC%EC%B1%84%EC%9A%A9-1weyfgobuu3v",
+   "firstSeen": "2026-12-13T13:14:16.812Z",
+   "deadline": "2026-12-07",
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "bokun:163",
+   "source": "bokun",
+   "title": "2027년도 고창군노인복지관/은빛복지관 노년사회화교육 프로그램 강사 채용 공고",
+   "link": "http://bokun.or.kr/bbs/board.php?bo_table=sub04_01&wr_id=163",
+   "firstSeen": "2026-12-13T13:14:16.812Z",
+   "deadline": "2026-12-15",
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "bokun:162",
+   "source": "bokun",
+   "title": "고창군종합사회복지관 2027년 프로그램 강사 채용 공고",
+   "link": "http://bokun.or.kr/bbs/board.php?bo_table=sub04_01&wr_id=162",
+   "firstSeen": "2026-12-13T13:14:16.812Z",
+   "deadline": "2026-12-15",
+   "closed": false,
+   "deadlineChecked": true
+  }
+ ]
+}

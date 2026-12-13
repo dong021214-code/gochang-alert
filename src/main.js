@@ -1,0 +1,266 @@
+'use strict';
+
+const { app, BrowserWindow, Tray, Menu, Notification, ipcMain, shell, nativeImage } = require('electron');
+const path = require('path');
+const fs = require('fs');
+const { SOURCES, fetchAll, fetchDeadline, matchesKeywords, sleep } = require('./scraper');
+
+const APP_NAME = '고창 강사 공고 알림';
+const DEFAULT_SETTINGS = {
+  keywords: ['강사', '지도자', '실버', '시니어', '어르신'],
+  intervalHours: 3,
+  autoStart: true,
+};
+
+let win = null;
+let tray = null;
+let quitting = false;
+let checking = false;
+let data = null;
+const ICON = path.join(__dirname, '..', 'build', 'icon.png');
+
+// ---------- 저장 ----------
+const dataFile = () => path.join(app.getPath('userData'), 'data.json');
+
+function loadData() {
+  try {
+    const d = JSON.parse(fs.readFileSync(dataFile(), 'utf8'));
+    d.settings = { ...DEFAULT_SETTINGS, ...(d.settings || {}) };
+    d.items = d.items || {};
+    d.warnings = d.warnings || [];
+    return d;
+  } catch {
+    return { settings: { ...DEFAULT_SETTINGS }, items: {}, lastCheck: null, warnings: [], initialized: false };
+  }
+}
+
+function saveData() {
+  const f = dataFile();
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f + '.tmp', JSON.stringify(data, null, 2), 'utf8');
+  fs.renameSync(f + '.tmp', f);
+}
+
+// ---------- 화면에 보낼 상태 ----------
+function publicState() {
+  const items = Object.values(data.items)
+    .filter((it) => matchesKeywords(it.title, data.settings.keywords))
+    .sort((a, b) => (b.firstSeen || '').localeCompare(a.firstSeen || '') || b.key.localeCompare(a.key));
+  return {
+    items,
+    sources: SOURCES,
+    settings: data.settings,
+    lastCheck: data.lastCheck,
+    warnings: data.warnings,
+    checking,
+  };
+}
+
+function pushState() {
+  if (win && !win.isDestroyed()) win.webContents.send('state', publicState());
+  updateTrayTooltip();
+}
+
+function sourceName(id) {
+  const s = SOURCES.find((x) => x.id === id);
+  return s ? s.name : id;
+}
+
+// ---------- 확인 ----------
+async function check({ silent = false } = {}) {
+  if (checking) return;
+  checking = true;
+  pushState();
+  try {
+    const { items, status } = await fetchAll(data.settings.keywords);
+    const now = new Date().toISOString();
+    const fresh = [];
+    for (const it of items) {
+      if (data.items[it.key]) continue;
+      const rec = { ...it, firstSeen: now, read: false };
+      data.items[it.key] = rec;
+      fresh.push(rec);
+    }
+    const warnings = [];
+    for (const s of SOURCES) {
+      const st = status[s.id];
+      if (!st.ok) warnings.push(`${s.name} 확인 실패`);
+      else if (st.count === 0) warnings.push(`${s.name}: 글을 하나도 못 읽음 (사이트 구조가 바뀌었을 수 있음)`);
+    }
+    data.warnings = warnings;
+    data.lastCheck = now;
+
+    // 마감일: 아직 확인 안 한 글만 본문을 열어 봄 (당근은 마감 여부가 바뀌니 매번)
+    for (const it of Object.values(data.items)) {
+      const recheck = it.source === 'daangn' && !it.closed;
+      if (it.deadlineChecked && !recheck) continue;
+      if (!matchesKeywords(it.title, data.settings.keywords)) continue;
+      try {
+        const r = await fetchDeadline(it);
+        it.deadline = r.deadline;
+        it.closed = r.closed;
+        it.deadlineChecked = true;
+      } catch { /* 다음 확인 때 다시 시도 */ }
+      await sleep(400);
+    }
+    const dlText = (f) => (f.deadline ? `\n마감 ${Number(f.deadline.slice(5, 7))}월 ${Number(f.deadline.slice(8, 10))}일` : '');
+
+    if (!data.initialized) {
+      data.initialized = true;
+      notify({ title: APP_NAME, body: `현재 공고 ${fresh.length}건을 불러왔어요`, onClick: showWindow });
+    } else if (!silent && fresh.length > 0) {
+      if (fresh.length > 5) {
+        notify({ title: `새 공고 ${fresh.length}건`, body: fresh.slice(0, 3).map((f) => f.title).join('\n'), onClick: showWindow });
+      } else {
+        for (const f of fresh) {
+          notify({ title: `새 공고 · ${sourceName(f.source)}`, body: f.title + dlText(f), onClick: () => openItem(f.key) });
+        }
+      }
+    }
+    saveData();
+  } catch (e) {
+    data.warnings = [`확인 중 오류: ${e.message || e}`];
+  } finally {
+    checking = false;
+    pushState();
+  }
+}
+
+const activeNotifications = new Set(); // 가비지 컬렉션으로 클릭 이벤트가 사라지지 않게 보관
+function notify({ title, body, onClick }) {
+  if (!Notification.isSupported()) return;
+  const n = new Notification({ title, body, icon: ICON });
+  activeNotifications.add(n);
+  n.on('click', () => { activeNotifications.delete(n); onClick && onClick(); });
+  n.on('close', () => activeNotifications.delete(n));
+  n.show();
+}
+
+function openItem(key) {
+  const it = data.items[key];
+  if (!it) return;
+  shell.openExternal(it.link);
+  if (!it.read) {
+    it.read = true;
+    saveData();
+    pushState();
+  }
+}
+
+// 주기 확인: 1분마다 마지막 확인 시각을 보고 판단 (절전 후에도 놓치지 않게)
+function startScheduler() {
+  setInterval(() => {
+    const last = data.lastCheck ? Date.parse(data.lastCheck) : 0;
+    const due = data.settings.intervalHours * 3600 * 1000;
+    if (Date.now() - last >= due) check();
+  }, 60 * 1000);
+}
+
+// ---------- 자동 실행 ----------
+function applyLoginItem() {
+  if (process.platform !== 'win32') return;
+  const args = app.isPackaged ? ['--hidden'] : [app.getAppPath(), '--hidden'];
+  app.setLoginItemSettings({ openAtLogin: !!data.settings.autoStart, path: process.execPath, args });
+}
+
+// ---------- 창 / 트레이 ----------
+function createWindow(show) {
+  win = new BrowserWindow({
+    width: 1100,
+    height: 760,
+    minWidth: 760,
+    minHeight: 500,
+    show: false,
+    title: APP_NAME,
+    icon: ICON,
+    backgroundColor: '#f6f8fb',
+    autoHideMenuBar: true,
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+    },
+  });
+  win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
+  win.once('ready-to-show', () => { if (show) win.show(); });
+  win.on('close', (e) => {
+    if (!quitting) { e.preventDefault(); win.hide(); }
+  });
+  win.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
+}
+
+function showWindow() {
+  if (!win || win.isDestroyed()) createWindow(true);
+  if (win.isMinimized()) win.restore();
+  win.show();
+  win.focus();
+}
+
+function unreadCount() {
+  return publicState().items.filter((i) => !i.read).length;
+}
+
+function updateTrayTooltip() {
+  if (!tray) return;
+  const n = unreadCount();
+  tray.setToolTip(n > 0 ? `${APP_NAME} · 새 공고 ${n}건` : APP_NAME);
+}
+
+function createTray() {
+  tray = new Tray(nativeImage.createFromPath(ICON).resize({ width: 16, height: 16 }));
+  tray.setContextMenu(
+    Menu.buildFromTemplate([
+      { label: '열기', click: showWindow },
+      { label: '지금 확인', click: () => check() },
+      { type: 'separator' },
+      { label: '종료', click: () => { quitting = true; app.quit(); } },
+    ])
+  );
+  tray.on('click', showWindow);
+  updateTrayTooltip();
+}
+
+// ---------- IPC ----------
+ipcMain.handle('get-state', () => publicState());
+ipcMain.handle('check-now', () => check());
+ipcMain.handle('open-item', (_e, key) => openItem(key));
+ipcMain.handle('mark-all-read', () => {
+  for (const it of Object.values(data.items)) it.read = true;
+  saveData();
+  pushState();
+});
+ipcMain.handle('save-settings', async (_e, s) => {
+  const old = data.settings;
+  const keywords = [...new Set((s.keywords || []).map((k) => String(k).trim()).filter(Boolean))];
+  const intervalHours = Math.min(48, Math.max(0.5, Number(s.intervalHours) || 3));
+  data.settings = { keywords, intervalHours, autoStart: !!s.autoStart };
+  saveData();
+  applyLoginItem();
+  pushState();
+  // 키워드가 늘었으면 조용히 다시 확인 (예전 글에 알림 폭탄 방지)
+  if (keywords.some((k) => !old.keywords.includes(k))) check({ silent: true });
+  return publicState();
+});
+
+// ---------- 시작 ----------
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.on('second-instance', showWindow);
+  app.setAppUserModelId(app.isPackaged ? 'kr.gochang.alert' : process.execPath);
+
+  app.whenReady().then(() => {
+    Menu.setApplicationMenu(null);
+    data = loadData();
+    const hidden = process.argv.includes('--hidden') || app.getLoginItemSettings().wasOpenedAtLogin;
+    createWindow(!hidden);
+    createTray();
+    applyLoginItem();
+    check();
+    startScheduler();
+  });
+
+  app.on('before-quit', () => { quitting = true; });
+  app.on('window-all-closed', () => { /* 트레이에 남음 */ });
+}

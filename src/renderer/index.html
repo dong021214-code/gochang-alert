@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'">
+  <title>고창 강사 공고 알림</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>고창 강사 공고 알림</h1>
+      <div id="lastCheck" class="muted">마지막 확인: -</div>
+    </div>
+    <div class="actions">
+      <button id="btnCheck" class="primary">지금 확인</button>
+      <button id="btnSettings">설정</button>
+    </div>
+  </header>
+
+  <div id="warnings"></div>
+
+  <main id="listView">
+    <div class="toolbar">
+      <div id="tabs" class="tabs"></div>
+      <input id="search" type="search" placeholder="제목 검색">
+      <label class="check small"><input id="hideClosed" type="checkbox"> 마감 지난 공고 숨기기</label>
+      <button id="btnReadAll" class="link">모두 읽음</button>
+    </div>
+    <table>
+      <thead>
+        <tr><th class="c-src">출처</th><th>제목</th><th class="c-dl">마감</th><th class="c-date">처음 발견한 날짜</th><th class="c-open"></th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div id="empty" class="empty" hidden>표시할 공고가 없어요.</div>
+  </main>
+
+  <main id="settingsView" hidden>
+    <h2>설정</h2>
+    <section>
+      <h3>키워드</h3>
+      <p class="muted">제목에 하나라도 들어가면 목록에 보여요.</p>
+      <div id="kwList" class="chips"></div>
+      <div class="row">
+        <input id="kwInput" type="text" placeholder="새 키워드">
+        <button id="kwAdd">추가</button>
+      </div>
+    </section>
+    <section>
+      <h3>확인 주기</h3>
+      <div class="row">
+        <select id="interval">
+          <option value="1">1시간마다</option>
+          <option value="2">2시간마다</option>
+          <option value="3">3시간마다</option>
+          <option value="6">6시간마다</option>
+          <option value="12">12시간마다</option>
+          <option value="24">하루에 한 번</option>
+        </select>
+      </div>
+    </section>
+    <section>
+      <h3>자동 실행</h3>
+      <label class="check"><input id="autoStart" type="checkbox"> 윈도우 시작할 때 자동으로 켜기 (트레이에서 조용히 시작)</label>
+    </section>
+    <div class="row end">
+      <button id="btnCancel">취소</button>
+      <button id="btnSave" class="primary">저장</button>
+    </div>
+  </main>
+
+  <div id="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
