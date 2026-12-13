@@ -35,7 +35,7 @@ button.link { border: none; background: none; color: #2563eb; padding: 6px 4px; 
 .regionRow .regions { flex: none; padding-right: 4px; }
 .townPick { display: flex; align-items: center; gap: 6px; padding: 12px 16px 0; font-weight: bold; font-size: 15px; color: #334155; }
 .townPick select { font-size: 16px; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: inherit; }
-.town-tag { margin-left: 6px; padding: 1px 6px; border-radius: 6px; background: #e0f2fe; color: #075985; font-size: 12px; }
+.town-tag { white-space: nowrap; margin-left: 6px; padding: 1px 6px; border-radius: 6px; background: #e0f2fe; color: #075985; font-size: 12px; }
 .tab.region { font-weight: bold; border-radius: 10px; padding: 8px 18px; }
 .tab.region.active { background: #0f766e; border-color: #0f766e; color: #fff; }
 .tab .cnt { margin-left: 4px; font-size: 13px; opacity: 0.85; }
