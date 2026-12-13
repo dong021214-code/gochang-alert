@@ -13,8 +13,17 @@ const SOURCES = [
   { id: 'gochang_board', region: '고창', name: '군청 공지' },
   { id: 'health', region: '고창', name: '보건소' },
   { id: 'daangn', region: '고창', name: '당근알바' },
+  { id: 'gochang_family', region: '고창', name: '가족센터 채용' },
+  { id: 'gochang_jobs', region: '고창', name: '군청 구인등록' },
+  { id: 'gochang_nanum', region: '고창', name: '자원봉사센터' },
+  { id: 'gochang_welfare', region: '고창', name: '군청 복지알림' },
   { id: 'jeongeup_news', region: '정읍', name: '시청 새소식' },
   { id: 'jeongeup_notice', region: '정읍', name: '시청 고시공고' },
+  { id: 'jeongeup_org', region: '정읍', name: '기관단체소식' },
+  { id: 'jeongeup_lll', region: '정읍', name: '평생학습관' },
+  { id: 'jeongeup_women', region: '정읍', name: '여성문화관' },
+  { id: 'jeongeup_jjb', region: '정읍', name: '장애인복지관' },
+  { id: 'jeongeup_family', region: '정읍', name: '가족센터 채용' },
   { id: 'daangn_je', region: '정읍', name: '당근알바' },
 ];
 
@@ -51,6 +60,11 @@ function cleanText(s) {
 function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 
 async function fetchHtml(url) {
+  return (await fetchPage(url)).text;
+}
+
+// 페이지와 (리다이렉트 뒤) 최종 주소
+async function fetchPage(url) {
   const res = await fetch(url, {
     headers: {
       'User-Agent': UA,
@@ -62,13 +76,13 @@ async function fetchHtml(url) {
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const buf = await res.arrayBuffer();
-  return new TextDecoder('utf-8').decode(buf);
+  return { url: res.url, text: new TextDecoder('utf-8').decode(buf) };
 }
 
-// 1. 고창군노인복지관
-async function fetchBokun() {
-  const html = await fetchHtml('http://bokun.or.kr/bbs/board.php?bo_table=sub04_01');
-  const re = /href="[^"]*bo_table=sub04_01&(?:amp;)?wr_id=(\d+)[^"]*"[^>]*>\s*([^<]+?)\s*</g;
+// 그누보드 게시판 (고창군노인복지관, 정읍시장애인종합복지관)
+async function fetchGnuboard({ base, table, keyPrefix, sourceId }) {
+  const html = await fetchHtml(`${base}/bbs/board.php?bo_table=${table}`);
+  const re = new RegExp(`href="[^"]*bo_table=${table}&(?:amp;)?wr_id=(\\d+)[^"]*"[^>]*>\\s*([^<]+?)\\s*<`, 'g');
   const seen = new Set();
   const out = [];
   let m;
@@ -78,12 +92,27 @@ async function fetchBokun() {
     seen.add(id);
     const title = cleanText(m[2]);
     if (!title) continue;
-    out.push({
-      key: `bokun:${id}`,
-      source: 'bokun',
-      title,
-      link: `http://bokun.or.kr/bbs/board.php?bo_table=sub04_01&wr_id=${id}`,
-    });
+    out.push({ key: `${keyPrefix}:${id}`, source: sourceId, title, link: `${base}/bbs/board.php?bo_table=${table}&wr_id=${id}` });
+  }
+  return out;
+}
+
+// 1. 고창군노인복지관
+const fetchBokun = () => fetchGnuboard({ base: 'http://bokun.or.kr', table: 'sub04_01', keyPrefix: 'bokun', sourceId: 'bokun' });
+
+// 가족센터 (familynet.or.kr, 전국 가족센터 공통 홈페이지) 채용공고 게시판
+async function fetchFamilynet({ host, sourceId }) {
+  const path = '/center/lay1/bbs/S295T311C313/A/7';
+  const html = await fetchHtml(`https://${host}.familynet.or.kr${path}/list.do`);
+  const seen = new Set();
+  const out = [];
+  for (const m of html.matchAll(/href="[^"]*view\.do\?article_seq=(\d+)[^"]*"[^>]*>([\s\S]*?)<\/a>/g)) {
+    const id = m[1];
+    if (seen.has(id)) continue;
+    const title = cleanText(m[2]).replace(/\s*\d{4}-\d{2}-\d{2}\s*$/, '').trim();
+    if (!title) continue;
+    seen.add(id);
+    out.push({ key: `family-${host}:${id}`, source: sourceId, title, link: `https://${host}.familynet.or.kr${path}/view.do?article_seq=${id}` });
   }
   return out;
 }
@@ -101,12 +130,14 @@ function cleanGochangTitle(raw) {
 
 // 시·군청 게시판 (고창군청·정읍시청이 같은 홈페이지 프로그램을 씀)
 // site: '' = 본 사이트, '/health' = 보건소. linkMenuCd: 글 보기 링크에 쓸 메뉴 (리다이렉트 뒤 메뉴)
-async function fetchGochang(sourceId, menuCd, boardId, site = '', linkMenuCd = menuCd) {
+async function fetchGochang(sourceId, menuCd, boardId, site = '', linkMenuCd) {
   return fetchCityBoard({ host: 'www.gochang.go.kr', ext: 'gochang', keyPrefix: 'gochang', sourceId, menuCd, boardId, site, linkMenuCd });
 }
 
-async function fetchCityBoard({ host, ext, keyPrefix, sourceId, menuCd, boardId, site = '', linkMenuCd = menuCd }) {
-  const html = await fetchHtml(`https://${host}${site}/index.${ext}?menuCd=${menuCd}`);
+async function fetchCityBoard({ host, ext, keyPrefix, sourceId, menuCd, boardId, site = '', linkMenuCd }) {
+  const { url: finalUrl, text: html } = await fetchPage(`https://${host}${site}/index.${ext}?menuCd=${menuCd}`);
+  // 글 링크에는 리다이렉트된 뒤의 메뉴 번호를 씀 (주어지지 않았을 때)
+  if (!linkMenuCd) linkMenuCd = (finalUrl.match(/menuCd=(DOM_\d+)/) || [])[1] || menuCd;
   const re = new RegExp(`href="[^"]*boardId=${boardId}[^"]*dataSid=(\\d+)[^"]*"[^>]*>([\\s\\S]*?)</a>`, 'g');
   const seen = new Set();
   const out = [];
@@ -210,7 +241,22 @@ const FETCHERS = {
     fetchCityBoard({ host: 'www.jeongeup.go.kr', ext: 'jeongeup', keyPrefix: 'jeongeup', sourceId: 'jeongeup_news', menuCd: 'DOM_000000101001001000', boardId: 'BBS_0000012' }),
   jeongeup_notice: fetchJeongeupNotice,
   daangn_je: () => fetchDaangn('daangn_je', 2601), // 전북 정읍시 수성동
+  // 고창 추가
+  gochang_family: () => fetchFamilynet({ host: 'gochang', sourceId: 'gochang_family' }),
+  gochang_jobs: () => fetchGochang('gochang_jobs', 'DOM_000000104003005007', 'BBS_0000138'),
+  gochang_nanum: () => fetchGochang('gochang_nanum', 'DOM_000001708001000000', 'BBS_0000083', '/nanum'),
+  gochang_welfare: () => fetchGochang('gochang_welfare', 'DOM_000000104001011000', 'BBS_0000083'),
+  // 정읍 추가
+  jeongeup_org: () => jeongeupBoard('jeongeup_org', 'DOM_000000101001006000', 'BBS_0000016'),
+  jeongeup_lll: () => jeongeupBoard('jeongeup_lll', 'DOM_000000103001001009', 'BBS_0000033'),
+  jeongeup_women: () => jeongeupBoard('jeongeup_women', 'DOM_000000103006004005', 'BBS_0000047'),
+  jeongeup_jjb: () => fetchGnuboard({ base: 'https://www.jjb.or.kr', table: 'sub0201', keyPrefix: 'jjb', sourceId: 'jeongeup_jjb' }),
+  jeongeup_family: () => fetchFamilynet({ host: 'jeongeup', sourceId: 'jeongeup_family' }),
 };
+
+function jeongeupBoard(sourceId, menuCd, boardId) {
+  return fetchCityBoard({ host: 'www.jeongeup.go.kr', ext: 'jeongeup', keyPrefix: 'jeongeup', sourceId, menuCd, boardId });
+}
 
 // ---------- 마감일 ----------
 function pageText(html) {
@@ -282,16 +328,27 @@ function matchesKeywords(title, keywords) {
 async function fetchAll(keywords) {
   const status = {};
   const items = [];
-  const results = await Promise.all(
-    SOURCES.map(async (s) => {
-      try {
-        const list = await FETCHERS[s.id]();
-        return { s, list };
-      } catch (e) {
-        return { s, error: e };
+  // 동시에 3곳씩만 (한 사이트에 요청이 몰리면 빈 응답이 올 때가 있음). 실패하거나 0개면 한 번 더 시도.
+  const results = new Array(SOURCES.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < SOURCES.length) {
+      const idx = next++;
+      const s = SOURCES[idx];
+      let r;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          r = { s, list: await FETCHERS[s.id]() };
+          if (r.list.length > 0) break;
+        } catch (e) {
+          r = { s, error: e };
+        }
+        await sleep(1500);
       }
-    })
-  );
+      results[idx] = r;
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
   for (const { s, list, error } of results) {
     if (error) {
       status[s.id] = { ok: false, count: 0, matched: 0, error: String(error.message || error) };

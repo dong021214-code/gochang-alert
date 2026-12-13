@@ -125,13 +125,14 @@ async function check({ silent = false } = {}) {
     }
     const known = new Set(data.knownSources);
     const fresh = [];
+    const bulk = []; // 처음 불러오는 글들 (첫 실행 또는 새로 생긴 출처): 이미 마감된 건 읽음으로
     let quietCount = 0;
     for (const it of items) {
       if (data.items[it.key]) continue;
       const rec = { ...it, firstSeen: now, read: false };
       data.items[it.key] = rec;
-      if (data.initialized && !known.has(it.source)) quietCount++;
-      else fresh.push(rec);
+      if (data.initialized && !known.has(it.source)) { quietCount++; bulk.push(rec); }
+      else { fresh.push(rec); if (!data.initialized) bulk.push(rec); }
     }
     const warnings = [];
     for (const s of SOURCES) {
@@ -157,7 +158,11 @@ async function check({ silent = false } = {}) {
       } catch { /* 다음 확인 때 다시 시도 */ }
       await sleep(400);
     }
-    const dlText = (f) => (f.deadline ? `\n마감 ${Number(f.deadline.slice(5, 7))}월 ${Number(f.deadline.slice(8, 10))}일` : '');
+    const todayStr = new Date().toLocaleDateString('sv-SE'); // YYYY-MM-DD (현지 날짜)
+    for (const rec of bulk) {
+      if (rec.closed || (rec.deadline && rec.deadline < todayStr)) rec.read = true;
+    }
+    const dlText =(f) => (f.deadline ? `\n마감 ${Number(f.deadline.slice(5, 7))}월 ${Number(f.deadline.slice(8, 10))}일` : '');
 
     if (!data.initialized) {
       data.initialized = true;
