@@ -33,9 +33,14 @@ function deadlineInfo(i) {
 }
 let hideClosed = false;
 
+let region = 'all';
 function sourceName(id) {
   const s = state.sources.find((x) => x.id === id);
-  return s ? s.name : id;
+  return s ? `${s.region} ${s.name}` : id;
+}
+function regionOf(id) {
+  const s = state.sources.find((x) => x.id === id);
+  return s ? s.region : '';
 }
 function toast(msg) {
   const t = $('toast');
@@ -54,14 +59,29 @@ function render() {
   const w = $('warnings');
   w.replaceChildren(...state.warnings.map((m) => el('div', { className: 'warn', textContent: '⚠ ' + m })));
 
-  // 탭
-  const tabs = [{ id: 'all', name: '전체' }, ...state.sources];
+  // 지역 선택
+  const inRegion = (i) => region === 'all' || regionOf(i.source) === region;
+  const unreadOf = (list) => list.filter((i) => !i.read).length;
+  $('regions').replaceChildren(
+    ...[{ id: 'all', name: '전체 지역' }, ...state.regions.map((r) => ({ id: r, name: r }))].map((r) => {
+      const list = r.id === 'all' ? state.items : state.items.filter((i) => regionOf(i.source) === r.id);
+      const b = el('button', { className: 'tab region' + (region === r.id ? ' active' : '') }, r.name);
+      const n = unreadOf(list);
+      if (n) b.append(el('span', { className: 'cnt', textContent: `(${n})` }));
+      b.onclick = () => { region = r.id; tab = 'all'; render(); };
+      return b;
+    })
+  );
+
+  // 출처 탭 (선택한 지역 것만)
+  const srcs = state.sources.filter((s) => region === 'all' || s.region === region);
+  const tabs = [{ id: 'all', name: '전체' }, ...srcs.map((s) => ({ id: s.id, name: region === 'all' ? `${s.region} ${s.name}` : s.name }))];
   $('tabs').replaceChildren(
     ...tabs.map((t) => {
-      const list = t.id === 'all' ? state.items : state.items.filter((i) => i.source === t.id);
-      const unread = list.filter((i) => !i.read).length;
+      const list = t.id === 'all' ? state.items.filter(inRegion) : state.items.filter((i) => i.source === t.id);
       const b = el('button', { className: 'tab' + (tab === t.id ? ' active' : '') }, t.name);
-      if (unread) b.append(el('span', { className: 'cnt', textContent: `(${unread})` }));
+      const n = unreadOf(list);
+      if (n) b.append(el('span', { className: 'cnt', textContent: `(${n})` }));
       b.onclick = () => { tab = t.id; render(); };
       return b;
     })
@@ -70,7 +90,7 @@ function render() {
   // 목록
   const q = query.trim().toLowerCase();
   const items = state.items.filter(
-    (i) => (tab === 'all' || i.source === tab) && (!q || i.title.toLowerCase().includes(q)) &&
+    (i) => inRegion(i) && (tab === 'all' || i.source === tab) && (!q || i.title.toLowerCase().includes(q)) &&
       !(hideClosed && deadlineInfo(i).past)
   );
   $('rows').replaceChildren(

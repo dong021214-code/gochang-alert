@@ -3,7 +3,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { SOURCES, fetchAll, fetchDeadline, matchesKeywords, sleep } = require('../src/scraper');
+const { REGIONS, SOURCES, fetchAll, fetchDeadline, matchesKeywords, sleep } = require('../src/scraper');
 
 const ROOT = path.join(__dirname, '..');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
@@ -25,7 +25,7 @@ const KEEP_DAYS = 120; // 이보다 오래된 공고는 목록에서 정리
   }
 
   for (const it of items.values()) {
-    const recheck = it.source === 'daangn' && !it.closed;
+    const recheck = it.source.startsWith('daangn') && !it.closed;
     if (it.deadlineChecked && !recheck) continue;
     try {
       const r = await fetchDeadline(it);
@@ -37,9 +37,9 @@ const KEEP_DAYS = 120; // 이보다 오래된 공고는 목록에서 정리
   const warnings = [];
   for (const s of SOURCES) {
     const st = status[s.id];
-    console.log(`${s.name}: ${st.ok ? `읽음 ${st.count}, 통과 ${st.matched}` : `실패 ${st.error}`}`);
-    if (!st.ok) warnings.push(`${s.name} 확인 실패`);
-    else if (st.count === 0) warnings.push(`${s.name}: 글을 하나도 못 읽음 (사이트 구조가 바뀌었을 수 있음)`);
+    console.log(`${s.region} ${s.name}: ${st.ok ? `읽음 ${st.count}, 통과 ${st.matched}` : `실패 ${st.error}`}`);
+    if (!st.ok) warnings.push(`${s.region} ${s.name} 확인 실패`);
+    else if (st.count === 0) warnings.push(`${s.region} ${s.name}: 글을 하나도 못 읽음 (사이트 구조가 바뀌었을 수 있음)`);
   }
 
   const cutoff = Date.now() - KEEP_DAYS * 86400000;
@@ -50,7 +50,7 @@ const KEEP_DAYS = 120; // 이보다 오래된 공고는 목록에서 정리
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(
     OUT,
-    JSON.stringify({ lastCheck: now, warnings, sources: SOURCES, keywords: CONFIG.keywords, items: list }, null, 1),
+    JSON.stringify({ lastCheck: now, warnings, regions: REGIONS, sources: SOURCES, keywords: CONFIG.keywords, items: list }, null, 1),
     'utf8'
   );
   console.log(`새 공고 ${added}건, 전체 ${list.length}건 저장`);

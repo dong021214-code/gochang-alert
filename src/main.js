@@ -3,9 +3,9 @@
 const { app, BrowserWindow, Tray, Menu, Notification, ipcMain, shell, nativeImage } = require('electron');
 const path = require('path');
 const fs = require('fs');
-const { SOURCES, fetchAll, fetchDeadline, matchesKeywords, sleep } = require('./scraper');
+const { REGIONS, SOURCES, fetchAll, fetchDeadline, matchesKeywords, sleep } = require('./scraper');
 
-const APP_NAME = '고창 강사 공고 알림';
+const APP_NAME = '고창·정읍 강사 공고 알림';
 const DEFAULT_SETTINGS = {
   keywords: ['강사', '지도자', '실버', '시니어', '어르신'],
   intervalHours: 3,
@@ -49,6 +49,7 @@ function publicState() {
   return {
     items,
     sources: SOURCES,
+    regions: REGIONS,
     settings: data.settings,
     lastCheck: data.lastCheck,
     warnings: data.warnings,
@@ -63,7 +64,7 @@ function pushState() {
 
 function sourceName(id) {
   const s = SOURCES.find((x) => x.id === id);
-  return s ? s.name : id;
+  return s ? `${s.region} ${s.name}` : id;
 }
 
 // ---------- 확인 ----------
@@ -74,25 +75,34 @@ async function check({ silent = false } = {}) {
   try {
     const { items, status } = await fetchAll(data.settings.keywords);
     const now = new Date().toISOString();
+    // 업데이트로 새로 생긴 출처는 처음 읽을 때 알림 없이 목록에만 넣음 (예전 버전 데이터엔 고창 6곳만 있음)
+    if (!data.knownSources) {
+      data.knownSources = data.initialized ? ['bokun', 'gochang_job', 'gochang_notice', 'gochang_board', 'health', 'daangn'] : [];
+    }
+    const known = new Set(data.knownSources);
     const fresh = [];
+    let quietCount = 0;
     for (const it of items) {
       if (data.items[it.key]) continue;
       const rec = { ...it, firstSeen: now, read: false };
       data.items[it.key] = rec;
-      fresh.push(rec);
+      if (data.initialized && !known.has(it.source)) quietCount++;
+      else fresh.push(rec);
     }
     const warnings = [];
     for (const s of SOURCES) {
       const st = status[s.id];
-      if (!st.ok) warnings.push(`${s.name} 확인 실패`);
-      else if (st.count === 0) warnings.push(`${s.name}: 글을 하나도 못 읽음 (사이트 구조가 바뀌었을 수 있음)`);
+      if (!st.ok) warnings.push(`${s.region} ${s.name} 확인 실패`);
+      else if (st.count === 0) warnings.push(`${s.region} ${s.name}: 글을 하나도 못 읽음 (사이트 구조가 바뀌었을 수 있음)`);
+      if (st.ok && st.count > 0) known.add(s.id);
     }
+    data.knownSources = [...known];
     data.warnings = warnings;
     data.lastCheck = now;
 
     // 마감일: 아직 확인 안 한 글만 본문을 열어 봄 (당근은 마감 여부가 바뀌니 매번)
     for (const it of Object.values(data.items)) {
-      const recheck = it.source === 'daangn' && !it.closed;
+      const recheck = it.source.startsWith('daangn') && !it.closed;
       if (it.deadlineChecked && !recheck) continue;
       if (!matchesKeywords(it.title, data.settings.keywords)) continue;
       try {
@@ -108,7 +118,10 @@ async function check({ silent = false } = {}) {
     if (!data.initialized) {
       data.initialized = true;
       notify({ title: APP_NAME, body: `현재 공고 ${fresh.length}건을 불러왔어요`, onClick: showWindow });
-    } else if (!silent && fresh.length > 0) {
+    } else if (!silent) {
+      if (quietCount > 0) {
+        notify({ title: APP_NAME, body: `새로 추가된 지역·사이트에서 현재 공고 ${quietCount}건을 불러왔어요`, onClick: showWindow });
+      }
       if (fresh.length > 5) {
         notify({ title: `새 공고 ${fresh.length}건`, body: fresh.slice(0, 3).map((f) => f.title).join('\n'), onClick: showWindow });
       } else {

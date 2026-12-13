@@ -21,7 +21,7 @@ const KEYWORDS = ['강사', '지도자', '실버', '시니어', '어르신'];
   let broken = 0;
   for (const s of SOURCES) {
     const st = status[s.id];
-    console.log(`\n=== ${s.name} ===`);
+    console.log(`\n=== ${s.region} ${s.name} ===`);
     if (!st.ok) { console.log(`  실패: ${st.error}`); continue; }
     console.log(`  읽은 글: ${st.count}개, 필터 통과: ${st.matched}개`);
     for (const it of st.all) {

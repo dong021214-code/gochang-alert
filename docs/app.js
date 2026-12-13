@@ -20,7 +20,9 @@ function el(tag, props = {}, ...children) {
   for (const c of children) e.append(c);
   return e;
 }
-function sourceName(id) { const s = data.sources.find((x) => x.id === id); return s ? s.name : id; }
+let region = localStorage.getItem('region') || 'all';
+function sourceName(id) { const s = data.sources.find((x) => x.id === id); return s ? (s.region ? `${s.region} ${s.name}` : s.name) : id; }
+function regionOf(id) { const s = data.sources.find((x) => x.id === id); return s ? s.region : ''; }
 function deadlineInfo(i) {
   if (i.closed) return { text: '마감됨', cls: 'dl-past', past: true };
   if (!i.deadline) return { text: '마감일 정보 없음', cls: 'dl-none', past: false };
@@ -39,19 +41,32 @@ function render() {
   $('keywords').textContent = data.keywords.join(', ');
   $('warnings').replaceChildren(...data.warnings.map((m) => el('div', { className: 'warn', textContent: '⚠ ' + m })));
 
-  const tabs = [{ id: 'all', name: '전체' }, ...data.sources];
+  const regions = data.regions || [];
+  const inRegion = (i) => region === 'all' || regionOf(i.source) === region;
+  const unreadOf = (list) => list.filter((i) => !readSet.has(i.key)).length;
+  $('regions').replaceChildren(...[{ id: 'all', name: '전체 지역' }, ...regions.map((r) => ({ id: r, name: r }))].map((r) => {
+    const list = r.id === 'all' ? data.items : data.items.filter((i) => regionOf(i.source) === r.id);
+    const b = el('button', { className: 'tab region' + (region === r.id ? ' active' : '') }, r.name);
+    const n = unreadOf(list);
+    if (n) b.append(el('span', { className: 'cnt', textContent: `(${n})` }));
+    b.onclick = () => { region = r.id; tab = 'all'; localStorage.setItem('region', region); render(); };
+    return b;
+  }));
+
+  const srcs = data.sources.filter((s) => region === 'all' || s.region === region);
+  const tabs = [{ id: 'all', name: '전체' }, ...srcs.map((s) => ({ id: s.id, name: region === 'all' && s.region ? `${s.region} ${s.name}` : s.name }))];
   $('tabs').replaceChildren(...tabs.map((t) => {
-    const list = t.id === 'all' ? data.items : data.items.filter((i) => i.source === t.id);
-    const unread = list.filter((i) => !readSet.has(i.key)).length;
+    const list = t.id === 'all' ? data.items.filter(inRegion) : data.items.filter((i) => i.source === t.id);
     const b = el('button', { className: 'tab' + (tab === t.id ? ' active' : '') }, t.name);
-    if (unread) b.append(el('span', { className: 'cnt', textContent: `(${unread})` }));
+    const n = unreadOf(list);
+    if (n) b.append(el('span', { className: 'cnt', textContent: `(${n})` }));
     b.onclick = () => { tab = t.id; render(); };
     return b;
   }));
 
   const q = query.trim().toLowerCase();
   const items = data.items.filter((i) =>
-    (tab === 'all' || i.source === tab) && (!q || i.title.toLowerCase().includes(q)) && !(hideClosed && deadlineInfo(i).past));
+    inRegion(i) && (tab === 'all' || i.source === tab) && (!q || i.title.toLowerCase().includes(q)) && !(hideClosed && deadlineInfo(i).past));
   $('list').replaceChildren(...items.map((i) => {
     const dl = deadlineInfo(i);
     const unread = !readSet.has(i.key);

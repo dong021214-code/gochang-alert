@@ -60,6 +60,10 @@ main { flex: 1; overflow: auto; padding: 18px 28px 28px; }
   background: #fff;
 }
 .tab.active { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+.regions { margin-bottom: 12px; }
+.tab.region { padding: 9px 22px; font-weight: bold; border-radius: 10px; }
+.tab.region.active { background: #0f766e; border-color: #0f766e; }
+.c-src { width: 170px !important; }
 .tab .cnt { margin-left: 6px; font-size: 14px; opacity: 0.8; }
 #search {
   flex: 1;

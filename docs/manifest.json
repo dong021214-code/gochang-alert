@@ -1,6 +1,6 @@
 {
-  "name": "고창 강사 공고 알림",
-  "short_name": "고창 공고",
+  "name": "고창·정읍 강사 공고 알림",
+  "short_name": "강사 공고",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f6f8fb",

@@ -1,29 +1,54 @@
 {
- "lastCheck": "2026-12-13T13:18:41.990Z",
+ "lastCheck": "2026-12-13T14:59:47.521Z",
  "warnings": [],
+ "regions": [
+  "고창",
+  "정읍"
+ ],
  "sources": [
   {
    "id": "bokun",
+   "region": "고창",
    "name": "노인복지관"
   },
   {
    "id": "gochang_job",
+   "region": "고창",
    "name": "군청 채용"
   },
   {
    "id": "gochang_notice",
+   "region": "고창",
    "name": "군청 고시"
   },
   {
    "id": "gochang_board",
+   "region": "고창",
    "name": "군청 공지"
   },
   {
    "id": "health",
+   "region": "고창",
    "name": "보건소"
   },
   {
    "id": "daangn",
+   "region": "고창",
+   "name": "당근알바"
+  },
+  {
+   "id": "jeongeup_news",
+   "region": "정읍",
+   "name": "시청 새소식"
+  },
+  {
+   "id": "jeongeup_notice",
+   "region": "정읍",
+   "name": "시청 고시공고"
+  },
+  {
+   "id": "daangn_je",
+   "region": "정읍",
    "name": "당근알바"
   }
  ],
@@ -35,6 +60,16 @@
   "어르신"
  ],
  "items": [
+  {
+   "key": "jeongeup-ofr:51217",
+   "source": "jeongeup_notice",
+   "title": "2027년 고부면 동학울림센터 프로그램 운영 강사 모집 공고",
+   "link": "http://eminwon.jeongeup.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=51217",
+   "firstSeen": "2026-12-13T14:59:47.521Z",
+   "deadline": "2026-12-18",
+   "closed": false,
+   "deadlineChecked": true
+  },
   {
    "key": "gochang:839606",
    "source": "gochang_job",

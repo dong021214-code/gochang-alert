@@ -1,16 +1,21 @@
-// 고창 공고 수집기 (main 프로세스 / Node에서 실행)
+// 고창·정읍 공고 수집기 (main 프로세스 / Node에서 실행)
 'use strict';
 
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
+const REGIONS = ['고창', '정읍'];
+
 const SOURCES = [
-  { id: 'bokun', name: '노인복지관' },
-  { id: 'gochang_job', name: '군청 채용' },
-  { id: 'gochang_notice', name: '군청 고시' },
-  { id: 'gochang_board', name: '군청 공지' },
-  { id: 'health', name: '보건소' },
-  { id: 'daangn', name: '당근알바' },
+  { id: 'bokun', region: '고창', name: '노인복지관' },
+  { id: 'gochang_job', region: '고창', name: '군청 채용' },
+  { id: 'gochang_notice', region: '고창', name: '군청 고시' },
+  { id: 'gochang_board', region: '고창', name: '군청 공지' },
+  { id: 'health', region: '고창', name: '보건소' },
+  { id: 'daangn', region: '고창', name: '당근알바' },
+  { id: 'jeongeup_news', region: '정읍', name: '시청 새소식' },
+  { id: 'jeongeup_notice', region: '정읍', name: '시청 고시공고' },
+  { id: 'daangn_je', region: '정읍', name: '당근알바' },
 ];
 
 const DAANGN_QUERIES = ['강사', '실버', '시니어', '어르신'];
@@ -94,9 +99,14 @@ function cleanGochangTitle(raw) {
   return t.trim();
 }
 
-// site: '' = 군청 본 사이트, '/health' = 보건소. linkMenuCd: 글 보기 링크에 쓸 메뉴 (리다이렉트 뒤 메뉴)
+// 시·군청 게시판 (고창군청·정읍시청이 같은 홈페이지 프로그램을 씀)
+// site: '' = 본 사이트, '/health' = 보건소. linkMenuCd: 글 보기 링크에 쓸 메뉴 (리다이렉트 뒤 메뉴)
 async function fetchGochang(sourceId, menuCd, boardId, site = '', linkMenuCd = menuCd) {
-  const html = await fetchHtml(`https://www.gochang.go.kr${site}/index.gochang?menuCd=${menuCd}`);
+  return fetchCityBoard({ host: 'www.gochang.go.kr', ext: 'gochang', keyPrefix: 'gochang', sourceId, menuCd, boardId, site, linkMenuCd });
+}
+
+async function fetchCityBoard({ host, ext, keyPrefix, sourceId, menuCd, boardId, site = '', linkMenuCd = menuCd }) {
+  const html = await fetchHtml(`https://${host}${site}/index.${ext}?menuCd=${menuCd}`);
   const re = new RegExp(`href="[^"]*boardId=${boardId}[^"]*dataSid=(\\d+)[^"]*"[^>]*>([\\s\\S]*?)</a>`, 'g');
   const seen = new Set();
   const out = [];
@@ -108,23 +118,67 @@ async function fetchGochang(sourceId, menuCd, boardId, site = '', linkMenuCd = m
     if (!title) continue;
     seen.add(sid);
     out.push({
-      key: `gochang:${sid}`,
+      key: `${keyPrefix}:${sid}`,
       source: sourceId,
       title,
-      link: `https://www.gochang.go.kr${site}/board/view.gochang?boardId=${boardId}&menuCd=${linkMenuCd}&dataSid=${sid}`,
+      link: `https://${host}${site}/board/view.${ext}?boardId=${boardId}&menuCd=${linkMenuCd}&dataSid=${sid}`,
     });
   }
   return out;
 }
 
-// 4. 당근알바
-async function fetchDaangn() {
+// 정읍시 고시공고 (새올 전자민원 시스템: POST로 목록 조회)
+const EMINWON = 'http://eminwon.jeongeup.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do';
+const EMINWON_COMMON = 'jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y';
+const eminwonLink = (id) =>
+  `${EMINWON}?${EMINWON_COMMON}&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=${id}`;
+
+async function fetchJeongeupNotice() {
+  const body =
+    `${EMINWON_COMMON}&method=selectListOfrNotAncmt&methodnm=selectListOfrNotAncmtHomepage&ofr_pageSize=30` +
+    '&epcCheck=&pageIndex=&not_ancmt_mgt_no=&cha_dep_code_nm=&list_gubun=&not_ancmt_sj=&not_ancmt_cn=&dept_nm=&cgg_code=' +
+    '&yyyy=&yyyymmdd=&recent_mm=&last_mm=&nodate_recent_mm=&nodate_last_mm=&not_ancmt_reg_no=&Key=B_Subject&temp=';
+  const res = await fetch(EMINWON, {
+    method: 'POST',
+    headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' },
+    body,
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const html = await res.text();
+  const out = [];
+  const seen = new Set();
+  const rowRe = /<tr[^>]*>(?:(?!<tr)[\s\S])*?searchDetail\('(\d+)'\)[\s\S]*?<\/tr>/g;
+  let m;
+  while ((m = rowRe.exec(html))) {
+    const id = m[1];
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const tds = [...m[0].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((x) => cleanText(x[1]));
+    let title = tds[2] || '';
+    // 목록에서 제목이 "..."로 잘리면 글을 열어 전체 제목을 가져옴
+    if (/(\.\.\.|…)$/.test(title)) {
+      try {
+        const d = await fetchHtml(eminwonLink(id));
+        const full = d.match(/>\s*제\s*목\s*<\/t[hd]>\s*<td[^>]*>([\s\S]*?)<\/td>/);
+        if (full && cleanText(full[1])) title = cleanText(full[1]);
+      } catch { /* 잘린 제목 그대로 */ }
+      await sleep(200);
+    }
+    if (!title) continue;
+    out.push({ key: `jeongeup-ofr:${id}`, source: 'jeongeup_notice', title, link: eminwonLink(id) });
+  }
+  return out;
+}
+
+// 당근알바
+async function fetchDaangn(sourceId = 'daangn', regionId = 2720) {
   const seen = new Set();
   const out = [];
   for (let i = 0; i < DAANGN_QUERIES.length; i++) {
     if (i > 0) await sleep(1000 + Math.random() * 1000);
     const q = encodeURIComponent(DAANGN_QUERIES[i]);
-    const html = await fetchHtml(`https://jobs.daangn.com/s?regionId=2720&query=${q}`);
+    const html = await fetchHtml(`https://jobs.daangn.com/s?regionId=${regionId}&query=${q}`);
     const re = /href="(\/job-posts\/[^"]+)"[\s\S]*?<h3[^>]*>([\s\S]*?)<\/h3>/g;
     let m;
     while ((m = re.exec(html))) {
@@ -136,7 +190,7 @@ async function fetchDaangn() {
       if (!title) continue;
       out.push({
         key: `daangn:${idPart}`,
-        source: 'daangn',
+        source: sourceId,
         title,
         link: `https://jobs.daangn.com${path}`,
       });
@@ -151,7 +205,11 @@ const FETCHERS = {
   gochang_notice: () => fetchGochang('gochang_notice', 'DOM_000000102003007000', 'BBS_0000180'),
   gochang_board: () => fetchGochang('gochang_board', 'DOM_000000102001001000', 'BBS_0000083'),
   health: () => fetchGochang('health', 'DOM_000001505001000000', 'BBS_0000083', '/health', 'DOM_000001505001001000'),
-  daangn: fetchDaangn,
+  daangn: () => fetchDaangn('daangn', 2720), // 전북 고창군 고창읍
+  jeongeup_news: () =>
+    fetchCityBoard({ host: 'www.jeongeup.go.kr', ext: 'jeongeup', keyPrefix: 'jeongeup', sourceId: 'jeongeup_news', menuCd: 'DOM_000000101001001000', boardId: 'BBS_0000012' }),
+  jeongeup_notice: fetchJeongeupNotice,
+  daangn_je: () => fetchDaangn('daangn_je', 2601), // 전북 정읍시 수성동
 };
 
 // ---------- 마감일 ----------
@@ -200,7 +258,7 @@ function parseDeadline(text, refYear) {
 // 글 하나의 마감일 확인. 반환: { deadline: 'YYYY-MM-DD'|null, closed: bool }
 async function fetchDeadline(item) {
   const html = await fetchHtml(item.link);
-  if (item.source === 'daangn') {
+  if (item.source.startsWith('daangn')) {
     const closed = /closed:!0/.test(html);
     const vt = html.match(/"validThrough"\s*:\s*"([^"]+)"/);
     let deadline = null;
@@ -246,4 +304,4 @@ async function fetchAll(keywords) {
   return { items, status };
 }
 
-module.exports = { SOURCES, fetchAll, fetchDeadline, parseDeadline, decodeEntities, cleanText, matchesKeywords, sleep };
+module.exports = { REGIONS, SOURCES, fetchAll, fetchDeadline, parseDeadline, decodeEntities, cleanText, matchesKeywords, sleep };
