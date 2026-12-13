@@ -39,6 +39,7 @@ function render() {
   if (!data) return;
   $('lastCheck').textContent = `마지막 확인: ${fmt(data.lastCheck)}`;
   $('keywords').textContent = data.keywords.join(', ');
+  $('pcOnly').textContent = data.pcOnly || '';
   $('warnings').replaceChildren(...data.warnings.map((m) => el('div', { className: 'warn', textContent: '⚠ ' + m })));
 
   const regions = data.regions || [];

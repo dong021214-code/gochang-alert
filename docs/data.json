@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-13T15:38:42.857Z",
+ "lastCheck": "2026-12-13T15:40:44.332Z",
  "warnings": [],
  "regions": [
   "고창",
@@ -35,11 +35,6 @@
    "id": "daangn",
    "region": "고창",
    "name": "당근알바"
-  },
-  {
-   "id": "gochang_family",
-   "region": "고창",
-   "name": "가족센터 채용"
   },
   {
    "id": "gochang_jobs",
@@ -87,11 +82,6 @@
    "name": "장애인복지관"
   },
   {
-   "id": "jeongeup_family",
-   "region": "정읍",
-   "name": "가족센터 채용"
-  },
-  {
    "id": "daangn_je",
    "region": "정읍",
    "name": "당근알바"
@@ -104,6 +94,7 @@
   "시니어",
   "어르신"
  ],
+ "pcOnly": "고창·정읍 가족센터 채용공고는 PC 프로그램에서만 확인돼요 (가족센터 사이트가 해외 서버 접속을 막아요).",
  "items": [
   {
    "key": "jjb:1863",
@@ -162,56 +153,6 @@
    "link": "https://www.jeongeup.go.kr/board/view.jeongeup?boardId=BBS_0000047&menuCd=DOM_000000103006004005&dataSid=1351199",
    "firstSeen": "2026-12-13T15:38:42.857Z",
    "deadline": "2025-01-16",
-   "closed": false,
-   "deadlineChecked": true
-  },
-  {
-   "key": "family-jeongeup:273921",
-   "source": "jeongeup_family",
-   "title": "2026-55, 법무부 지원형 사회통합 프로그램 강사 채용 공고",
-   "link": "https://jeongeup.familynet.or.kr/center/lay1/bbs/S295T311C313/A/7/view.do?article_seq=273921",
-   "firstSeen": "2026-12-13T15:38:42.857Z",
-   "deadline": null,
-   "closed": false,
-   "deadlineChecked": true
-  },
-  {
-   "key": "family-gochang:265850",
-   "source": "gochang_family",
-   "title": "2026년 다문화이해프로그램 강사 채용 공고",
-   "link": "https://gochang.familynet.or.kr/center/lay1/bbs/S295T311C313/A/7/view.do?article_seq=265850",
-   "firstSeen": "2026-12-13T15:38:42.857Z",
-   "deadline": "2026-10-21",
-   "closed": false,
-   "deadlineChecked": true
-  },
-  {
-   "key": "family-gochang:239995",
-   "source": "gochang_family",
-   "title": "가족봉사단 피부마사지 강사채용 공고",
-   "link": "https://gochang.familynet.or.kr/center/lay1/bbs/S295T311C313/A/7/view.do?article_seq=239995",
-   "firstSeen": "2026-12-13T15:38:42.857Z",
-   "deadline": "2026-03-18",
-   "closed": false,
-   "deadlineChecked": true
-  },
-  {
-   "key": "family-gochang:237993",
-   "source": "gochang_family",
-   "title": "2026년 이중언어 학습지원 신규 이중언어 강사 채용 재공고",
-   "link": "https://gochang.familynet.or.kr/center/lay1/bbs/S295T311C313/A/7/view.do?article_seq=237993",
-   "firstSeen": "2026-12-13T15:38:42.857Z",
-   "deadline": "2026-03-03",
-   "closed": false,
-   "deadlineChecked": true
-  },
-  {
-   "key": "family-gochang:236360",
-   "source": "gochang_family",
-   "title": "2026년 이중언어학습지원 신규 이중언어강사 채용",
-   "link": "https://gochang.familynet.or.kr/center/lay1/bbs/S295T311C313/A/7/view.do?article_seq=236360",
-   "firstSeen": "2026-12-13T15:38:42.857Z",
-   "deadline": "2026-02-12",
    "closed": false,
    "deadlineChecked": true
   },

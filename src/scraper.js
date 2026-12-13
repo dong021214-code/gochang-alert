@@ -325,16 +325,17 @@ function matchesKeywords(title, keywords) {
 }
 
 // 모든 소스 확인. 반환: { items: [...필터 통과], status: { [id]: { ok, count, matched, error } } }
-async function fetchAll(keywords) {
+async function fetchAll(keywords, onlyIds) {
   const status = {};
   const items = [];
+  const LIST = onlyIds ? SOURCES.filter((x) => onlyIds.includes(x.id)) : SOURCES;
   // 동시에 3곳씩만 (한 사이트에 요청이 몰리면 빈 응답이 올 때가 있음). 실패하거나 0개면 한 번 더 시도.
-  const results = new Array(SOURCES.length);
+  const results = new Array(LIST.length);
   let next = 0;
   const worker = async () => {
-    while (next < SOURCES.length) {
+    while (next < LIST.length) {
       const idx = next++;
-      const s = SOURCES[idx];
+      const s = LIST[idx];
       let r;
       for (let attempt = 0; attempt < 2; attempt++) {
         try {

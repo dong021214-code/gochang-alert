@@ -1,3 +1,5 @@
 {
-  "keywords": ["강사", "지도자", "실버", "시니어", "어르신"]
+  "keywords": ["강사", "지도자", "실버", "시니어", "어르신"],
+  "skipSources": ["gochang_family", "jeongeup_family"],
+  "pcOnlyNote": "고창·정읍 가족센터 채용공고는 PC 프로그램에서만 확인돼요 (가족센터 사이트가 해외 서버 접속을 막아요)."
 }

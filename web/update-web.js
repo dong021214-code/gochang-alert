@@ -13,9 +13,12 @@ const KEEP_DAYS = 120; // 이보다 오래된 공고는 목록에서 정리
 (async () => {
   let prev = { items: [] };
   try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch { /* 첫 실행 */ }
-  const items = new Map(prev.items.map((i) => [i.key, i]));
+  // 가족센터(familynet.or.kr)는 해외 서버(GitHub) 접속을 막아서 웹에서는 뺌 (PC 프로그램에서는 확인됨)
+  const sources = SOURCES.filter((s) => !(CONFIG.skipSources || []).includes(s.id));
+  const ids = new Set(sources.map((s) => s.id));
+  const items = new Map(prev.items.filter((i) => ids.has(i.source)).map((i) => [i.key, i]));
 
-  const { items: found, status } = await fetchAll(CONFIG.keywords);
+  const { items: found, status } = await fetchAll(CONFIG.keywords, [...ids]);
   const now = new Date().toISOString();
   let added = 0;
   for (const it of found) {
@@ -35,7 +38,7 @@ const KEEP_DAYS = 120; // 이보다 오래된 공고는 목록에서 정리
   }
 
   const warnings = [];
-  for (const s of SOURCES) {
+  for (const s of sources) {
     const st = status[s.id];
     console.log(`${s.region} ${s.name}: ${st.ok ? `읽음 ${st.count}, 통과 ${st.matched}` : `실패 ${st.error}`}`);
     if (!st.ok) warnings.push(`${s.region} ${s.name} 확인 실패`);
@@ -50,7 +53,7 @@ const KEEP_DAYS = 120; // 이보다 오래된 공고는 목록에서 정리
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(
     OUT,
-    JSON.stringify({ lastCheck: now, warnings, regions: REGIONS, sources: SOURCES, keywords: CONFIG.keywords, items: list }, null, 1),
+    JSON.stringify({ lastCheck: now, warnings, regions: REGIONS, sources, keywords: CONFIG.keywords, pcOnly: CONFIG.pcOnlyNote || '', items: list }, null, 1),
     'utf8'
   );
   console.log(`새 공고 ${added}건, 전체 ${list.length}건 저장`);
