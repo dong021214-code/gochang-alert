@@ -54,7 +54,51 @@ function publicState() {
     lastCheck: data.lastCheck,
     warnings: data.warnings,
     checking,
+    version: app.getVersion(),
+    updateReady,
   };
+}
+
+// ---------- 자동 업데이트 (설치한 프로그램에서만; GitHub 릴리스에서 새 버전을 받음) ----------
+let updateReady = null; // 받아 둔 새 버전 번호
+function logUpdate(msg) {
+  try {
+    fs.appendFileSync(path.join(app.getPath('userData'), 'update.log'), `${new Date().toISOString()} ${msg}\n`, 'utf8');
+  } catch { /* 무시 */ }
+}
+
+function installUpdateNow() {
+  if (!updateReady) return;
+  quitting = true;
+  const { autoUpdater } = require('electron-updater');
+  autoUpdater.quitAndInstall(true, true); // 조용히 설치하고 다시 켜기
+}
+
+function setupAutoUpdate() {
+  if (!app.isPackaged) return;
+  let autoUpdater;
+  try { ({ autoUpdater } = require('electron-updater')); } catch (e) { logUpdate('불러오기 실패 ' + e.message); return; }
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = !process.env.GOCHANG_NO_INSTALL; // 테스트할 때만 끔
+  autoUpdater.logger = { info: logUpdate, warn: logUpdate, error: logUpdate, debug: () => {} };
+  autoUpdater.on('update-available', (i) => logUpdate(`새 버전 있음 ${i.version}`));
+  autoUpdater.on('update-not-available', (i) => logUpdate(`최신 버전 ${i.version}`));
+  autoUpdater.on('error', (e) => logUpdate('오류 ' + (e && e.message)));
+  autoUpdater.on('update-downloaded', (i) => {
+    updateReady = i.version;
+    logUpdate(`받기 완료 ${i.version}`);
+    pushState();
+    if (process.env.GOCHANG_NO_INSTALL) return;
+    // 창이 숨어 있으면(트레이 상태) 바로 조용히 설치, 보고 있으면 알림만 띄우고 다음 종료 때 설치
+    if (!win || win.isDestroyed() || !win.isVisible()) {
+      setTimeout(installUpdateNow, 5000);
+    } else {
+      notify({ title: APP_NAME, body: `새 버전 ${i.version}이 준비됐어요. 창 위쪽 [지금 업데이트]를 누르거나 다음에 켤 때 적용돼요.`, onClick: showWindow });
+    }
+  });
+  const run = () => autoUpdater.checkForUpdates().catch((e) => logUpdate('확인 실패 ' + e.message));
+  setTimeout(run, 30 * 1000);
+  setInterval(run, 6 * 3600 * 1000);
 }
 
 function pushState() {
@@ -236,6 +280,7 @@ function createTray() {
 
 // ---------- IPC ----------
 ipcMain.handle('get-state', () => publicState());
+ipcMain.handle('install-update', () => installUpdateNow());
 ipcMain.handle('check-now', () => check());
 ipcMain.handle('open-item', (_e, key) => openItem(key));
 ipcMain.handle('mark-all-read', () => {
@@ -272,6 +317,7 @@ if (!app.requestSingleInstanceLock()) {
     applyLoginItem();
     check();
     startScheduler();
+    setupAutoUpdate();
   });
 
   app.on('before-quit', () => { quitting = true; });

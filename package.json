@@ -1,7 +1,7 @@
 {
   "name": "gochang-alert-app",
   "productName": "고창 강사 공고 알림",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "고창·정읍 지역 시니어/어르신 강사 공고 알림",
   "main": "src/main.js",
   "author": "동영",
@@ -30,7 +30,8 @@
     "win": {
       "target": "nsis",
       "icon": "build/icon.png",
-      "signExecutable": false
+      "signExecutable": false,
+      "artifactName": "GochangAlert-Setup-${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,
@@ -38,11 +39,23 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "고창 강사 공고 알림"
-    }
+      "shortcutName": "고창 강사 공고 알림",
+      "artifactName": "GochangAlert-Setup-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "dong021214-code",
+        "repo": "gochang-alert",
+        "releaseType": "release"
+      }
+    ]
   },
   "allowScripts": {
     "electron@39.8.10": true,
     "electron-winstaller@5.4.0": true
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }

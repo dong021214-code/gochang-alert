@@ -56,6 +56,10 @@ function render() {
   $('btnCheck').disabled = state.checking;
   $('btnCheck').textContent = state.checking ? '확인 중…' : '지금 확인';
 
+  $('updateBar').hidden = !state.updateReady;
+  if (state.updateReady) $('updateText').textContent = `새 버전 ${state.updateReady}이 준비됐어요.`;
+  $('versionText').textContent = `프로그램 버전 ${state.version} · 새 버전이 나오면 자동으로 업데이트돼요.`;
+
   const w = $('warnings');
   w.replaceChildren(...state.warnings.map((m) => el('div', { className: 'warn', textContent: '⚠ ' + m })));
 
@@ -168,6 +172,7 @@ $('btnSave').onclick = async () => {
 };
 
 $('btnCheck').onclick = () => window.api.checkNow();
+$('btnUpdate').onclick = () => { $('btnUpdate').disabled = true; $('btnUpdate').textContent = '설치 중…'; window.api.installUpdate(); };
 $('btnReadAll').onclick = () => window.api.markAllRead();
 $('search').addEventListener('input', (e) => { query = e.target.value; render(); });
 hideClosed = localStorage.getItem('hideClosed') === '1';
