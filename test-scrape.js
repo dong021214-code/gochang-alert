@@ -30,7 +30,7 @@ const KEYWORDS = ['강사', '지도자', '실버', '시니어', '어르신'];
       if (hit) {
         let dl = '';
         try { const r = await fetchDeadline(it); dl = `  [마감 ${r.deadline || '없음'}${r.closed ? ', 마감됨' : ''}]`; } catch (e) { dl = `  [마감 확인 실패: ${e.message}]`; }
-        console.log(`  ★ ${it.title}${dl}`);
+        console.log(`  ★ ${it.title}${it.town ? ` <${it.town}>` : ""}${dl}`);
       } else if (process.argv.includes('--all')) console.log(`    ${it.title}`);
     }
   }

@@ -1,89 +1,172 @@
 {
- "lastCheck": "2026-12-13T15:40:44.332Z",
+ "lastCheck": "2026-12-13T16:18:46.019Z",
  "warnings": [],
  "regions": [
-  "고창",
-  "정읍"
+  "고창군",
+  "정읍시"
  ],
+ "towns": {
+  "고창군": [
+   "고창읍",
+   "고수면",
+   "아산면",
+   "무장면",
+   "공음면",
+   "상하면",
+   "해리면",
+   "성송면",
+   "대산면",
+   "심원면",
+   "흥덕면",
+   "성내면",
+   "신림면",
+   "부안면"
+  ],
+  "정읍시": [
+   "신태인읍",
+   "북면",
+   "입암면",
+   "소성면",
+   "고부면",
+   "영원면",
+   "덕천면",
+   "이평면",
+   "정우면",
+   "태인면",
+   "감곡면",
+   "옹동면",
+   "칠보면",
+   "산내면",
+   "산외면",
+   "수성동",
+   "장명동",
+   "내장상동",
+   "시기동",
+   "초산동",
+   "연지동",
+   "농소동",
+   "상교동"
+  ]
+ },
  "sources": [
   {
    "id": "bokun",
-   "region": "고창",
+   "region": "고창군",
    "name": "노인복지관"
   },
   {
    "id": "gochang_job",
-   "region": "고창",
+   "region": "고창군",
    "name": "군청 채용"
   },
   {
    "id": "gochang_notice",
-   "region": "고창",
+   "region": "고창군",
    "name": "군청 고시"
   },
   {
    "id": "gochang_board",
-   "region": "고창",
+   "region": "고창군",
    "name": "군청 공지"
   },
   {
    "id": "health",
-   "region": "고창",
+   "region": "고창군",
    "name": "보건소"
   },
   {
    "id": "daangn",
-   "region": "고창",
+   "region": "고창군",
    "name": "당근알바"
   },
   {
    "id": "gochang_jobs",
-   "region": "고창",
+   "region": "고창군",
    "name": "군청 구인등록"
   },
   {
    "id": "gochang_nanum",
-   "region": "고창",
+   "region": "고창군",
    "name": "자원봉사센터"
   },
   {
    "id": "gochang_welfare",
-   "region": "고창",
+   "region": "고창군",
    "name": "군청 복지알림"
   },
   {
+   "id": "gochang_town",
+   "region": "고창군",
+   "name": "읍면소식"
+  },
+  {
+   "id": "gochang_lib",
+   "region": "고창군",
+   "name": "도서관 공지"
+  },
+  {
+   "id": "gochang_lib_event",
+   "region": "고창군",
+   "name": "도서관 행사"
+  },
+  {
+   "id": "gochang_culture",
+   "region": "고창군",
+   "name": "문화도시센터"
+  },
+  {
+   "id": "gochang_culture_job",
+   "region": "고창군",
+   "name": "문화관광재단 채용"
+  },
+  {
+   "id": "gochang_maeul",
+   "region": "고창군",
+   "name": "공동체지원센터"
+  },
+  {
+   "id": "gochang_edu",
+   "region": "고창군",
+   "name": "교육지원청 강사·채용"
+  },
+  {
    "id": "jeongeup_news",
-   "region": "정읍",
+   "region": "정읍시",
    "name": "시청 새소식"
   },
   {
    "id": "jeongeup_notice",
-   "region": "정읍",
+   "region": "정읍시",
    "name": "시청 고시공고"
   },
   {
    "id": "jeongeup_org",
-   "region": "정읍",
+   "region": "정읍시",
    "name": "기관단체소식"
   },
   {
    "id": "jeongeup_lll",
-   "region": "정읍",
+   "region": "정읍시",
    "name": "평생학습관"
   },
   {
    "id": "jeongeup_women",
-   "region": "정읍",
+   "region": "정읍시",
    "name": "여성문화관"
   },
   {
    "id": "jeongeup_jjb",
-   "region": "정읍",
+   "region": "정읍시",
    "name": "장애인복지관"
   },
   {
+   "id": "jeongeup_edu",
+   "region": "정읍시",
+   "name": "교육지원청 강사·채용"
+  },
+  {
    "id": "daangn_je",
-   "region": "정읍",
+   "region": "정읍시",
    "name": "당근알바"
   }
  ],
@@ -97,6 +180,237 @@
  "pcOnly": "고창·정읍 가족센터 채용공고는 PC 프로그램에서만 확인돼요 (가족센터 사이트가 해외 서버 접속을 막아요).",
  "items": [
   {
+   "key": "jbedu-jbjue:7014528",
+   "source": "jeongeup_edu",
+   "title": "2027학년도 정읍남초등학교 늘봄학교 프로그램 개인위탁 외부강사 공모",
+   "link": "https://office.jbedu.kr/jbjue/M01070501/view/7014528.do",
+   "town": "",
+   "firstSeen": "2026-12-13T16:18:46.019Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "jbedu-jbjue:7001644",
+   "source": "jeongeup_edu",
+   "title": "신태인초병설유치원 겨울방학 중 방과후 과정 전일제 강사(2차)",
+   "link": "https://office.jbedu.kr/jbjue/M01070501/view/7001644.do",
+   "town": "신태인읍",
+   "firstSeen": "2026-12-13T16:18:46.019Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "jbedu-jbjue:7001462",
+   "source": "jeongeup_edu",
+   "title": "2026. 정읍북초 늘봄학교 프로그램 외부강사 모집 공고(미술)",
+   "link": "https://office.jbedu.kr/jbjue/M01070501/view/7001462.do",
+   "town": "",
+   "firstSeen": "2026-12-13T16:18:46.019Z",
+   "deadline": "2026-12-08",
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "jbedu-jbjue:6999632",
+   "source": "jeongeup_edu",
+   "title": "2026. 정읍초등학교 선택형(돌봄)프로그램 겨울방학 특별활동 외부강사 모집",
+   "link": "https://office.jbedu.kr/jbjue/M01070501/view/6999632.do",
+   "town": "",
+   "firstSeen": "2026-12-13T16:18:46.019Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "jbedu-jbjue:6990365",
+   "source": "jeongeup_edu",
+   "title": "2027학년도 4차산업체험문화공간 시간제강사 모집 공고",
+   "link": "https://office.jbedu.kr/jbjue/M010701/view/6990365.do",
+   "town": "",
+   "firstSeen": "2026-12-13T16:18:46.019Z",
+   "deadline": "2026-12-02",
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "jbedu-jbjue:6631738",
+   "source": "jeongeup_edu",
+   "title": "2026년도 단기보결 수업지원 강사 인력풀 모집 공고(상시)",
+   "link": "https://office.jbedu.kr/jbjue/M010701/view/6631738.do",
+   "town": "",
+   "firstSeen": "2026-12-13T16:18:46.019Z",
+   "deadline": "2026-01-23",
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "jbedu-gce:7010968",
+   "source": "gochang_edu",
+   "title": "2026학년도 고창북중학교 방과후학교(축구1명) 외부강사 채용 계획 공고",
+   "link": "https://office.jbedu.kr/gce/MABBDAEAC/view/7010968.do",
+   "town": "",
+   "firstSeen": "2026-12-13T16:18:46.019Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "jbedu-gce:7006023",
+   "source": "gochang_edu",
+   "title": "2026. 고창남초 겨울방학 중 선택형(돌봄) 프로그램 외부강사 모집 공고",
+   "link": "https://office.jbedu.kr/gce/M01050701/view/7006023.do",
+   "town": "",
+   "firstSeen": "2026-12-13T16:18:46.019Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "jbedu-gce:6988473",
+   "source": "gochang_edu",
+   "title": "2026.고창북고등학교 방과후강사(축구-필드코치) 외부강사 채용 계획 공고",
+   "link": "https://office.jbedu.kr/gce/M01050701/view/6988473.do",
+   "town": "",
+   "firstSeen": "2026-12-13T16:18:46.019Z",
+   "deadline": "2026-11-25",
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "jbedu-gce:6985240",
+   "source": "gochang_edu",
+   "title": "[고창초등학교] 2026학년도 기간제교원(전일제강사) 모집 공고",
+   "link": "https://office.jbedu.kr/gce/M01050701/view/6985240.do",
+   "town": "",
+   "firstSeen": "2026-12-13T16:18:46.019Z",
+   "deadline": "2026-11-19",
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "jbedu-gce:6934303",
+   "source": "gochang_edu",
+   "title": "2026학년도 고창북중학교 방과후학교(축구2명) 외부강사 채용 계획 공고",
+   "link": "https://office.jbedu.kr/gce/MABBDAEAC/view/6934303.do",
+   "town": "",
+   "firstSeen": "2026-12-13T16:18:46.019Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "jbedu-gce:6870805",
+   "source": "gochang_edu",
+   "title": "2026학년도 2학기 고창북중학교 방과후학교 개인위탁 강사 모집 공고 (바이올린, 축구)",
+   "link": "https://office.jbedu.kr/gce/MABBDAEAC/view/6870805.do",
+   "town": "",
+   "firstSeen": "2026-12-13T16:18:46.019Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "jbedu-gce:6662984",
+   "source": "gochang_edu",
+   "title": "2026학년도 신림중학교 방과후학교 개인위탁 외부강사 모집공고",
+   "link": "https://office.jbedu.kr/gce/MABBDAEAC/view/6662984.do",
+   "town": "신림면",
+   "firstSeen": "2026-12-13T16:18:46.019Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "jbedu-gce:6657030",
+   "source": "gochang_edu",
+   "title": "2026학년도 방과후학교 개인위탁 외부강사 모집 공고(2차)",
+   "link": "https://office.jbedu.kr/gce/MABBDAEAC/view/6657030.do",
+   "town": "",
+   "firstSeen": "2026-12-13T16:18:46.019Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "jbedu-gce:6651993",
+   "source": "gochang_edu",
+   "title": "2026학년도 고창중학교 방과후학교 개인위탁 외부강사 공모",
+   "link": "https://office.jbedu.kr/gce/MABBDAEAC/view/6651993.do",
+   "town": "",
+   "firstSeen": "2026-12-13T16:18:46.019Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "jbedu-gce:6650024",
+   "source": "gochang_edu",
+   "title": "2026학년도 상하중학교 방과후학교 개인위탁 외부강사 공모(락밴드)",
+   "link": "https://office.jbedu.kr/gce/MABBDAEAC/view/6650024.do",
+   "town": "상하면",
+   "firstSeen": "2026-12-13T16:18:46.019Z",
+   "deadline": "2026-02-12",
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "jbedu-gce:6644650",
+   "source": "gochang_edu",
+   "title": "2026학년도 성내중학교 방과후학교 개인위탁 외부강사 1차 공모",
+   "link": "https://office.jbedu.kr/gce/MABBDAEAC/view/6644650.do",
+   "town": "성내면",
+   "firstSeen": "2026-12-13T16:18:46.019Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "jbedu-gce:6444023",
+   "source": "gochang_edu",
+   "title": "2025학년도 방과후학교(요리부) 개인위탁 외부강사 모집 공고",
+   "link": "https://office.jbedu.kr/gce/MABBDAEAC/view/6444023.do",
+   "town": "",
+   "firstSeen": "2026-12-13T16:18:46.019Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "jbedu-gce:6441909",
+   "source": "gochang_edu",
+   "title": "2025학년도 2학기 방과후학교 개인위탁 외부강사 공모(3차)",
+   "link": "https://office.jbedu.kr/gce/MABBDAEAC/view/6441909.do",
+   "town": "",
+   "firstSeen": "2026-12-13T16:18:46.019Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "gccc23:74",
+   "source": "gochang_culture",
+   "title": "고창군 어르신 인생기록 2 「삶은 그렇게 길이 되었다」 출판기념회 개최 시간 변경",
+   "link": "http://gccc23.co.kr/bbs/board.php?bo_table=gccc23_no&wr_id=74",
+   "town": "",
+   "firstSeen": "2026-12-13T16:18:46.019Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "gccc23:71",
+   "source": "gochang_culture",
+   "title": "고창군 어르신 인생기록 2 「삶은 그렇게 길이 되었다」 출판기념회",
+   "link": "http://gccc23.co.kr/bbs/board.php?bo_table=gccc23_no&wr_id=71",
+   "town": "",
+   "firstSeen": "2026-12-13T16:18:46.019Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
    "key": "jjb:1863",
    "source": "jeongeup_jjb",
    "title": "2027년 정읍시장애인종합복지관 프로그램 시간제 강사 채용",
@@ -104,7 +418,8 @@
    "firstSeen": "2026-12-13T15:38:42.857Z",
    "deadline": "2026-12-18",
    "closed": false,
-   "deadlineChecked": true
+   "deadlineChecked": true,
+   "town": ""
   },
   {
    "key": "jjb:1855",
@@ -114,7 +429,8 @@
    "firstSeen": "2026-12-13T15:38:42.857Z",
    "deadline": "2026-11-20",
    "closed": false,
-   "deadlineChecked": true
+   "deadlineChecked": true,
+   "town": ""
   },
   {
    "key": "jeongeup:1416164",
@@ -124,7 +440,8 @@
    "firstSeen": "2026-12-13T15:38:42.857Z",
    "deadline": "2026-07-22",
    "closed": false,
-   "deadlineChecked": true
+   "deadlineChecked": true,
+   "town": ""
   },
   {
    "key": "jeongeup:1415365",
@@ -134,7 +451,8 @@
    "firstSeen": "2026-12-13T15:38:42.857Z",
    "deadline": "2026-07-16",
    "closed": false,
-   "deadlineChecked": true
+   "deadlineChecked": true,
+   "town": ""
   },
   {
    "key": "jeongeup:1396624",
@@ -144,7 +462,8 @@
    "firstSeen": "2026-12-13T15:38:42.857Z",
    "deadline": "2026-01-14",
    "closed": false,
-   "deadlineChecked": true
+   "deadlineChecked": true,
+   "town": ""
   },
   {
    "key": "jeongeup:1351199",
@@ -154,7 +473,8 @@
    "firstSeen": "2026-12-13T15:38:42.857Z",
    "deadline": "2025-01-16",
    "closed": false,
-   "deadlineChecked": true
+   "deadlineChecked": true,
+   "town": ""
   },
   {
    "key": "jeongeup-ofr:51232",
@@ -164,7 +484,8 @@
    "firstSeen": "2026-12-13T15:02:37.009Z",
    "deadline": "2026-12-16",
    "closed": false,
-   "deadlineChecked": true
+   "deadlineChecked": true,
+   "town": ""
   },
   {
    "key": "jeongeup-ofr:51217",
@@ -174,7 +495,8 @@
    "firstSeen": "2026-12-13T14:59:47.521Z",
    "deadline": "2026-12-18",
    "closed": false,
-   "deadlineChecked": true
+   "deadlineChecked": true,
+   "town": "고부면"
   },
   {
    "key": "gochang:839606",
@@ -184,7 +506,8 @@
    "firstSeen": "2026-12-13T13:14:16.812Z",
    "deadline": "2026-12-17",
    "closed": false,
-   "deadlineChecked": true
+   "deadlineChecked": true,
+   "town": ""
   },
   {
    "key": "gochang:838125",
@@ -194,7 +517,8 @@
    "firstSeen": "2026-12-13T13:14:16.812Z",
    "deadline": "2026-11-26",
    "closed": false,
-   "deadlineChecked": true
+   "deadlineChecked": true,
+   "town": ""
   },
   {
    "key": "daangn:cj6e77bsrd3r",
@@ -204,7 +528,8 @@
    "firstSeen": "2026-12-13T13:14:16.812Z",
    "deadline": "2026-12-14",
    "closed": false,
-   "deadlineChecked": true
+   "deadlineChecked": true,
+   "town": ""
   },
   {
    "key": "daangn:1weyfgobuu3v",
@@ -214,7 +539,8 @@
    "firstSeen": "2026-12-13T13:14:16.812Z",
    "deadline": "2026-12-07",
    "closed": false,
-   "deadlineChecked": true
+   "deadlineChecked": true,
+   "town": ""
   },
   {
    "key": "bokun:163",
@@ -224,7 +550,8 @@
    "firstSeen": "2026-12-13T13:14:16.812Z",
    "deadline": "2026-12-15",
    "closed": false,
-   "deadlineChecked": true
+   "deadlineChecked": true,
+   "town": ""
   },
   {
    "key": "bokun:162",
@@ -234,7 +561,8 @@
    "firstSeen": "2026-12-13T13:14:16.812Z",
    "deadline": "2026-12-15",
    "closed": false,
-   "deadlineChecked": true
+   "deadlineChecked": true,
+   "town": ""
   }
  ]
 }

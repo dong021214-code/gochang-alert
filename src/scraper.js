@@ -4,27 +4,57 @@
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
-const REGIONS = ['고창', '정읍'];
+const REGIONS = ['고창군', '정읍시'];
+
+// 읍면(동). 공고 제목·작성 부서에서 이름을 찾아 어느 읍면 공고인지 표시함
+const TOWNS = {
+  고창군: ['고창읍', '고수면', '아산면', '무장면', '공음면', '상하면', '해리면', '성송면', '대산면', '심원면', '흥덕면', '성내면', '신림면', '부안면'],
+  정읍시: ['신태인읍', '북면', '입암면', '소성면', '고부면', '영원면', '덕천면', '이평면', '정우면', '태인면', '감곡면', '옹동면', '칠보면', '산내면', '산외면',
+    '수성동', '장명동', '내장상동', '시기동', '초산동', '연지동', '농소동', '상교동'],
+};
+// 이름이 다른 지명과 겹치는 곳은 '○○면'처럼 정확히 쓴 것만 인정 (고창=군 이름, 부안·아산=다른 시군, 북면, 내장산)
+const TOWN_STRICT = new Set(['고창읍', '부안면', '아산면', '북면', '내장상동']);
+const TOWN_SUFFIX = '초등|초|중학|중|고등|고|작은도서관|주민|행복센터|우체국|보건지소|지역아동|경로당|노인|복지|파출소|농협|마을|유치원|체육관|문화의집';
+const TOWN_RE = {};
+for (const [region, towns] of Object.entries(TOWNS)) {
+  TOWN_RE[region] = towns.map((t) => {
+    const base = t.slice(0, -1);
+    const pat = TOWN_STRICT.has(t) ? t : `${base}(?:${t.slice(-1)}|${TOWN_SUFFIX})`;
+    return [t, new RegExp(`(?:(?<![가-힣])|(?<=고창|정읍))${pat}`)];
+  });
+}
+function detectTown(region, text) {
+  for (const [t, re] of TOWN_RE[region] || []) if (re.test(text || '')) return t;
+  return '';
+}
 
 const SOURCES = [
-  { id: 'bokun', region: '고창', name: '노인복지관' },
-  { id: 'gochang_job', region: '고창', name: '군청 채용' },
-  { id: 'gochang_notice', region: '고창', name: '군청 고시' },
-  { id: 'gochang_board', region: '고창', name: '군청 공지' },
-  { id: 'health', region: '고창', name: '보건소' },
-  { id: 'daangn', region: '고창', name: '당근알바' },
-  { id: 'gochang_family', region: '고창', name: '가족센터 채용' },
-  { id: 'gochang_jobs', region: '고창', name: '군청 구인등록' },
-  { id: 'gochang_nanum', region: '고창', name: '자원봉사센터' },
-  { id: 'gochang_welfare', region: '고창', name: '군청 복지알림' },
-  { id: 'jeongeup_news', region: '정읍', name: '시청 새소식' },
-  { id: 'jeongeup_notice', region: '정읍', name: '시청 고시공고' },
-  { id: 'jeongeup_org', region: '정읍', name: '기관단체소식' },
-  { id: 'jeongeup_lll', region: '정읍', name: '평생학습관' },
-  { id: 'jeongeup_women', region: '정읍', name: '여성문화관' },
-  { id: 'jeongeup_jjb', region: '정읍', name: '장애인복지관' },
-  { id: 'jeongeup_family', region: '정읍', name: '가족센터 채용' },
-  { id: 'daangn_je', region: '정읍', name: '당근알바' },
+  { id: 'bokun', region: '고창군', name: '노인복지관' },
+  { id: 'gochang_job', region: '고창군', name: '군청 채용' },
+  { id: 'gochang_notice', region: '고창군', name: '군청 고시' },
+  { id: 'gochang_board', region: '고창군', name: '군청 공지' },
+  { id: 'health', region: '고창군', name: '보건소' },
+  { id: 'daangn', region: '고창군', name: '당근알바' },
+  { id: 'gochang_family', region: '고창군', name: '가족센터 채용' },
+  { id: 'gochang_jobs', region: '고창군', name: '군청 구인등록' },
+  { id: 'gochang_nanum', region: '고창군', name: '자원봉사센터' },
+  { id: 'gochang_welfare', region: '고창군', name: '군청 복지알림' },
+  { id: 'gochang_town', region: '고창군', name: '읍면소식' },
+  { id: 'gochang_lib', region: '고창군', name: '도서관 공지' },
+  { id: 'gochang_lib_event', region: '고창군', name: '도서관 행사' },
+  { id: 'gochang_culture', region: '고창군', name: '문화도시센터' },
+  { id: 'gochang_culture_job', region: '고창군', name: '문화관광재단 채용' },
+  { id: 'gochang_maeul', region: '고창군', name: '공동체지원센터' },
+  { id: 'gochang_edu', region: '고창군', name: '교육지원청 강사·채용' },
+  { id: 'jeongeup_news', region: '정읍시', name: '시청 새소식' },
+  { id: 'jeongeup_notice', region: '정읍시', name: '시청 고시공고' },
+  { id: 'jeongeup_org', region: '정읍시', name: '기관단체소식' },
+  { id: 'jeongeup_lll', region: '정읍시', name: '평생학습관' },
+  { id: 'jeongeup_women', region: '정읍시', name: '여성문화관' },
+  { id: 'jeongeup_jjb', region: '정읍시', name: '장애인복지관' },
+  { id: 'jeongeup_family', region: '정읍시', name: '가족센터 채용' },
+  { id: 'jeongeup_edu', region: '정읍시', name: '교육지원청 강사·채용' },
+  { id: 'daangn_je', region: '정읍시', name: '당근알바' },
 ];
 
 const DAANGN_QUERIES = ['강사', '실버', '시니어', '어르신'];
@@ -134,8 +164,14 @@ async function fetchGochang(sourceId, menuCd, boardId, site = '', linkMenuCd) {
   return fetchCityBoard({ host: 'www.gochang.go.kr', ext: 'gochang', keyPrefix: 'gochang', sourceId, menuCd, boardId, site, linkMenuCd });
 }
 
-async function fetchCityBoard({ host, ext, keyPrefix, sourceId, menuCd, boardId, site = '', linkMenuCd }) {
-  const { url: finalUrl, text: html } = await fetchPage(`https://${host}${site}/index.${ext}?menuCd=${menuCd}`);
+async function fetchCityBoard({ host, ext, keyPrefix, sourceId, menuCd, boardId, site = '', linkMenuCd, pages = 1 }) {
+  const first = await fetchPage(`https://${host}${site}/index.${ext}?menuCd=${menuCd}`);
+  const finalUrl = first.url;
+  let html = first.text;
+  // 글이 많이 올라오는 게시판은 2쪽 이상도 읽음
+  for (let p = 2; p <= pages; p++) {
+    html += await fetchHtml(`https://${host}${site}/board/list.${ext}?boardId=${boardId}&menuCd=${menuCd}&startPage=${p}`);
+  }
   // 글 링크에는 리다이렉트된 뒤의 메뉴 번호를 씀 (주어지지 않았을 때)
   if (!linkMenuCd) linkMenuCd = (finalUrl.match(/menuCd=(DOM_\d+)/) || [])[1] || menuCd;
   const re = new RegExp(`href="[^"]*boardId=${boardId}[^"]*dataSid=(\\d+)[^"]*"[^>]*>([\\s\\S]*?)</a>`, 'g');
@@ -152,6 +188,7 @@ async function fetchCityBoard({ host, ext, keyPrefix, sourceId, menuCd, boardId,
       key: `${keyPrefix}:${sid}`,
       source: sourceId,
       title,
+      townText: cleanText(m[2]), // 작성 부서(예: 대산면주민행복센터)까지 포함
       link: `https://${host}${site}/board/view.${ext}?boardId=${boardId}&menuCd=${linkMenuCd}&dataSid=${sid}`,
     });
   }
@@ -230,6 +267,24 @@ async function fetchDaangn(sourceId = 'daangn', regionId = 2720) {
   return out;
 }
 
+// 전북교육청 교육지원청 게시판 (office.jbedu.kr): 학교 방과후·외부강사 채용 공고가 올라옴
+async function fetchJbedu({ office, codes, sourceId }) {
+  const out = [];
+  const seen = new Set();
+  for (const code of codes) {
+    const html = await fetchHtml(`https://office.jbedu.kr/${office}/${code}/index.do`);
+    const re = new RegExp(`href="[^"]*/${office}/${code}/view/(\\d+)\\.do[^"]*"[^>]*>([\\s\\S]*?)</a>`, 'g');
+    for (const m of html.matchAll(re)) {
+      if (seen.has(m[1])) continue;
+      const title = cleanText(m[2]);
+      if (!title) continue;
+      seen.add(m[1]);
+      out.push({ key: `jbedu-${office}:${m[1]}`, source: sourceId, title, link: `https://office.jbedu.kr/${office}/${code}/view/${m[1]}.do` });
+    }
+  }
+  return out;
+}
+
 const FETCHERS = {
   bokun: fetchBokun,
   gochang_job: () => fetchGochang('gochang_job', 'DOM_000000104003005002', 'BBS_0000083'),
@@ -252,6 +307,15 @@ const FETCHERS = {
   jeongeup_women: () => jeongeupBoard('jeongeup_women', 'DOM_000000103006004005', 'BBS_0000047'),
   jeongeup_jjb: () => fetchGnuboard({ base: 'https://www.jjb.or.kr', table: 'sub0201', keyPrefix: 'jjb', sourceId: 'jeongeup_jjb' }),
   jeongeup_family: () => fetchFamilynet({ host: 'jeongeup', sourceId: 'jeongeup_family' }),
+  // 읍면·도서관·문화·교육 (1.4.0)
+  gochang_town: () => fetchCityBoard({ host: 'www.gochang.go.kr', ext: 'gochang', keyPrefix: 'gochang', sourceId: 'gochang_town', menuCd: 'DOM_000000102001003000', boardId: 'BBS_0000062', pages: 3 }),
+  gochang_lib: () => fetchGochang('gochang_lib', 'DOM_000000906001000000', 'BBS_0000083', '/library'),
+  gochang_lib_event: () => fetchGochang('gochang_lib_event', 'DOM_000000906004000000', 'BBS_0000106', '/library'),
+  gochang_culture: () => fetchGnuboard({ base: 'http://gccc23.co.kr', table: 'gccc23_no', keyPrefix: 'gccc23', sourceId: 'gochang_culture' }),
+  gochang_culture_job: () => fetchGnuboard({ base: 'http://gccc23.co.kr', table: 'recruit', keyPrefix: 'gccc23r', sourceId: 'gochang_culture_job' }),
+  gochang_maeul: () => fetchGnuboard({ base: 'https://gochangmaeul.kr', table: 'm03_01', keyPrefix: 'gcmaeul', sourceId: 'gochang_maeul' }),
+  gochang_edu: () => fetchJbedu({ office: 'gce', codes: ['M01050701', 'MABBDAEAC'], sourceId: 'gochang_edu' }),
+  jeongeup_edu: () => fetchJbedu({ office: 'jbjue', codes: ['M01070501', 'M010701'], sourceId: 'jeongeup_edu' }),
 };
 
 function jeongeupBoard(sourceId, menuCd, boardId) {
@@ -355,6 +419,10 @@ async function fetchAll(keywords, onlyIds) {
       status[s.id] = { ok: false, count: 0, matched: 0, error: String(error.message || error) };
       continue;
     }
+    for (const it of list) {
+      it.town = detectTown(s.region, it.townText || it.title);
+      delete it.townText;
+    }
     const matched = list.filter((it) => matchesKeywords(it.title, keywords));
     status[s.id] = { ok: true, count: list.length, matched: matched.length, all: list };
     items.push(...matched);
@@ -362,4 +430,4 @@ async function fetchAll(keywords, onlyIds) {
   return { items, status };
 }
 
-module.exports = { REGIONS, SOURCES, fetchAll, fetchDeadline, parseDeadline, decodeEntities, cleanText, matchesKeywords, sleep };
+module.exports = { REGIONS, TOWNS, detectTown, SOURCES, fetchAll, fetchDeadline, parseDeadline, decodeEntities, cleanText, matchesKeywords, sleep };

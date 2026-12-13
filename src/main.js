@@ -3,7 +3,7 @@
 const { app, BrowserWindow, Tray, Menu, Notification, ipcMain, shell, nativeImage } = require('electron');
 const path = require('path');
 const fs = require('fs');
-const { REGIONS, SOURCES, fetchAll, fetchDeadline, matchesKeywords, sleep } = require('./scraper');
+const { REGIONS, TOWNS, detectTown, SOURCES, fetchAll, fetchDeadline, matchesKeywords, sleep } = require('./scraper');
 
 const APP_NAME = '고창·정읍 강사 공고 알림';
 const DEFAULT_SETTINGS = {
@@ -45,11 +45,13 @@ function saveData() {
 function publicState() {
   const items = Object.values(data.items)
     .filter((it) => matchesKeywords(it.title, data.settings.keywords))
+    .map((it) => (it.town !== undefined ? it : { ...it, town: detectTown((SOURCES.find((x) => x.id === it.source) || {}).region, it.title) }))
     .sort((a, b) => (b.firstSeen || '').localeCompare(a.firstSeen || '') || b.key.localeCompare(a.key));
   return {
     items,
     sources: SOURCES,
     regions: REGIONS,
+    towns: TOWNS,
     settings: data.settings,
     lastCheck: data.lastCheck,
     warnings: data.warnings,
@@ -161,6 +163,8 @@ async function check({ silent = false } = {}) {
     const todayStr = new Date().toLocaleDateString('sv-SE'); // YYYY-MM-DD (현지 날짜)
     for (const rec of bulk) {
       if (rec.closed || (rec.deadline && rec.deadline < todayStr)) rec.read = true;
+      // 업데이트로 새로 생긴 출처의 옛 글(마감일을 모르는 것)도 NEW로 띄우지 않음. 마감이 남은 것만 NEW
+      else if (data.initialized && !rec.deadline) rec.read = true;
     }
     const dlText =(f) => (f.deadline ? `\n마감 ${Number(f.deadline.slice(5, 7))}월 ${Number(f.deadline.slice(8, 10))}일` : '');
 

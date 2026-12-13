@@ -66,7 +66,11 @@ main { flex: 1; overflow: auto; padding: 18px 28px 28px; }
   background: #fff;
 }
 .tab.active { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
-.regions { margin-bottom: 12px; }
+.regionRow { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.regions { margin-bottom: 0; }
+.townPick { font-size: 17px; font-weight: bold; color: #334155; display: flex; align-items: center; gap: 8px; }
+.townPick select { font-size: 17px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; min-width: 170px; }
+.town-tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 6px; background: #e0f2fe; color: #075985; font-size: 13px; }
 .tab.region { padding: 9px 22px; font-weight: bold; border-radius: 10px; }
 .tab.region.active { background: #0f766e; border-color: #0f766e; }
 .c-src { width: 170px !important; }

@@ -3,7 +3,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { REGIONS, SOURCES, fetchAll, fetchDeadline, matchesKeywords, sleep } = require('../src/scraper');
+const { REGIONS, SOURCES, fetchAll, fetchDeadline, matchesKeywords, sleep, TOWNS, detectTown } = require('../src/scraper');
 
 const ROOT = path.join(__dirname, '..');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
@@ -45,6 +45,10 @@ const KEEP_DAYS = 120; // 이보다 오래된 공고는 목록에서 정리
     else if (st.count === 0) warnings.push(`${s.region} ${s.name}: 글을 하나도 못 읽음 (사이트 구조가 바뀌었을 수 있음)`);
   }
 
+  for (const it of items.values()) {
+    if (it.town === undefined) it.town = detectTown((sources.find((x) => x.id === it.source) || {}).region, it.title);
+  }
+
   const cutoff = Date.now() - KEEP_DAYS * 86400000;
   const list = [...items.values()]
     .filter((i) => matchesKeywords(i.title, CONFIG.keywords) && Date.parse(i.firstSeen) >= cutoff)
@@ -53,7 +57,7 @@ const KEEP_DAYS = 120; // 이보다 오래된 공고는 목록에서 정리
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(
     OUT,
-    JSON.stringify({ lastCheck: now, warnings, regions: REGIONS, sources, keywords: CONFIG.keywords, pcOnly: CONFIG.pcOnlyNote || '', items: list }, null, 1),
+    JSON.stringify({ lastCheck: now, warnings, regions: REGIONS, towns: TOWNS, sources, keywords: CONFIG.keywords, pcOnly: CONFIG.pcOnlyNote || '', items: list }, null, 1),
     'utf8'
   );
   console.log(`새 공고 ${added}건, 전체 ${list.length}건 저장`);

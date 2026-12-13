@@ -33,10 +33,11 @@ function deadlineInfo(i) {
 }
 let hideClosed = false;
 
-let region = 'all';
+let region = localStorage.getItem('region') || '';
+let town = 'all';
 function sourceName(id) {
   const s = state.sources.find((x) => x.id === id);
-  return s ? `${s.region} ${s.name}` : id;
+  return s ? s.name : id;
 }
 function regionOf(id) {
   const s = state.sources.find((x) => x.id === id);
@@ -63,26 +64,35 @@ function render() {
   const w = $('warnings');
   w.replaceChildren(...state.warnings.map((m) => el('div', { className: 'warn', textContent: '⚠ ' + m })));
 
-  // 지역 선택
-  const inRegion = (i) => region === 'all' || regionOf(i.source) === region;
+  // 지역(고창군/정읍시) 선택 + 읍면 선택
+  if (!state.regions.includes(region)) region = state.regions[0];
+  const regionItems = state.items.filter((i) => regionOf(i.source) === region);
+  const towns = (state.towns && state.towns[region]) || [];
+  if (town !== 'all' && !towns.includes(town)) town = 'all';
+  const inRegion = (i) => regionOf(i.source) === region && (town === 'all' || i.town === town);
   const unreadOf = (list) => list.filter((i) => !i.read).length;
   $('regions').replaceChildren(
-    ...[{ id: 'all', name: '전체 지역' }, ...state.regions.map((r) => ({ id: r, name: r }))].map((r) => {
-      const list = r.id === 'all' ? state.items : state.items.filter((i) => regionOf(i.source) === r.id);
-      const b = el('button', { className: 'tab region' + (region === r.id ? ' active' : '') }, r.name);
-      const n = unreadOf(list);
+    ...state.regions.map((r) => {
+      const b = el('button', { className: 'tab region' + (region === r ? ' active' : '') }, r);
+      const n = unreadOf(state.items.filter((i) => regionOf(i.source) === r));
       if (n) b.append(el('span', { className: 'cnt', textContent: `(${n})` }));
-      b.onclick = () => { region = r.id; tab = 'all'; render(); };
+      b.onclick = () => { region = r; town = 'all'; tab = 'all'; localStorage.setItem('region', r); render(); };
       return b;
     })
   );
+  const sel = $('town');
+  sel.replaceChildren(
+    el('option', { value: 'all', textContent: `전체 (${regionItems.length})` }),
+    ...towns.map((t) => el('option', { value: t, textContent: `${t} (${regionItems.filter((i) => i.town === t).length})` }))
+  );
+  sel.value = town;
 
   // 출처 탭 (선택한 지역 것만)
-  const srcs = state.sources.filter((s) => region === 'all' || s.region === region);
-  const tabs = [{ id: 'all', name: '전체' }, ...srcs.map((s) => ({ id: s.id, name: region === 'all' ? `${s.region} ${s.name}` : s.name }))];
+  const srcs = state.sources.filter((s) => s.region === region);
+  const tabs = [{ id: 'all', name: '전체' }, ...srcs.map((s) => ({ id: s.id, name: s.name }))];
   $('tabs').replaceChildren(
     ...tabs.map((t) => {
-      const list = t.id === 'all' ? state.items.filter(inRegion) : state.items.filter((i) => i.source === t.id);
+      const list = state.items.filter((i) => inRegion(i) && (t.id === 'all' || i.source === t.id));
       const b = el('button', { className: 'tab' + (tab === t.id ? ' active' : '') }, t.name);
       const n = unreadOf(list);
       if (n) b.append(el('span', { className: 'cnt', textContent: `(${n})` }));
@@ -110,7 +120,7 @@ function render() {
       return el(
         'tr',
         { className: (i.read ? '' : 'unread') + (dl.past ? ' past' : '') },
-        el('td', { className: 'src', textContent: sourceName(i.source) }),
+        el('td', { className: 'src' }, sourceName(i.source), ...(i.town ? [el('span', { className: 'town-tag', textContent: i.town })] : [])),
         titleTd,
         el('td', { className: 'dl' }, el('span', { className: dl.cls, textContent: dl.text })),
         el('td', { className: 'date', textContent: fmt(i.firstSeen) }),
@@ -174,6 +184,7 @@ $('btnSave').onclick = async () => {
 $('btnCheck').onclick = () => window.api.checkNow();
 $('btnUpdate').onclick = () => { $('btnUpdate').disabled = true; $('btnUpdate').textContent = '설치 중…'; window.api.installUpdate(); };
 $('btnReadAll').onclick = () => window.api.markAllRead();
+$('town').onchange = (e) => { town = e.target.value; tab = 'all'; render(); };
 $('search').addEventListener('input', (e) => { query = e.target.value; render(); });
 hideClosed = localStorage.getItem('hideClosed') === '1';
 $('hideClosed').checked = hideClosed;
