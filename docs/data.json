@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-15T01:23:21.096Z",
+ "lastCheck": "2026-12-15T22:55:22.762Z",
  "warnings": [
   "정읍시 교육지원청 강사·채용 확인 실패"
  ],
@@ -172,6 +172,39 @@
  "pcOnly": "가족센터 채용공고(고창·정읍)와 고창 문화도시센터·문화관광재단 채용은 PC 프로그램에서만 확인돼요 (해당 사이트가 해외 서버 접속을 막아요).",
  "items": [
   {
+   "key": "jeongeup-ofr:51263",
+   "source": "jeongeup_notice",
+   "title": "2027년 내장상동 주민자치센터 프로그램 강사 모집 공고",
+   "link": "http://eminwon.jeongeup.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=51263",
+   "town": "내장상동",
+   "firstSeen": "2026-12-15T22:55:22.762Z",
+   "deadline": "2026-12-18",
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "jbedu-gce:7016960",
+   "source": "gochang_edu",
+   "title": "2027년 고창영어체험학습센터 전일제 강사 채용 공고",
+   "link": "https://office.jbedu.kr/gce/M01050701/view/7016960.do",
+   "town": "",
+   "firstSeen": "2026-12-15T22:55:22.762Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
+   "key": "daangn:wgk5icv9gsy5",
+   "source": "daangn",
+   "title": "피아노학원 강사 선생님 구합니다 !",
+   "link": "https://jobs.daangn.com/job-posts/%ED%94%BC%EC%95%84%EB%85%B8%ED%95%99%EC%9B%90-%EA%B0%95%EC%82%AC-%EC%84%A0%EC%83%9D%EB%8B%98-%EA%B5%AC%ED%95%A9%EB%8B%88%EB%8B%A4-wgk5icv9gsy5",
+   "town": "",
+   "firstSeen": "2026-12-15T22:55:22.762Z",
+   "deadline": "2026-12-16",
+   "closed": false,
+   "deadlineChecked": true
+  },
+  {
    "key": "daangn:ds3s6kqaj785",
    "source": "daangn",
    "title": "초등올봄학교 영어강사님 모십니다.",
@@ -190,7 +223,7 @@
    "town": "",
    "firstSeen": "2026-12-15T01:23:21.096Z",
    "deadline": "2026-12-15",
-   "closed": false,
+   "closed": true,
    "deadlineChecked": true
   },
   {
