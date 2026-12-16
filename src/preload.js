@@ -5,6 +5,8 @@ contextBridge.exposeInMainWorld('api', {
   checkNow: () => ipcRenderer.invoke('check-now'),
   installUpdate: () => ipcRenderer.invoke('install-update'),
   openItem: (key) => ipcRenderer.invoke('open-item', key),
+  deleteItem: (key) => ipcRenderer.invoke('delete-item', key),
+  undoDelete: (key) => ipcRenderer.invoke('undo-delete', key),
   markAllRead: () => ipcRenderer.invoke('mark-all-read'),
   saveSettings: (s) => ipcRenderer.invoke('save-settings', s),
   onState: (cb) => ipcRenderer.on('state', (_e, s) => cb(s)),

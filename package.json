@@ -1,7 +1,7 @@
 {
   "name": "gochang-alert-app",
   "productName": "고창 강사 공고 알림",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "고창·정읍 지역 시니어/어르신 강사 공고 알림",
   "main": "src/main.js",
   "author": "동영",

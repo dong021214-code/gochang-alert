@@ -4,6 +4,7 @@ let state = null;
 let tab = 'all';
 let query = '';
 let draft = null; // 설정 편집 중인 값
+let selectedKey = null; // Delete 키로 지울 줄
 
 const $ = (id) => document.getElementById(id);
 
@@ -43,12 +44,27 @@ function regionOf(id) {
   const s = state.sources.find((x) => x.id === id);
   return s ? s.region : '';
 }
-function toast(msg) {
+function toast(msg, undo) {
   const t = $('toast');
-  t.textContent = msg;
+  t.replaceChildren(msg);
+  if (undo) {
+    const b = el('button', { className: 'undo', textContent: '되돌리기' });
+    b.onclick = () => { undo(); t.hidden = true; };
+    t.append(b);
+  }
   t.hidden = false;
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => { t.hidden = true; }, 2200);
+  toast.timer = setTimeout(() => { t.hidden = true; }, undo ? 6000 : 2200);
+}
+function postedText(i) {
+  if (i.posted) return { text: i.posted, cls: '' };
+  if (i.postedChecked) return { text: `발견 ${fmt(i.firstSeen).slice(0, 10)}`, cls: 'muted' };
+  return { text: '확인 중', cls: 'muted' };
+}
+function deleteItem(i) {
+  if (selectedKey === i.key) selectedKey = null;
+  window.api.deleteItem(i.key);
+  toast(`삭제했어요: ${i.title.length > 24 ? i.title.slice(0, 24) + '…' : i.title}`, () => window.api.undoDelete(i.key));
 }
 
 function render() {
@@ -115,19 +131,25 @@ function render() {
       if (!i.read) titleTd.append(el('span', { className: 'badge', textContent: 'NEW' }));
       titleTd.append(title);
       const open = el('button', { textContent: '열기' });
-      open.onclick = () => window.api.openItem(i.key);
+      open.onclick = (e) => { e.stopPropagation(); window.api.openItem(i.key); };
+      const del = el('button', { className: 'del', textContent: '삭제', title: '목록에서 지우기 (Delete 키)' });
+      del.onclick = (e) => { e.stopPropagation(); deleteItem(i); };
       const dl = deadlineInfo(i);
-      return el(
+      const pt = postedText(i);
+      const tr = el(
         'tr',
-        { className: (i.read ? '' : 'unread') + (dl.past ? ' past' : '') },
+        { className: (i.read ? '' : 'unread') + (dl.past ? ' past' : '') + (selectedKey === i.key ? ' selected' : '') },
         el('td', { className: 'src' }, sourceName(i.source), ...(i.town ? [el('span', { className: 'town-tag', textContent: i.town })] : [])),
         titleTd,
         el('td', { className: 'dl' }, el('span', { className: dl.cls, textContent: dl.text })),
-        el('td', { className: 'date', textContent: fmt(i.firstSeen) }),
-        el('td', {}, open)
+        el('td', { className: 'date' }, el('span', { className: pt.cls, textContent: pt.text })),
+        el('td', { className: 'btns' }, open, del)
       );
+      tr.onclick = () => { selectedKey = selectedKey === i.key ? null : i.key; render(); };
+      return tr;
     })
   );
+  if (selectedKey && !items.some((i) => i.key === selectedKey)) selectedKey = null;
   $('empty').hidden = items.length > 0;
   if (!$('settingsView').hidden) renderSettings();
 }
@@ -182,6 +204,12 @@ $('btnSave').onclick = async () => {
 };
 
 $('btnCheck').onclick = () => window.api.checkNow();
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Delete' || !selectedKey || !state || !$('settingsView').hidden) return;
+  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement && document.activeElement.tagName)) return;
+  const it = state.items.find((x) => x.key === selectedKey);
+  if (it) deleteItem(it);
+});
 $('btnUpdate').onclick = () => { $('btnUpdate').disabled = true; $('btnUpdate').textContent = '설치 중…'; window.api.installUpdate(); };
 $('btnReadAll').onclick = () => window.api.markAllRead();
 $('town').onchange = (e) => { town = e.target.value; tab = 'all'; render(); };

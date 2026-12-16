@@ -64,3 +64,11 @@ main { padding: 8px 16px 8px; }
 .dl-past, .dl-none { color: #9aa5b1; }
 .empty { padding: 40px; text-align: center; color: #6b7785; }
 footer { padding: 8px 16px 28px; line-height: 1.6; }
+
+/* 1.5.0: 삭제 */
+.card .bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.card button.del { padding: 6px 14px; font-size: 15px; color: #b91c1c; border: 1px solid #fecaca; background: #fff; border-radius: 8px; }
+#toast { white-space: nowrap; position: fixed; bottom: calc(20px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  background: #1f2933; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 16px; display: flex; align-items: center; gap: 12px; z-index: 10; }
+#toast[hidden] { display: none; }
+#toast button.undo { padding: 4px 12px; background: #fff; color: #1e3a8a; border: none; border-radius: 6px; font-weight: bold; }

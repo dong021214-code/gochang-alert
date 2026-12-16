@@ -3,7 +3,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { REGIONS, SOURCES, fetchAll, fetchDeadline, matchesKeywords, sleep, TOWNS, detectTown } = require('../src/scraper');
+const { REGIONS, SOURCES, fetchAll, fetchDeadline, matchesKeywords, sleep, TOWNS, detectTown, isExpired } = require('../src/scraper');
 
 const ROOT = path.join(__dirname, '..');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
@@ -29,10 +29,11 @@ const KEEP_DAYS = 120; // 이보다 오래된 공고는 목록에서 정리
 
   for (const it of items.values()) {
     const recheck = it.source.startsWith('daangn') && !it.closed;
-    if (it.deadlineChecked && !recheck) continue;
+    if (it.deadlineChecked && it.postedChecked && !recheck) continue;
     try {
       const r = await fetchDeadline(it);
-      Object.assign(it, { deadline: r.deadline, closed: r.closed, deadlineChecked: true });
+      Object.assign(it, { deadline: r.deadline, closed: r.closed, deadlineChecked: true, postedChecked: true });
+      if (r.posted) it.posted = r.posted;
     } catch { /* 다음 번에 다시 */ }
     await sleep(400);
   }
@@ -51,8 +52,9 @@ const KEEP_DAYS = 120; // 이보다 오래된 공고는 목록에서 정리
 
   const cutoff = Date.now() - KEEP_DAYS * 86400000;
   const list = [...items.values()]
-    .filter((i) => matchesKeywords(i.title, CONFIG.keywords) && Date.parse(i.firstSeen) >= cutoff)
-    .sort((a, b) => b.firstSeen.localeCompare(a.firstSeen) || b.key.localeCompare(a.key));
+    .filter((i) => matchesKeywords(i.title, CONFIG.keywords) && Date.parse(i.firstSeen) >= cutoff && !isExpired(i)) // 올라온 지 2개월 지난 공고 정리
+    .sort((a, b) => (b.posted || b.firstSeen.slice(0, 10)).localeCompare(a.posted || a.firstSeen.slice(0, 10)) ||
+      b.firstSeen.localeCompare(a.firstSeen) || b.key.localeCompare(a.key));
 
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(

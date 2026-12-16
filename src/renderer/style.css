@@ -87,8 +87,8 @@ table { width: 100%; border-collapse: collapse; background: #fff; border-radius:
 th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #eef2f6; vertical-align: middle; }
 th { background: #f1f5f9; font-size: 16px; color: #475569; }
 .c-src { width: 130px; }
-.c-date { width: 190px; }
-.c-open { width: 100px; }
+.c-date { width: 150px; }
+.c-open { width: 160px; }
 .c-dl { width: 170px; }
 td.dl { white-space: nowrap; font-size: 16px; }
 .dl-soon { color: #dc2626; font-weight: bold; }
@@ -130,3 +130,13 @@ tr.unread .title { font-weight: bold; }
   position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
   background: #1f2933; color: #fff; padding: 10px 20px; border-radius: 10px; font-size: 16px;
 }
+
+/* 1.5.0: 삭제 */
+td.btns { white-space: nowrap; }
+td.btns button + button { margin-left: 6px; }
+button.del { color: #b91c1c; border-color: #fecaca; }
+button.del:hover { background: #fef2f2; }
+tr { cursor: default; }
+tr.selected td { background: #e0ecff !important; }
+.hint { font-size: 14px; margin: 4px 0 8px; }
+#toast button.undo { margin-left: 12px; padding: 4px 12px; background: #fff; color: #1e3a8a; border: none; font-weight: bold; }

@@ -365,22 +365,52 @@ function parseDeadline(text, refYear) {
   return null;
 }
 
-// 글 하나의 마감일 확인. 반환: { deadline: 'YYYY-MM-DD'|null, closed: bool }
+// 본문 글에서 게시일(작성일·등록일, YYYY-MM-DD) 찾기
+function parsePosted(text) {
+  const re = /(?:작성\s*일|등록\s*일|게시\s*일)(?:\s*자|\s*시)?\s*[:：]?\s*(\d{4}|\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})/g;
+  const tomorrow = Date.now() + 86400000;
+  let m;
+  while ((m = re.exec(text))) {
+    const y = m[1].length === 2 ? 2000 + Number(m[1]) : Number(m[1]);
+    const v = ymd(y, Number(m[2]), Number(m[3]));
+    if (v && Date.parse(v) <= tomorrow) return v;
+  }
+  return null;
+}
+
+// 페이지에서 게시일 찾기: '작성일' 글자 없이 날짜만 있는 사이트는 HTML 모양으로 찾고, 나머지는 본문 글에서
+function parsePostedHtml(html) {
+  const m =
+    // 공동체지원센터: <span itemprop="datePublished" content="2026-04-21KST17:30:57">
+    html.match(/itemprop="datePublished"\s+content="(\d{4})-(\d{2})-(\d{2})/) ||
+    // 문화도시센터: <ul class="ul bo_v_info"> ... <li>26-12-08 14:53</li>
+    html.match(/bo_v_info"[\s\S]{0,400}?<li>\s*(\d{2}|\d{4})-(\d{2})-(\d{2})\s+\d{2}:\d{2}\s*<\/li>/) ||
+    // 당근(구조화 데이터가 없는 글): 설명 끝의 "· 2026.12.16 등록"
+    html.match(/·\s*(\d{4})\.(\d{1,2})\.(\d{1,2})\s*등록"/);
+  if (m) {
+    const v = ymd(m[1].length === 2 ? 2000 + Number(m[1]) : Number(m[1]), Number(m[2]), Number(m[3]));
+    if (v) return v;
+  }
+  return parsePosted(pageText(html));
+}
+
+function isoToYmd(s) {
+  const dt = new Date(s);
+  return isNaN(dt) ? null : ymd(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+}
+
+// 글 하나의 마감일·게시일 확인. 반환: { deadline: 'YYYY-MM-DD'|null, closed: bool, posted: 'YYYY-MM-DD'|null }
 async function fetchDeadline(item) {
   const html = await fetchHtml(item.link);
   if (item.source.startsWith('daangn')) {
     const closed = /closed:!0/.test(html);
     const vt = html.match(/"validThrough"\s*:\s*"([^"]+)"/);
-    let deadline = null;
-    if (vt) {
-      const dt = new Date(vt[1]);
-      if (!isNaN(dt)) deadline = ymd(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
-    }
-    return { deadline, closed };
+    const dp = html.match(/"datePosted"\s*:\s*"([^"]+)"/);
+    return { deadline: vt ? isoToYmd(vt[1]) : null, closed, posted: (dp && isoToYmd(dp[1])) || parsePostedHtml(html) };
   }
   const text = pageText(html);
   const year = (text.match(/(20\d{2})\s*[.\-년]/) || [])[1];
-  return { deadline: parseDeadline(text, Number(year) || new Date().getFullYear()), closed: false };
+  return { deadline: parseDeadline(text, Number(year) || new Date().getFullYear()), closed: false, posted: parsePostedHtml(html) };
 }
 
 function matchesKeywords(title, keywords) {
@@ -430,4 +460,15 @@ async function fetchAll(keywords, onlyIds) {
   return { items, status };
 }
 
-module.exports = { REGIONS, TOWNS, detectTown, SOURCES, fetchAll, fetchDeadline, parseDeadline, decodeEntities, cleanText, matchesKeywords, sleep };
+// 2개월 지난 공고인지: 게시일 기준, 게시일을 모르면 마감일 기준 (둘 다 모르면 지우지 않음)
+const KEEP_MONTHS = 2;
+function isExpired(it, now = new Date()) {
+  const cut = new Date(now);
+  cut.setMonth(cut.getMonth() - KEEP_MONTHS);
+  if (cut.getDate() !== now.getDate()) cut.setDate(0); // 4월 30일의 두 달 전처럼 없는 날짜면 그 달 마지막 날로
+  const cutStr = ymd(cut.getFullYear(), cut.getMonth() + 1, cut.getDate());
+  const ref = it.posted || it.deadline;
+  return !!ref && ref < cutStr;
+}
+
+module.exports = { REGIONS, TOWNS, detectTown, SOURCES, fetchAll, fetchDeadline, parseDeadline, parsePosted, isExpired, KEEP_MONTHS, decodeEntities, cleanText, matchesKeywords, sleep };

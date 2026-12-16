@@ -3,7 +3,7 @@
 const { app, BrowserWindow, Tray, Menu, Notification, ipcMain, shell, nativeImage } = require('electron');
 const path = require('path');
 const fs = require('fs');
-const { REGIONS, TOWNS, detectTown, SOURCES, fetchAll, fetchDeadline, matchesKeywords, sleep } = require('./scraper');
+const { REGIONS, TOWNS, detectTown, SOURCES, fetchAll, fetchDeadline, matchesKeywords, sleep, isExpired } = require('./scraper');
 
 const APP_NAME = '고창·정읍 강사 공고 알림';
 const DEFAULT_SETTINGS = {
@@ -28,9 +28,10 @@ function loadData() {
     d.settings = { ...DEFAULT_SETTINGS, ...(d.settings || {}) };
     d.items = d.items || {};
     d.warnings = d.warnings || [];
+    d.deleted = d.deleted || {};
     return d;
   } catch {
-    return { settings: { ...DEFAULT_SETTINGS }, items: {}, lastCheck: null, warnings: [], initialized: false };
+    return { settings: { ...DEFAULT_SETTINGS }, items: {}, deleted: {}, lastCheck: null, warnings: [], initialized: false };
   }
 }
 
@@ -46,7 +47,8 @@ function publicState() {
   const items = Object.values(data.items)
     .filter((it) => matchesKeywords(it.title, data.settings.keywords))
     .map((it) => (it.town !== undefined ? it : { ...it, town: detectTown((SOURCES.find((x) => x.id === it.source) || {}).region, it.title) }))
-    .sort((a, b) => (b.firstSeen || '').localeCompare(a.firstSeen || '') || b.key.localeCompare(a.key));
+    .sort((a, b) => (b.posted || (b.firstSeen || '').slice(0, 10)).localeCompare(a.posted || (a.firstSeen || '').slice(0, 10)) ||
+      (b.firstSeen || '').localeCompare(a.firstSeen || '') || b.key.localeCompare(a.key));
   return {
     items,
     sources: SOURCES,
@@ -130,7 +132,7 @@ async function check({ silent = false } = {}) {
     const bulk = []; // 처음 불러오는 글들 (첫 실행 또는 새로 생긴 출처): 이미 마감된 건 읽음으로
     let quietCount = 0;
     for (const it of items) {
-      if (data.items[it.key]) continue;
+      if (data.items[it.key] || data.deleted[it.key]) continue;
       const rec = { ...it, firstSeen: now, read: false };
       data.items[it.key] = rec;
       if (data.initialized && !known.has(it.source)) { quietCount++; bulk.push(rec); }
@@ -150,23 +152,28 @@ async function check({ silent = false } = {}) {
     // 마감일: 아직 확인 안 한 글만 본문을 열어 봄 (당근은 마감 여부가 바뀌니 매번)
     for (const it of Object.values(data.items)) {
       const recheck = it.source.startsWith('daangn') && !it.closed;
-      if (it.deadlineChecked && !recheck) continue;
+      if (it.deadlineChecked && it.postedChecked && !recheck) continue;
       if (!matchesKeywords(it.title, data.settings.keywords)) continue;
       try {
         const r = await fetchDeadline(it);
         it.deadline = r.deadline;
         it.closed = r.closed;
+        if (r.posted) it.posted = r.posted;
         it.deadlineChecked = true;
+        it.postedChecked = true;
       } catch { /* 다음 확인 때 다시 시도 */ }
       await sleep(400);
     }
+    removeExpired();
     const todayStr = new Date().toLocaleDateString('sv-SE'); // YYYY-MM-DD (현지 날짜)
     for (const rec of bulk) {
       if (rec.closed || (rec.deadline && rec.deadline < todayStr)) rec.read = true;
       // 업데이트로 새로 생긴 출처의 옛 글(마감일을 모르는 것)도 NEW로 띄우지 않음. 마감이 남은 것만 NEW
       else if (data.initialized && !rec.deadline) rec.read = true;
     }
-    const dlText =(f) => (f.deadline ? `\n마감 ${Number(f.deadline.slice(5, 7))}월 ${Number(f.deadline.slice(8, 10))}일` : '');
+    for (let k = fresh.length - 1; k >= 0; k--) if (!data.items[fresh[k].key]) fresh.splice(k, 1);
+    quietCount = bulk.filter((b) => data.items[b.key]).length; // 2개월 지나 지워진 건 빼고 셈
+    const dlText = (f) => (f.deadline ? `\n마감 ${Number(f.deadline.slice(5, 7))}월 ${Number(f.deadline.slice(8, 10))}일` : '');
 
     if (!data.initialized) {
       data.initialized = true;
@@ -200,6 +207,41 @@ function notify({ title, body, onClick }) {
   n.on('click', () => { activeNotifications.delete(n); onClick && onClick(); });
   n.on('close', () => activeNotifications.delete(n));
   n.show();
+}
+
+// ---------- 삭제 ----------
+// 올라온 지 2개월 지난 공고는 자동으로 지움 (지운 공고는 다시 확인해도 목록에 안 나옴)
+function removeExpired() {
+  const now = new Date().toISOString();
+  let n = 0;
+  for (const [key, it] of Object.entries(data.items)) {
+    if (!isExpired(it)) continue;
+    data.deleted[key] = { at: now, auto: true };
+    delete data.items[key];
+    n++;
+  }
+  // 지운 기록은 1년 지나면 정리 (사이트 목록에서도 이미 사라졌을 때라)
+  const yearAgo = Date.now() - 365 * 86400000;
+  for (const [key, d] of Object.entries(data.deleted)) if (Date.parse(d.at) < yearAgo) delete data.deleted[key];
+  return n;
+}
+
+function deleteItem(key) {
+  const it = data.items[key];
+  if (!it) return;
+  data.deleted[key] = { at: new Date().toISOString(), auto: false, item: it };
+  delete data.items[key];
+  saveData();
+  pushState();
+}
+
+function undoDelete(key) {
+  const d = data.deleted[key];
+  if (!d || !d.item) return;
+  data.items[key] = d.item;
+  delete data.deleted[key];
+  saveData();
+  pushState();
 }
 
 function openItem(key) {
@@ -292,6 +334,8 @@ ipcMain.handle('get-state', () => publicState());
 ipcMain.handle('install-update', () => installUpdateNow());
 ipcMain.handle('check-now', () => check());
 ipcMain.handle('open-item', (_e, key) => openItem(key));
+ipcMain.handle('delete-item', (_e, key) => deleteItem(key));
+ipcMain.handle('undo-delete', (_e, key) => undoDelete(key));
 ipcMain.handle('mark-all-read', () => {
   for (const it of Object.values(data.items)) it.read = true;
   saveData();
@@ -320,6 +364,7 @@ if (!app.requestSingleInstanceLock()) {
   app.whenReady().then(() => {
     Menu.setApplicationMenu(null);
     data = loadData();
+    if (removeExpired()) saveData();
     const hidden = process.argv.includes('--hidden') || app.getLoginItemSettings().wasOpenedAtLogin;
     createWindow(!hidden);
     createTray();
