@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-17T09:37:50.207Z",
+ "lastCheck": "2026-12-17T17:53:50.229Z",
  "warnings": [],
  "regions": [
   "고창군",
@@ -170,6 +170,19 @@
  "pcOnly": "가족센터 채용공고(고창·정읍)와 고창 문화도시센터·문화관광재단 채용은 PC 프로그램에서만 확인돼요 (해당 사이트가 해외 서버 접속을 막아요).",
  "items": [
   {
+   "key": "daangn:j1dmbcim3e68",
+   "source": "daangn",
+   "title": "초고령화시대 시니어전문강사 4기모집",
+   "link": "https://jobs.daangn.com/job-posts/%EC%B4%88%EA%B3%A0%EB%A0%B9%ED%99%94%EC%8B%9C%EB%8C%80-%EC%8B%9C%EB%8B%88%EC%96%B4%EC%A0%84%EB%AC%B8%EA%B0%95%EC%82%AC-4%EA%B8%B0%EB%AA%A8%EC%A7%91-j1dmbcim3e68",
+   "town": "",
+   "firstSeen": "2026-12-14T05:35:01.915Z",
+   "deadline": "2027-01-11",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-18"
+  },
+  {
    "key": "jeongeup-ofr:51325",
    "source": "jeongeup_notice",
    "title": "2027년 임산물체험단지 기간제근로자 및 목재문화체험장 운영 강사 서류심사 합격자 발표 및 면접심사 안내 공고",
@@ -268,19 +281,6 @@
    "town": "",
    "firstSeen": "2026-12-15T22:55:22.762Z",
    "deadline": null,
-   "closed": false,
-   "deadlineChecked": true,
-   "postedChecked": true,
-   "posted": "2026-12-15"
-  },
-  {
-   "key": "daangn:j1dmbcim3e68",
-   "source": "daangn",
-   "title": "초고령화시대 시니어전문강사 4기모집",
-   "link": "https://jobs.daangn.com/job-posts/%EC%B4%88%EA%B3%A0%EB%A0%B9%ED%99%94%EC%8B%9C%EB%8C%80-%EC%8B%9C%EB%8B%88%EC%96%B4%EC%A0%84%EB%AC%B8%EA%B0%95%EC%82%AC-4%EA%B8%B0%EB%AA%A8%EC%A7%91-j1dmbcim3e68",
-   "town": "",
-   "firstSeen": "2026-12-14T05:35:01.915Z",
-   "deadline": "2027-01-11",
    "closed": false,
    "deadlineChecked": true,
    "postedChecked": true,
