@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-18T12:30:14.114Z",
+ "lastCheck": "2026-12-18T19:40:23.669Z",
  "warnings": [],
  "regions": [
   "고창군",
@@ -169,6 +169,27 @@
  ],
  "pcOnly": "가족센터 채용공고(고창·정읍)와 고창 문화도시센터·문화관광재단 채용은 PC 프로그램에서만 확인돼요 (해당 사이트가 해외 서버 접속을 막아요).",
  "items": [
+  {
+   "key": "daangn:1weyfgobuu3v",
+   "source": "daangn",
+   "title": "[행복실버케어&우리들요양원] 주간간호사, 요양보호사채용",
+   "link": "https://jobs.daangn.com/job-posts/%ED%96%89%EB%B3%B5%EC%8B%A4%EB%B2%84%EC%BC%80%EC%96%B4-%EC%9A%B0%EB%A6%AC%EB%93%A4%EC%9A%94%EC%96%91%EC%9B%90-%EC%A3%BC%EA%B0%84%EA%B0%84%ED%98%B8%EC%82%AC-%EC%9A%94%EC%96%91%EB%B3%B4%ED%98%B8%EC%82%AC%EC%B1%84%EC%9A%A9-1weyfgobuu3v",
+   "firstSeen": "2026-12-13T13:14:16.812Z",
+   "deadline": "2026-12-07",
+   "closed": false,
+   "deadlineChecked": true,
+   "town": "",
+   "postedChecked": true,
+   "posted": "2026-12-19"
+  },
+  {
+   "key": "jbedu-gce:6934303",
+   "source": "gochang_edu",
+   "title": "2026학년도 고창북중학교 방과후학교(축구2명) 외부강사 채용 계획 공고",
+   "link": "https://office.jbedu.kr/gce/MABBDAEAC/view/6934303.do",
+   "town": "",
+   "firstSeen": "2026-12-18T19:40:23.669Z"
+  },
   {
    "key": "jbedu-jbjue:7021165",
    "source": "jeongeup_edu",
@@ -358,19 +379,6 @@
    "link": "http://eminwon.jeongeup.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=51232",
    "firstSeen": "2026-12-13T15:02:37.009Z",
    "deadline": "2026-12-16",
-   "closed": false,
-   "deadlineChecked": true,
-   "town": "",
-   "postedChecked": true,
-   "posted": "2026-12-14"
-  },
-  {
-   "key": "daangn:1weyfgobuu3v",
-   "source": "daangn",
-   "title": "[행복실버케어&우리들요양원] 주간간호사, 요양보호사채용",
-   "link": "https://jobs.daangn.com/job-posts/%ED%96%89%EB%B3%B5%EC%8B%A4%EB%B2%84%EC%BC%80%EC%96%B4-%EC%9A%B0%EB%A6%AC%EB%93%A4%EC%9A%94%EC%96%91%EC%9B%90-%EC%A3%BC%EA%B0%84%EA%B0%84%ED%98%B8%EC%82%AC-%EC%9A%94%EC%96%91%EB%B3%B4%ED%98%B8%EC%82%AC%EC%B1%84%EC%9A%A9-1weyfgobuu3v",
-   "firstSeen": "2026-12-13T13:14:16.812Z",
-   "deadline": "2026-12-07",
    "closed": false,
    "deadlineChecked": true,
    "town": "",
