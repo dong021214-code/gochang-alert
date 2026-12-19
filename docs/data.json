@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-19T09:02:33.234Z",
+ "lastCheck": "2026-12-19T14:57:09.375Z",
  "warnings": [],
  "regions": [
   "고창군",
@@ -169,14 +169,6 @@
  ],
  "pcOnly": "가족센터 채용공고(고창·정읍)와 고창 문화도시센터·문화관광재단 채용은 PC 프로그램에서만 확인돼요 (해당 사이트가 해외 서버 접속을 막아요).",
  "items": [
-  {
-   "key": "jbedu-gce:6934303",
-   "source": "gochang_edu",
-   "title": "2026학년도 고창북중학교 방과후학교(축구2명) 외부강사 채용 계획 공고",
-   "link": "https://office.jbedu.kr/gce/MABBDAEAC/view/6934303.do",
-   "town": "",
-   "firstSeen": "2026-12-19T09:02:33.234Z"
-  },
   {
    "key": "daangn:1weyfgobuu3v",
    "source": "daangn",
