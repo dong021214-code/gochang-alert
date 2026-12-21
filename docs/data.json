@@ -1,8 +1,6 @@
 {
- "lastCheck": "2026-12-21T05:16:51.895Z",
- "warnings": [
-  "정읍시 교육지원청 강사·채용 확인 실패"
- ],
+ "lastCheck": "2026-12-21T14:55:31.010Z",
+ "warnings": [],
  "regions": [
   "고창군",
   "정읍시"
@@ -171,6 +169,32 @@
  ],
  "pcOnly": "가족센터 채용공고(고창·정읍)와 고창 문화도시센터·문화관광재단 채용은 PC 프로그램에서만 확인돼요 (해당 사이트가 해외 서버 접속을 막아요).",
  "items": [
+  {
+   "key": "jeongeup-ofr:51373",
+   "source": "jeongeup_notice",
+   "title": "2027년 정읍시 고부면 동학울림센터 프로그램 운영 강사 모집 재공고",
+   "link": "http://eminwon.jeongeup.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=51373",
+   "town": "고부면",
+   "firstSeen": "2026-12-21T14:55:31.010Z",
+   "deadline": "2026-12-23",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-21"
+  },
+  {
+   "key": "daangn:cu93ieq4732b",
+   "source": "daangn",
+   "title": "초중등 영어, 수학 강사 여러명 구인합니다.",
+   "link": "https://jobs.daangn.com/job-posts/%EC%B4%88%EC%A4%91%EB%93%B1-%EC%98%81%EC%96%B4-%EC%88%98%ED%95%99-%EA%B0%95%EC%82%AC-%EC%97%AC%EB%9F%AC%EB%AA%85-%EA%B5%AC%EC%9D%B8%ED%95%A9%EB%8B%88%EB%8B%A4-cu93ieq4732b",
+   "town": "",
+   "firstSeen": "2026-12-21T14:55:31.010Z",
+   "deadline": "2026-12-26",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-21"
+  },
   {
    "key": "jbedu-jbjue:7022056",
    "source": "jeongeup_edu",
