@@ -1,8 +1,6 @@
 {
- "lastCheck": "2026-12-20T21:27:42.428Z",
+ "lastCheck": "2026-12-21T05:16:51.895Z",
  "warnings": [
-  "고창군 교육지원청 강사·채용 확인 실패",
-  "정읍시 장애인복지관 확인 실패",
   "정읍시 교육지원청 강사·채용 확인 실패"
  ],
  "regions": [
@@ -174,44 +172,17 @@
  "pcOnly": "가족센터 채용공고(고창·정읍)와 고창 문화도시센터·문화관광재단 채용은 PC 프로그램에서만 확인돼요 (해당 사이트가 해외 서버 접속을 막아요).",
  "items": [
   {
-   "key": "jeongeup:1416164",
-   "source": "jeongeup_lll",
-   "title": "2026년 정읍시 평생학습관 하반기 프로그램 강사 재모집 안내",
-   "link": "https://www.jeongeup.go.kr/board/view.jeongeup?boardId=BBS_0000033&menuCd=DOM_000000103001001009&dataSid=1416164",
-   "town": "",
-   "firstSeen": "2026-12-20T21:27:42.428Z"
-  },
-  {
-   "key": "jeongeup:1415365",
-   "source": "jeongeup_lll",
-   "title": "2026년 정읍시 평생학습관 하반기 프로그램 강사 모집 안내",
-   "link": "https://www.jeongeup.go.kr/board/view.jeongeup?boardId=BBS_0000033&menuCd=DOM_000000103001001009&dataSid=1415365",
-   "town": "",
-   "firstSeen": "2026-12-20T21:27:42.428Z"
-  },
-  {
    "key": "jbedu-jbjue:7022056",
    "source": "jeongeup_edu",
    "title": "2027학년도 정읍서초등학교 윈드오케스트라 지도 강사 채용 공고",
    "link": "https://office.jbedu.kr/jbjue/M01070501/view/7022056.do",
    "town": "",
-   "firstSeen": "2026-12-20T17:11:18.436Z"
-  },
-  {
-   "key": "jbedu-gce:6934303",
-   "source": "gochang_edu",
-   "title": "2026학년도 고창북중학교 방과후학교(축구2명) 외부강사 채용 계획 공고",
-   "link": "https://office.jbedu.kr/gce/MABBDAEAC/view/6934303.do",
-   "town": "",
-   "firstSeen": "2026-12-20T17:11:18.436Z"
-  },
-  {
-   "key": "jbedu-gce:6870805",
-   "source": "gochang_edu",
-   "title": "2026학년도 2학기 고창북중학교 방과후학교 개인위탁 강사 모집 공고 (바이올린, 축구)",
-   "link": "https://office.jbedu.kr/gce/MABBDAEAC/view/6870805.do",
-   "town": "",
-   "firstSeen": "2026-12-20T17:11:18.436Z"
+   "firstSeen": "2026-12-20T17:11:18.436Z",
+   "deadline": "2026-12-28",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-20"
   },
   {
    "key": "daangn:1weyfgobuu3v",
