@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-23T05:48:54.062Z",
+ "lastCheck": "2026-12-23T13:34:51.531Z",
  "warnings": [],
  "regions": [
   "고창군",
@@ -169,14 +169,6 @@
  ],
  "pcOnly": "가족센터 채용공고(고창·정읍)와 고창 문화도시센터·문화관광재단 채용은 PC 프로그램에서만 확인돼요 (해당 사이트가 해외 서버 접속을 막아요).",
  "items": [
-  {
-   "key": "jbedu-jbjue:6631738",
-   "source": "jeongeup_edu",
-   "title": "2026년도 단기보결 수업지원 강사 인력풀 모집 공고(상시)",
-   "link": "https://office.jbedu.kr/jbjue/M010701/view/6631738.do",
-   "town": "",
-   "firstSeen": "2026-12-23T05:48:54.062Z"
-  },
   {
    "key": "jeongeup-ofr:51365",
    "source": "jeongeup_notice",
