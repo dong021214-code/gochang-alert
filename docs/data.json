@@ -1,7 +1,7 @@
 {
- "lastCheck": "2026-12-24T10:06:27.270Z",
+ "lastCheck": "2026-12-24T18:39:12.075Z",
  "warnings": [
-  "정읍시 교육지원청 강사·채용 확인 실패"
+  "고창군 교육지원청 강사·채용 확인 실패"
  ],
  "regions": [
   "고창군",
@@ -171,6 +171,32 @@
  ],
  "pcOnly": "가족센터 채용공고(고창·정읍)와 고창 문화도시센터·문화관광재단 채용은 PC 프로그램에서만 확인돼요 (해당 사이트가 해외 서버 접속을 막아요).",
  "items": [
+  {
+   "key": "jbedu-jbjue:7027791",
+   "source": "jeongeup_edu",
+   "title": "2027학년도 한솔초등학교 방과후학교 개인위탁 외부강사 모집 공고",
+   "link": "https://office.jbedu.kr/jbjue/M01070501/view/7027791.do",
+   "town": "",
+   "firstSeen": "2026-12-24T18:39:12.075Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-24"
+  },
+  {
+   "key": "jbedu-jbjue:7027268",
+   "source": "jeongeup_edu",
+   "title": "2027학년도 정읍서초 방과후학교 프로그램 개인위탁 외부강사 채용 공고",
+   "link": "https://office.jbedu.kr/jbjue/M01070501/view/7027268.do",
+   "town": "",
+   "firstSeen": "2026-12-24T18:39:12.075Z",
+   "deadline": "2026-12-29",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-24"
+  },
   {
    "key": "daangn:udwhv3fm4g9b",
    "source": "daangn",
