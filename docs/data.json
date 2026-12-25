@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-25T11:51:07.578Z",
+ "lastCheck": "2026-12-25T12:42:54.681Z",
  "koreaCheck": "2026-12-25T12:41:25.544Z",
  "koreaRegions": [
   "전남 전체",
@@ -27,8 +27,8 @@
   "신안군"
  ],
  "warnings": [
-  "정읍시 장애인복지관 확인 실패",
-  "곡성군 군청 고시공고 확인 실패"
+  "곡성군 군청 고시공고 확인 실패",
+  "정읍시 장애인복지관 확인 실패"
  ],
  "regions": [
   "고창군",
@@ -1579,25 +1579,18 @@
    "jeongeup:1396624",
    "jeongeup:1351199",
    "jbedu-jbjue:6631738",
-   "jbedu-jbnwe:6795849"
+   "jbedu-jbnwe:6795849",
+   "jbedu-gce:6662984"
   ]
  },
  "items": [
   {
-   "key": "jbedu-gce:6662984",
-   "source": "gochang_edu",
-   "title": "2026학년도 신림중학교 방과후학교 개인위탁 외부강사 모집공고",
-   "link": "https://office.jbedu.kr/gce/MABBDAEAC/view/6662984.do",
-   "town": "신림면",
-   "firstSeen": "2026-12-25T11:51:07.578Z"
-  },
-  {
    "key": "daangn:x1ni4q2xbxxf",
    "source": "daangn_je",
-   "title": "(주)시니어브레인케어 3기모집",
-   "link": "https://jobs.daangn.com/job-posts/%EC%A3%BC-%EC%8B%9C%EB%8B%88%EC%96%B4%EB%B8%8C%EB%A0%88%EC%9D%B8%EC%BC%80%EC%96%B4-3%EA%B8%B0%EB%AA%A8%EC%A7%91-x1ni4q2xbxxf",
+   "title": "(주)시니어브레인케어 4기모집",
+   "link": "https://jobs.daangn.com/job-posts/%EC%A3%BC-%EC%8B%9C%EB%8B%88%EC%96%B4%EB%B8%8C%EB%A0%88%EC%9D%B8%EC%BC%80%EC%96%B4-4%EA%B8%B0%EB%AA%A8%EC%A7%91-x1ni4q2xbxxf",
    "town": "연지동",
-   "firstSeen": "2026-12-25T11:51:07.578Z",
+   "firstSeen": "2026-12-25T12:42:54.681Z",
    "deadline": "2027-01-21",
    "closed": false,
    "deadlineChecked": true,
@@ -2265,6 +2258,45 @@
    "deadlineChecked": true,
    "postedChecked": true,
    "posted": "2026-12-24"
+  },
+  {
+   "key": "iksan-ofr:78149",
+   "source": "iksan_ofr",
+   "title": "2027년 팔봉동 주민자치센터 프로그램 강사 선정 공고",
+   "link": "https://eminwon.iksan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=78149",
+   "town": "팔봉동",
+   "firstSeen": "2026-12-25T12:42:54.681Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-23"
+  },
+  {
+   "key": "gunsan-ofr:74875",
+   "source": "gunsan_ofr",
+   "title": "2027년 서수면 주민자치센터 프로그램 강사 모집 결과 공고",
+   "link": "https://eminwon.gunsan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=74875",
+   "town": "서수면",
+   "firstSeen": "2026-12-25T12:42:54.681Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-23"
+  },
+  {
+   "key": "gunsan-ofr:74844",
+   "source": "gunsan_ofr",
+   "title": "2027년 임피면 주민자치 프로그램 중국어 강사 모집",
+   "link": "https://eminwon.gunsan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=74844",
+   "town": "임피면",
+   "firstSeen": "2026-12-25T12:42:54.681Z",
+   "deadline": "2026-12-29",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-23"
   },
   {
    "key": "suncheon-ofr:64929",
@@ -3190,6 +3222,45 @@
    "posted": "2026-12-22"
   },
   {
+   "key": "gunsan-ofr:74825",
+   "source": "gunsan_ofr",
+   "title": "2027년 회현면 주민자치센터 프로그램(드럼 및 당구) 강사 모집 재공고",
+   "link": "https://eminwon.gunsan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=74825",
+   "town": "회현면",
+   "firstSeen": "2026-12-25T12:42:54.681Z",
+   "deadline": "2026-12-28",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-21"
+  },
+  {
+   "key": "gunsan-ofr:74817",
+   "source": "gunsan_ofr",
+   "title": "2027년 소룡동 주민자치센터 프로그램 강사 모집 결과 공고",
+   "link": "https://eminwon.gunsan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=74817",
+   "town": "소룡동",
+   "firstSeen": "2026-12-25T12:42:54.681Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-21"
+  },
+  {
+   "key": "gunsan-ofr:74769",
+   "source": "gunsan_ofr",
+   "title": "2027년 군산시치매안심센터 프로그램 외부강사 모집 공고",
+   "link": "https://eminwon.gunsan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=74769",
+   "town": "",
+   "firstSeen": "2026-12-25T12:42:54.681Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-21"
+  },
+  {
    "key": "naju-ofr:43014",
    "source": "naju_ofr",
    "title": "2027년 빛가람건강생활지원센터 운영 강사 모집",
@@ -4046,6 +4117,19 @@
    "deadlineChecked": true,
    "postedChecked": true,
    "posted": "2026-12-18"
+  },
+  {
+   "key": "wanju-ofr:45368",
+   "source": "wanju_ofr",
+   "title": "2027 완주군청소년수련관 청소년방과후아카데미 프로그램 강사 공개모집 공고",
+   "link": "https://eminwon.wanju.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=45368",
+   "town": "",
+   "firstSeen": "2026-12-25T12:42:54.681Z",
+   "deadline": "2026-12-26",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-17"
   },
   {
    "key": "jge-main:5204717",
