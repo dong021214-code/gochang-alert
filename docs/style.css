@@ -89,3 +89,11 @@ footer { padding: 8px 16px 28px; line-height: 1.6; }
 .pick { padding: 9px 14px; border-radius: 10px; font-size: 16px; }
 .pick.on { background: #0f766e; border-color: #0f766e; color: #fff; font-weight: bold; }
 .regionRow .regions { flex: 1 1 auto; flex-wrap: wrap; overflow: visible; }
+/* 1.7.0 */
+.townPick[hidden] { display: none; }
+.sortPick { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.sortPick select { font-size: 15px; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: inherit; }
+.toolbar.sub { flex-wrap: wrap; row-gap: 8px; }
+.card .top > span:last-child { flex: none; white-space: nowrap; }
+.toolbar.sub { column-gap: 14px; }
+.toolbar.sub #btnReadAll { margin-left: auto; }

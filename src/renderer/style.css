@@ -156,3 +156,13 @@ tr.selected td { background: #e0ecff !important; }
 .pickList { display: flex; flex-wrap: wrap; gap: 8px; }
 .pick { padding: 9px 14px; border-radius: 10px; font-size: 16px; }
 .pick.on { background: #0f766e; border-color: #0f766e; color: #fff; font-weight: bold; }
+/* 1.7.0 */
+.townPick[hidden] { display: none; }
+.sortPick { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.sortPick select { font-size: 15px; padding: 5px 8px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: inherit; }
+td.src { white-space: normal; width: 190px; max-width: 190px; word-break: keep-all; }
+td.src .town-tag { display: inline-block; margin-left: 0; }
+td .title { word-break: keep-all; }
+table { table-layout: auto; }
+td:nth-child(2) { width: 100%; }
+.sortPick { font-size: 16px; }

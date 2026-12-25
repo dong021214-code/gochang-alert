@@ -3,7 +3,7 @@
 const { app, BrowserWindow, Tray, Menu, Notification, ipcMain, shell, nativeImage } = require('electron');
 const path = require('path');
 const fs = require('fs');
-const { REGIONS, REGION_GROUPS, DEFAULT_REGIONS, TOWNS, detectTown, SOURCES, fetchAll, fetchDeadline, matchesKeywords, sleep, isExpired } = require('./scraper');
+const { WHOLES, membersOf, dropRepeats, REGIONS, REGION_GROUPS, DEFAULT_REGIONS, TOWNS, detectTown, SOURCES, fetchAll, fetchDeadline, matchesKeywords, sleep, isExpired } = require('./scraper');
 
 const APP_NAME = '강사 공고 알림';
 const DEFAULT_SETTINGS = {
@@ -49,14 +49,13 @@ function activeRegions() {
   const mine = cleanRegions(data.settings.regions);
   return mine.length ? mine : DEFAULT_REGIONS;
 }
-const activeSources = () => { const mine = activeRegions(); return SOURCES.filter((s) => mine.includes(s.region)); };
+const activeSources = () => { const mine = activeRegions().flatMap(membersOf); return SOURCES.filter((s) => mine.includes(s.region)); };
 
 // ---------- 화면에 보낼 상태 ----------
 function publicState() {
   const sources = activeSources();
   const ids = new Set(sources.map((s) => s.id));
-  const items = Object.values(data.items)
-    .filter((it) => ids.has(it.source))
+  const items = dropRepeats(Object.values(data.items).filter((it) => ids.has(it.source)))
     .filter((it) => matchesKeywords(it.title, data.settings.keywords))
     .map((it) => (it.town !== undefined ? it : { ...it, town: detectTown((SOURCES.find((x) => x.id === it.source) || {}).region, it.title) }))
     .sort((a, b) => (b.posted || (b.firstSeen || '').slice(0, 10)).localeCompare(a.posted || (a.firstSeen || '').slice(0, 10)) ||
@@ -66,10 +65,11 @@ function publicState() {
     sources,
     regions: activeRegions(),
     regionGroups: REGION_GROUPS,
+    wholes: WHOLES,
     towns: TOWNS,
     settings: data.settings,
     lastCheck: data.lastCheck,
-    warnings: data.warnings.filter((w) => /^확인 중 오류/.test(w) || activeRegions().some((r) => w.startsWith(r))),
+    warnings: data.warnings.filter((w) => /^확인 중 오류/.test(w) || activeRegions().flatMap(membersOf).some((r) => w.startsWith(r))),
     checking,
     version: app.getVersion(),
     updateReady,
@@ -136,7 +136,7 @@ async function check({ silent = false } = {}) {
   pushState();
   try {
     const sources = activeSources();
-    const { items, status } = await fetchAll(data.settings.keywords, sources.map((s) => s.id));
+    const { items, status } = await fetchAll(data.settings.keywords, sources.map((s) => s.id), 6);
     for (const st of Object.values(status)) for (const k of st.dropped || []) delete data.items[k]; // 당근: 다른 지역 글로 확인된 것
     const now = new Date().toISOString();
     // 업데이트로 새로 생긴 출처는 처음 읽을 때 알림 없이 목록에만 넣음 (예전 버전 데이터엔 고창 6곳만 있음)
@@ -147,8 +147,9 @@ async function check({ silent = false } = {}) {
     const fresh = [];
     const bulk = []; // 처음 불러오는 글들 (첫 실행 또는 새로 생긴 출처): 이미 마감된 건 읽음으로
     let quietCount = 0;
+    const unique = new Set(dropRepeats([...Object.values(data.items), ...items]).map((it) => it.key));
     for (const it of items) {
-      if (data.items[it.key] || data.deleted[it.key]) continue;
+      if (!unique.has(it.key) || data.items[it.key] || data.deleted[it.key]) continue;
       const rec = { ...it, firstSeen: now, read: false };
       data.items[it.key] = rec;
       if (data.initialized && !known.has(it.source)) { quietCount++; bulk.push(rec); }
@@ -166,10 +167,12 @@ async function check({ silent = false } = {}) {
     data.lastCheck = now;
 
     // 마감일: 아직 확인 안 한 글만 본문을 열어 봄 (당근은 마감 여부가 바뀌니 매번)
-    for (const it of Object.values(data.items)) {
-      const recheck = it.source.startsWith('daangn') && !it.closed;
-      if (it.deadlineChecked && it.postedChecked && !recheck) continue;
-      if (!matchesKeywords(it.title, data.settings.keywords)) continue;
+    pushState(); // 새 글은 마감일을 알아보는 동안에도 먼저 보여 줌
+    const isDaangn = (it) => it.source.startsWith('daangn');
+    const checkOne = async (it) => {
+      const recheck = isDaangn(it) && !it.closed;
+      if (it.deadlineChecked && it.postedChecked && !recheck) return;
+      if (!matchesKeywords(it.title, data.settings.keywords)) return;
       try {
         const r = await fetchDeadline(it);
         it.deadline = r.deadline;
@@ -179,7 +182,13 @@ async function check({ silent = false } = {}) {
         it.postedChecked = true;
       } catch { /* 다음 확인 때 다시 시도 */ }
       await sleep(400);
-    }
+    };
+    // 공공 사이트는 4건씩 같이, 당근은 한 건씩 (많이 물어보면 접속을 막음)
+    const activeIds = new Set(sources.map((s) => s.id));
+    const todo = Object.values(data.items).filter((it) => activeIds.has(it.source));
+    const pub = todo.filter((it) => !isDaangn(it));
+    const runAll = async (queue) => { while (queue.length) await checkOne(queue.shift()); };
+    await Promise.all([runAll(todo.filter(isDaangn)), ...Array.from({ length: 4 }, () => runAll(pub))]);
     removeExpired();
     const todayStr = new Date().toLocaleDateString('sv-SE'); // YYYY-MM-DD (현지 날짜)
     for (const rec of bulk) {

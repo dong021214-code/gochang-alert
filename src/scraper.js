@@ -8,11 +8,15 @@ const { JEONBUK, JEONNAM } = require('./regions');
 const DEFAULT_REGIONS = ['고창군', '정읍시']; // 처음 켰을 때 보이는 지역
 const EXTRA = [...JEONBUK, ...JEONNAM];
 // 고를 수 있는 지역 전체 (지역 추가 화면에 이 순서로 나옴)
+const JEONNAM_ALL = '전남 전체'; // 전남 22곳을 한 탭에서 모아 보기
 const REGION_GROUPS = [
   { name: '전북', regions: [...DEFAULT_REGIONS, ...JEONBUK.map((x) => x.name)] },
-  { name: '전남', regions: JEONNAM.map((x) => x.name) },
+  { name: '전남', regions: [JEONNAM_ALL, ...JEONNAM.map((x) => x.name)] },
 ];
 const REGIONS = REGION_GROUPS.flatMap((g) => g.regions);
+// 모아 보기 탭 → 들어 있는 지역들 (자기 이름은 어느 시군인지 안 적힌 공고용)
+const WHOLES = { [JEONNAM_ALL]: [JEONNAM_ALL, ...JEONNAM.map((x) => x.name)] };
+const membersOf = (region) => WHOLES[region] || [region];
 
 // 읍면(동). 공고 제목·작성 부서에서 이름을 찾아 어느 읍면 공고인지 표시함
 const TOWNS = {
@@ -22,7 +26,7 @@ const TOWNS = {
   ...Object.fromEntries(EXTRA.map((x) => [x.name, x.towns.split(' ')])),
 };
 // 이름이 다른 지명과 겹치는 곳은 '○○면'처럼 정확히 쓴 것만 인정 (고창=군 이름, 부안·아산=다른 시군, 북면, 내장산)
-const COUNTY = REGIONS.map((n) => n.slice(0, -1));
+const COUNTY = REGIONS.filter((n) => !WHOLES[n]).map((n) => n.slice(0, -1));
 const TOWN_STRICT = new Set(['고창읍', '부안면', '아산면', '북면', '내장상동',
   '학교면', '노동면', '동향면', '삼성동', '혁신동', // 흔한 낱말과 겹치는 이름
   ...EXTRA.flatMap((x) => x.towns.split(' ')).filter((t) => t.length === 2 || COUNTY.includes(t.slice(0, -1)))]);
@@ -73,11 +77,19 @@ const SOURCES = [
   { id: 'jangseong_notice', region: '장성군', name: '군청 공지' },
   { id: 'jangseong_hope', region: '장성군', name: '희망일자리센터' },
   { id: 'jangseong_lll', region: '장성군', name: '평생학습관' },
+  { id: 'damyang_job', region: '담양군', name: '군청 채용' },
+  { id: 'damyang_notice', region: '담양군', name: '군청 공지' },
+  { id: 'yeonggwang_ofr', region: '영광군', name: '군청 고시공고' },
+  { id: 'yeonggwang_notice', region: '영광군', name: '군청 공지' },
+  { id: 'yeonggwang_job', region: '영광군', name: '군청 구인구직' },
   ...EXTRA.flatMap((x) => [
     x.ofr && { id: `${x.slug}_ofr`, region: x.name, name: x.name.endsWith('시') ? '시청 고시공고' : '군청 고시공고' },
     { id: `${x.slug}_edu`, region: x.name, name: '교육지원청 강사·채용' },
     x.family && { id: `${x.slug}_family`, region: x.name, name: '가족센터 채용' },
   ].filter(Boolean)),
+  // 전남교육청 통합 채용판: 학교마다 올리는 공고를 시군별로 나눔
+  ...JEONNAM.map((x) => ({ id: `${x.slug}_school`, region: x.name, name: '학교 채용' })),
+  { id: 'jeonnam_school', region: JEONNAM_ALL, name: '학교 채용' },
 ];
 
 const DAANGN_QUERIES = ['강사', '실버', '시니어', '어르신'];
@@ -224,22 +236,26 @@ const EMINWON_COMMON = 'jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&sub
 const eminwonLink = (base, id) =>
   `${base}?${EMINWON_COMMON}&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=${id}`;
 
+const fullTitles = new Map(); // 한 번 열어 본 전체 제목 (글 주소 → 제목)
+// 잘린 제목 중 채용·교육과 상관있어 보이는 것만 열어 봄 (글을 여는 데 2~3초씩 걸리는 군청이 많음)
+const MAYBE_JOB = /모집|채용|강사|지도|교육|강좌|교실|프로그램|위촉|위탁|기간제|근로자|시간제|임용|선발|양성|수강|학습|복지|노인|실버|시니어|어르신|일자리|센터|운영|돌봄|체육|문화/;
 async function fetchEminwon({ slug, proto, sourceId }) {
   const base = eminwonUrl(slug, proto);
   const body =
-    `${EMINWON_COMMON}&method=selectListOfrNotAncmt&methodnm=selectListOfrNotAncmtHomepage&ofr_pageSize=30` +
+    `${EMINWON_COMMON}&method=selectListOfrNotAncmt&methodnm=selectListOfrNotAncmtHomepage&ofr_pageSize=60` +
     '&epcCheck=&pageIndex=&not_ancmt_mgt_no=&cha_dep_code_nm=&list_gubun=&not_ancmt_sj=&not_ancmt_cn=&dept_nm=&cgg_code=' +
     '&yyyy=&yyyymmdd=&recent_mm=&last_mm=&nodate_recent_mm=&nodate_last_mm=&not_ancmt_reg_no=&Key=B_Subject&temp=';
   const res = await fetch(base, {
     method: 'POST',
     headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' },
     body,
-    signal: AbortSignal.timeout(20000),
+    signal: AbortSignal.timeout(30000),
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const html = await res.text();
   const out = [];
   const seen = new Set();
+  const cut = [];
   const rowRe = /<tr[^>]*>(?:(?!<tr)[\s\S])*?searchDetail\('(\d+)'\)[\s\S]*?<\/tr>/g;
   let m;
   while ((m = rowRe.exec(html))) {
@@ -249,17 +265,24 @@ async function fetchEminwon({ slug, proto, sourceId }) {
     const tds = [...m[0].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((x) => cleanText(x[1]));
     let title = tds[2] || '';
     // 목록에서 제목이 "..."로 잘리면 글을 열어 전체 제목을 가져옴
-    if (/(\.\.\.|…)$/.test(title)) {
+    if (!title) continue;
+    const link = eminwonLink(base, id);
+    title = fullTitles.get(link) || title;
+    const it = { key: `${slug}-ofr:${id}`, source: sourceId, title, link };
+    if (/(\.\.\.|…)$/.test(title) && MAYBE_JOB.test(title)) cut.push(it);
+    out.push(it);
+  }
+  const openOne = async () => {
+    while (cut.length) {
+      const it = cut.shift();
       try {
-        const d = await fetchHtml(eminwonLink(base, id));
-        const full = d.match(/>\s*제\s*목\s*<\/t[hd]>\s*<td[^>]*>([\s\S]*?)<\/td>/);
-        if (full && cleanText(full[1])) title = cleanText(full[1]);
+        const full = (await fetchHtml(it.link)).match(/>\s*제\s*목\s*<\/t[hd]>\s*<td[^>]*>([\s\S]*?)<\/td>/);
+        if (full && cleanText(full[1])) { it.title = cleanText(full[1]); fullTitles.set(it.link, it.title); }
       } catch { /* 잘린 제목 그대로 */ }
       await sleep(200);
     }
-    if (!title) continue;
-    out.push({ key: `${slug}-ofr:${id}`, source: sourceId, title, link: eminwonLink(base, id) });
-  }
+  };
+  await Promise.all([openOne(), openOne(), openOne()]);
   return out;
 }
 
@@ -368,7 +391,108 @@ async function fetchJangseong({ path, board, sourceId, pages = 1 }) {
   return out;
 }
 
+// ---------- 전남교육청 통합 채용 (학교 강사·직원) ----------
+const SCHOOL = 'https://www.jge.go.kr/jgemain/na/ntt';
+// 글의 [지역] 표시로 시군을 정함. '전남 전체'처럼 넓게 쓴 글은 기관명·제목에서 찾고, 그래도 모르면 공통. 광주 글은 뺌(null)
+function schoolRegion(tag, org, title) {
+  if (/^광주/.test(tag)) return null;
+  const direct = JEONNAM.find((x) => x.name.slice(0, -1) === tag);
+  if (direct) return direct.name;
+  for (const text of [org, title]) {
+    const hit = JEONNAM.filter((x) => text.includes(x.name.slice(0, -1)));
+    if (hit.length === 1) return hit[0].name;
+  }
+  return JEONNAM_ALL;
+}
+function parseSchoolRows(html) {
+  const out = [];
+  for (const m of html.matchAll(/<tr[^>]*>(?:(?!<tr)[\s\S])*?data-id="(\d+)" class="nttInfoBtn" title="([^"]*)"[^>]*>([\s\S]*?)<\/a>([\s\S]*?)<\/tr>/g)) {
+    const title = cleanText(m[2]);
+    const tags = [...cleanText(m[3]).matchAll(/\[([^\]]*)\]/g)].map((x) => x[1]);
+    const tds = [...m[4].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((x) => cleanText(x[1])); // 과목, 기관명, 작성자, 등록일, 마감일, 조회
+    const day = (s) => { const d = (s || '').match(/(20\d\d)[.\/-](\d{1,2})[.\/-](\d{1,2})/); return d ? ymd(Number(d[1]), Number(d[2]), Number(d[3])) : null; };
+    if (!title || /합격|전형\s*결과|채용\s*결과/.test(title)) continue;
+    const region = schoolRegion(tags[1] || '', tds[1] || '', title);
+    if (!region) continue;
+    const posted = day(tds[3]), deadline = day(tds[4]);
+    out.push({ region, item: { key: `jge-main:${m[1]}`, title, link: `${SCHOOL}/selectNttInfo.do?mi=2102&bbsId=1103&nttSn=${m[1]}`,
+      townText: `${title} ${tds[1] || ''}`, ...(posted ? { posted } : {}), ...(posted && deadline ? { deadline, closed: false, deadlineChecked: true, postedChecked: true } : {}) } });
+  }
+  return out;
+}
+let schoolCache = null; // 시군마다 따로 읽지 않고 한 번 읽어 나눠 씀
+function schoolRows() {
+  if (schoolCache && Date.now() - schoolCache.at < 10 * 60000) return schoolCache.rows;
+  const page = async (p, word) => {
+    const res = await fetch(`${SCHOOL}/selectNttList.do`, {
+      method: 'POST',
+      headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: `mi=2102&bbsId=1103&listCo=50&currPage=${p}${word ? `&searchType=sj&searchValue=${encodeURIComponent(word)}` : ''}`,
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return parseSchoolRows(await res.text());
+  };
+  const rows = (async () => {
+    const all = new Map();
+    for (const [p, word] of [[1, '강사'], [2, '강사'], [3, '강사'], [4, '강사'], [1, ''], [2, '']]) {
+      for (const r of await page(p, word)) all.set(r.item.key, r);
+    }
+    return [...all.values()];
+  })();
+  schoolCache = { at: Date.now(), rows };
+  rows.catch(() => { schoolCache = null; });
+  return rows;
+}
+async function fetchSchool(region, sourceId) {
+  const rows = await schoolRows();
+  const list = rows.filter((r) => r.region === region).map((r) => ({ ...r.item, source: sourceId }));
+  list.total = rows.length; // 이 시군 글이 없는 날도 정상
+  return list;
+}
+
+// ---------- 담양군청·영광군청 (화면이 불러오는 자료를 그대로 읽음) ----------
+const fetchJson = async (url) => JSON.parse(await fetchHtml(url));
+async function fetchDamyangJob() {
+  const out = [];
+  for (let p = 1; p <= 3; p++) {
+    const d = await fetchJson(`https://www.damyang.go.kr/eminwon/getSearchList?&listType=05&listGubun=A&searchKey=B_Subject&searchVal=&ROW_CNT=10&BEGIN_ROW_IDX=${(p - 1) * 10 + 1}&CUR_PAGE_IDX=${p}`);
+    for (const x of d.RSLT_DATA.searchList.dataMap) {
+      out.push({ key: `damyang-ofr:${x.col0}`, source: 'damyang_job', title: cleanText(x.col3), posted: x.col5.replace(/\./g, '-'),
+        link: `https://www.damyang.go.kr/eminwon/searchDetail?notAncmtMgtNo=${x.col0}&domainId=DOM_0000001&menuCd=DOM_000000190001002001&contentsSid=3&listType=05` });
+    }
+  }
+  return out;
+}
+async function fetchDamyangNotice() {
+  const q = 'boardId=BBS_0000001&domainId=DOM_0000001';
+  const d = await fetchJson(`https://www.damyang.go.kr/board/getContentsList?&${q}&orderCondition=&searchCondition=DATA_TITLE&searchKeyword=&getOfficeNm=true&ROW_CNT=30&BEGIN_ROW_IDX=1&CUR_PAGE_IDX=1`);
+  return d.RSLT_DATA.boardContentsList.map((x) => ({ key: `damyang-bbs:${x.dataSid}`, source: 'damyang_notice', title: cleanText(x.dataTitle),
+    link: `https://www.damyang.go.kr/board/detail?dataSid=${x.dataSid}&${q}&contentsSid=1&menuCd=DOM_000000190001001000`,
+    posted: x.registerDate, closed: false, deadline: parseDeadline(pageText(x.dataContent || ''), Number(x.registerDate.slice(0, 4))), deadlineChecked: true, postedChecked: true }));
+}
+async function fetchYeonggwang(sourceId, bbs) {
+  const d = await fetchJson(`https://www.yeonggwang.go.kr/api/bbs/post/list?bbsSeq=${bbs}&limit=40&page=1`);
+  return d.data.list.filter((x) => x.secretYn !== 'Y').map((x) => {
+    const posted = (x.ntceBeginDt || x.insertDt || '').slice(0, 10);
+    return { key: `yeonggwang-${bbs}:${x.postSeq}`, source: sourceId, title: cleanText(x.title), link: `https://www.yeonggwang.go.kr/www/bbs/${bbs}/${x.postSeq}`, ...(posted ? { posted } : {}) };
+  });
+}
+// 화면 주소 → 글 내용이 들어 있는 자료 주소 (화면 자체에는 글이 없음)
+function detailUrl(link) {
+  let m = link.match(/damyang\.go\.kr\/eminwon\/searchDetail\?notAncmtMgtNo=(\d+)/);
+  if (m) return `https://www.damyang.go.kr/eminwon/getSearchDetail?&notAncmtMgtNo=${m[1]}`;
+  m = link.match(/yeonggwang\.go\.kr\/www\/bbs\/(\d+)\/(\d+)/);
+  return m ? `https://www.yeonggwang.go.kr/api/bbs/post/${m[2]}?bbsSeq=${m[1]}&reloadYn=N` : '';
+}
+
 const FETCHERS = {
+  damyang_job: fetchDamyangJob,
+  damyang_notice: fetchDamyangNotice,
+  yeonggwang_ofr: () => fetchYeonggwang('yeonggwang_ofr', 11),
+  yeonggwang_notice: () => fetchYeonggwang('yeonggwang_notice', 2),
+  yeonggwang_job: () => fetchYeonggwang('yeonggwang_job', 22),
+  jeonnam_school: () => fetchSchool(JEONNAM_ALL, 'jeonnam_school'),
   jangseong_job: () => fetchJangseong({ path: '/home/www/news/jangseong/jangseong_12', board: 'ofr', sourceId: 'jangseong_job' }),
   jangseong_ofr: () => fetchJangseong({ path: '/home/www/news/jangseong/announcement', board: 'ofr', sourceId: 'jangseong_ofr' }),
   jangseong_notice: () => fetchJangseong({ path: '/home/www/news/jangseong/notice', board: 'notice', sourceId: 'jangseong_notice' }),
@@ -406,6 +530,7 @@ const FETCHERS = {
   jeongeup_edu: () => fetchJbedu({ office: 'jbjue', codes: ['M01070501', 'M010701'], sourceId: 'jeongeup_edu' }),
 };
 
+for (const x of JEONNAM) FETCHERS[`${x.slug}_school`] = () => fetchSchool(x.name, `${x.slug}_school`);
 for (const x of EXTRA) {
   const [office, ...boards] = x.edu;
   if (x.ofr) FETCHERS[`${x.slug}_ofr`] = () => fetchEminwon({ slug: x.slug, proto: x.ofr, sourceId: `${x.slug}_ofr` });
@@ -500,6 +625,14 @@ function isoToYmd(s) {
 
 // 글 하나의 마감일·게시일 확인. 반환: { deadline: 'YYYY-MM-DD'|null, closed: bool, posted: 'YYYY-MM-DD'|null }
 async function fetchDeadline(item) {
+  const api = detailUrl(item.link);
+  if (api) {
+    const strings = [];
+    JSON.parse(await fetchHtml(api), (k, v) => { if (typeof v === 'string') strings.push(v); return v; });
+    const year = Number((item.posted || '').slice(0, 4)) || new Date().getFullYear();
+    const body = strings.filter((s) => s.length > 40).map(pageText);
+    return { deadline: body.map((t) => parseDeadline(t, year)).find(Boolean) || null, closed: false, posted: item.posted || null };
+  }
   const html = await fetchHtml(item.link);
   if (item.source.startsWith('daangn')) {
     const closed = /closed:!0/.test(html);
@@ -533,7 +666,7 @@ async function fetchAll(keywords, onlyIds, workers = 3) {
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
           r = { s, list: await FETCHERS[s.id]() };
-          if (r.list.length > 0) break;
+          if ((r.list.total || r.list.length) > 0) break;
         } catch (e) {
           r = { s, error: e };
         }
@@ -553,10 +686,18 @@ async function fetchAll(keywords, onlyIds, workers = 3) {
       delete it.townText;
     }
     const matched = list.filter((it) => matchesKeywords(it.title, keywords));
-    status[s.id] = { ok: true, count: list.length, matched: matched.length, all: list, dropped: [...(list.dropped || [])] };
+    status[s.id] = { ok: true, count: list.total || list.length, matched: matched.length, all: list, dropped: [...(list.dropped || [])] };
     items.push(...matched);
   }
   return { items, status };
+}
+
+// 통합 채용판에 올라온 글이 그 지역의 다른 곳(교육지원청 등)에도 똑같이 있으면 통합 채용판 것은 뺌
+const REGION_BY_ID = Object.fromEntries(SOURCES.map((s) => [s.id, s.region]));
+const titleKey = (it) => `${REGION_BY_ID[it.source]}|${it.title.replace(/[^가-힣a-z0-9]/gi, '')}`;
+function dropRepeats(list) {
+  const seen = new Set(list.filter((it) => !it.source.endsWith('_school')).map(titleKey));
+  return list.filter((it) => !it.source.endsWith('_school') || !seen.has(titleKey(it)));
 }
 
 // 2개월 지난 공고인지: 게시일 기준, 게시일을 모르면 마감일 기준 (둘 다 모르면 지우지 않음)
@@ -570,4 +711,4 @@ function isExpired(it, now = new Date()) {
   return !!ref && ref < cutStr;
 }
 
-module.exports = { REGIONS, REGION_GROUPS, DEFAULT_REGIONS, daangnTown, TOWNS, detectTown, SOURCES, fetchAll, fetchDeadline, parseDeadline, parsePosted, isExpired, KEEP_MONTHS, decodeEntities, cleanText, matchesKeywords, sleep };
+module.exports = { WHOLES, membersOf, dropRepeats, parseSchoolRows, REGIONS, REGION_GROUPS, DEFAULT_REGIONS, daangnTown, TOWNS, detectTown, SOURCES, fetchAll, fetchDeadline, parseDeadline, parsePosted, isExpired, KEEP_MONTHS, decodeEntities, cleanText, matchesKeywords, sleep };

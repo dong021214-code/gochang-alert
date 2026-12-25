@@ -3,7 +3,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { REGIONS, REGION_GROUPS, DEFAULT_REGIONS, SOURCES, fetchAll, fetchDeadline, matchesKeywords, sleep, TOWNS, detectTown, isExpired } = require('../src/scraper');
+const { WHOLES, dropRepeats, REGIONS, REGION_GROUPS, DEFAULT_REGIONS, SOURCES, fetchAll, fetchDeadline, matchesKeywords, sleep, TOWNS, detectTown, isExpired } = require('../src/scraper');
 
 const ROOT = path.join(__dirname, '..');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
@@ -13,13 +13,12 @@ const KEEP_DAYS = 120; // 이보다 오래된 공고는 목록에서 정리
 // 전남 전체와 전북 몇 곳은 해외 서버(GitHub) 접속을 막음 → 한국에 있는 컴퓨터에서 `node web/update-web.js --korea` 로 읽어서 올림
 const KOREA = process.argv.includes('--korea');
 const koreaRegions = new Set(REGION_GROUPS.filter((g) => (CONFIG.koreaOnlyGroups || []).includes(g.name)).flatMap((g) => g.regions));
-const isKoreaOnly = (s) => koreaRegions.has(s.region) || (CONFIG.koreaOnly || []).includes(s.id);
+const isKoreaOnly = (s) => koreaRegions.has(s.region) || s.id.endsWith('_family') || (CONFIG.koreaOnly || []).includes(s.id);
 
 (async () => {
   let prev = { items: [] };
   try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch { /* 첫 실행 */ }
-  // 가족센터(familynet.or.kr)는 해외 서버(GitHub) 접속을 막아서 웹에서는 뺌 (PC 프로그램에서는 확인됨)
-  const sources = SOURCES.filter((s) => !s.id.endsWith('_family') && !(CONFIG.skipSources || []).includes(s.id));
+  const sources = SOURCES.filter((s) => !(CONFIG.skipSources || []).includes(s.id));
   const ids = new Set(sources.map((s) => s.id));
   const items = new Map(prev.items.filter((i) => ids.has(i.source)).map((i) => [i.key, i]));
 
@@ -30,8 +29,9 @@ const isKoreaOnly = (s) => koreaRegions.has(s.region) || (CONFIG.koreaOnly || []
   const gone = new Set(Object.values(prev.goneBy || {}).flat()); // 2개월 지나 정리한 글: 사이트 목록에 남아 있어도 다시 열어 보지 않음
   const now = new Date().toISOString();
   let added = 0;
+  const unique = new Set(dropRepeats([...items.values(), ...found]).map((it) => it.key));
   for (const it of found) {
-    if (items.has(it.key) || gone.has(it.key)) continue;
+    if (!unique.has(it.key) || items.has(it.key) || gone.has(it.key)) continue;
     items.set(it.key, { ...it, firstSeen: now });
     added++;
   }
@@ -72,7 +72,7 @@ const isKoreaOnly = (s) => koreaRegions.has(s.region) || (CONFIG.koreaOnly || []
   const goneSide = { ...(prev.goneBy || {}) };
   goneSide[KOREA ? 'korea' : 'server'] = [...new Set([...gone, ...[...items.values()].filter((i) => isExpired(i)).map((i) => i.key)])].filter((k) => seenNow.has(k));
   const cutoff = Date.now() - KEEP_DAYS * 86400000;
-  const list = [...items.values()]
+  const list = dropRepeats([...items.values()])
     .filter((i) => matchesKeywords(i.title, CONFIG.keywords) && Date.parse(i.firstSeen) >= cutoff && !isExpired(i)) // 올라온 지 2개월 지난 공고 정리
     .sort((a, b) => (b.posted || b.firstSeen.slice(0, 10)).localeCompare(a.posted || a.firstSeen.slice(0, 10)) ||
       b.firstSeen.localeCompare(a.firstSeen) || b.key.localeCompare(a.key));
@@ -80,7 +80,7 @@ const isKoreaOnly = (s) => koreaRegions.has(s.region) || (CONFIG.koreaOnly || []
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(
     OUT,
-    JSON.stringify({ lastCheck: KOREA ? prev.lastCheck : now, koreaCheck: KOREA ? now : prev.koreaCheck || null, koreaRegions: [...koreaRegions], warnings, regions: REGIONS, groups: REGION_GROUPS, defaultRegions: DEFAULT_REGIONS, towns: TOWNS, sources, keywords: CONFIG.keywords, pcOnly: CONFIG.pcOnlyNote || '', goneBy: goneSide, items: list }, null, 1),
+    JSON.stringify({ lastCheck: KOREA ? prev.lastCheck : now, koreaCheck: KOREA ? now : prev.koreaCheck || null, koreaRegions: [...koreaRegions], warnings, regions: REGIONS, groups: REGION_GROUPS, wholes: WHOLES, defaultRegions: DEFAULT_REGIONS, towns: TOWNS, sources, keywords: CONFIG.keywords, pcOnly: CONFIG.pcOnlyNote || '', goneBy: goneSide, items: list }, null, 1),
     'utf8'
   );
   console.log(`새 공고 ${added}건, 전체 ${list.length}건 저장`);

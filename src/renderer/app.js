@@ -43,6 +43,10 @@ function setRegions(list) {
   window.api.setRegions(list);
 }
 let town = 'all';
+let sort = localStorage.getItem('sort') || 'new';
+// '전남 전체' 같은 모아 보기 탭은 여러 지역을 같이 보여 줌
+const wholeOf = (r) => (state.wholes || {})[r];
+const membersOf = (r) => wholeOf(r) || [r];
 function sourceName(id) {
   const s = state.sources.find((x) => x.id === id);
   return s ? s.name : id;
@@ -88,13 +92,20 @@ function render() {
   // 지역 선택 + 읍면 선택
   if (!state.regions.includes(region)) region = state.regions[0];
   const w = $('warnings');
-  w.replaceChildren(...state.warnings.filter((m) => m.startsWith(region) || !myRegions().some((r) => m.startsWith(r))).map((m) => el('div', { className: 'warn', textContent: '⚠ ' + m })));
-  const regionItems = state.items.filter((i) => regionOf(i.source) === region);
+  w.replaceChildren(...(() => {
+    const near = (r) => (m) => membersOf(r).some((x) => m.startsWith(x));
+    const mine = state.warnings.filter((m) => near(region)(m) || !myRegions().some((r) => near(r)(m)));
+    return wholeOf(region) && mine.length > 2 ? [`${mine.length}곳을 이번에 못 읽었어요 (다음에 다시 읽어요)`] : mine;
+  })().map((m) => el('div', { className: 'warn', textContent: '⚠ ' + m })));
+  const whole = wholeOf(region);
+  const members = new Set(membersOf(region));
+  const regionItems = state.items.filter((i) => members.has(regionOf(i.source)));
   const towns = (state.towns && state.towns[region]) || [];
   if (town !== 'all' && !towns.includes(town)) town = 'all';
-  const inRegion = (i) => regionOf(i.source) === region && (town === 'all' || i.town === town);
+  $('town').parentElement.hidden = !!whole;
+  const inRegion = (i) => members.has(regionOf(i.source)) && (town === 'all' || i.town === town);
   const unreadOf = (list) => list.filter((i) => !i.read).length;
-  $('regions').replaceChildren(...regionTabs((r) => unreadOf(state.items.filter((i) => regionOf(i.source) === r))));
+  $('regions').replaceChildren(...regionTabs((r) => { const m = membersOf(r); return unreadOf(state.items.filter((i) => m.includes(regionOf(i.source)))); }));
   const sel = $('town');
   sel.replaceChildren(
     el('option', { value: 'all', textContent: `전체 (${regionItems.length})` }),
@@ -104,10 +115,15 @@ function render() {
 
   // 출처 탭 (선택한 지역 것만)
   const srcs = state.sources.filter((s) => s.region === region);
-  const tabs = [{ id: 'all', name: '전체' }, ...srcs.map((s) => ({ id: s.id, name: s.name }))];
+  // 모아 보기에서는 출처 대신 공고가 있는 시군을 고름 (tab에 지역 이름이 들어감)
+  const tabs = [{ id: 'all', name: '전체' }, ...(whole
+    ? whole.filter((r) => regionItems.some((i) => regionOf(i.source) === r)).map((r) => ({ id: r, name: r === region ? '지역 표시 없음' : r }))
+    : srcs.map((s) => ({ id: s.id, name: s.name })))];
+  if (!tabs.some((t) => t.id === tab)) tab = 'all';
+  const inTab = (i, id) => id === 'all' || i.source === id || regionOf(i.source) === id;
   $('tabs').replaceChildren(
     ...tabs.map((t) => {
-      const list = state.items.filter((i) => inRegion(i) && (t.id === 'all' || i.source === t.id));
+      const list = state.items.filter((i) => inRegion(i) && inTab(i, t.id));
       const b = el('button', { className: 'tab' + (tab === t.id ? ' active' : '') }, t.name);
       const n = unreadOf(list);
       if (n) b.append(el('span', { className: 'cnt', textContent: `(${n})` }));
@@ -119,9 +135,14 @@ function render() {
   // 목록
   const q = query.trim().toLowerCase();
   const items = state.items.filter(
-    (i) => inRegion(i) && (tab === 'all' || i.source === tab) && (!q || i.title.toLowerCase().includes(q)) &&
+    (i) => inRegion(i) && inTab(i, tab) && (!q || i.title.toLowerCase().includes(q)) &&
       !(hideClosed && deadlineInfo(i).past)
   );
+  if (sort === 'deadline') {
+    // 마감이 가까운 것부터, 마감일 모르는 것, 지난 것 순
+    const rank = (i) => (deadlineInfo(i).past ? 2 : i.deadline ? 0 : 1);
+    items.sort((a, b) => rank(a) - rank(b) || (rank(a) === 0 ? a.deadline.localeCompare(b.deadline) : 0));
+  }
   $('rows').replaceChildren(
     ...items.map((i) => {
       const title = el('span', { className: 'title', textContent: i.title, title: i.link });
@@ -138,7 +159,7 @@ function render() {
       const tr = el(
         'tr',
         { className: (i.read ? '' : 'unread') + (dl.past ? ' past' : '') + (selectedKey === i.key ? ' selected' : '') },
-        el('td', { className: 'src' }, sourceName(i.source), ...(i.town ? [el('span', { className: 'town-tag', textContent: i.town })] : [])),
+        el('td', { className: 'src' }, (whole && regionOf(i.source) !== region ? regionOf(i.source) + ' · ' : '') + sourceName(i.source), ...(i.town ? [el('span', { className: 'town-tag', textContent: i.town })] : [])),
         titleTd,
         el('td', { className: 'dl' }, el('span', { className: dl.cls, textContent: dl.text })),
         el('td', { className: 'date' }, el('span', { className: pt.cls, textContent: pt.text })),
@@ -150,7 +171,7 @@ function render() {
   );
   if (selectedKey && !items.some((i) => i.key === selectedKey)) selectedKey = null;
   $('empty').hidden = items.length > 0;
-  $('empty').textContent = state.checking && !regionItems.length ? '이 지역 공고를 읽는 중이에요. 1분쯤 걸려요.' : '표시할 공고가 없어요.';
+  $('empty').textContent = state.checking && !regionItems.length ? '이 지역 공고를 읽는 중이에요. 1~2분쯤 걸려요.' : '표시할 공고가 없어요.';
   if (!$('settingsView').hidden) renderSettings();
 }
 
@@ -203,6 +224,9 @@ function regionTabs(unread) {
 $('regionSearch').addEventListener('input', renderPick);
 $('regionClose').onclick = () => $('regionDialog').close();
 $('regionDialog').addEventListener('click', (e) => { if (e.target === $('regionDialog')) $('regionDialog').close(); });
+
+$('sort').value = sort;
+$('sort').onchange = (e) => { sort = e.target.value; localStorage.setItem('sort', sort); render(); };
 
 // ---------- 설정 ----------
 function openSettings() {
