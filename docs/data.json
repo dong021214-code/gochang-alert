@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-25T11:46:09.645Z",
+ "lastCheck": "2026-12-25T11:51:07.578Z",
  "koreaCheck": "2026-12-25T11:48:34.185Z",
  "koreaRegions": [
   "목포시",
@@ -1200,9 +1200,46 @@
    "jge-jsed:1801207656",
    "jge-jsed:1801197213",
    "jge-jsed:1801196995"
+  ],
+  "server": [
+   "jbedu-gce:6934303",
+   "jbedu-gce:6870805",
+   "jbedu-gce:6657030",
+   "jbedu-gce:6651993",
+   "jbedu-gce:6650024",
+   "jbedu-gce:6644650",
+   "jbedu-gce:6444023",
+   "jbedu-gce:6441909",
+   "jeongeup:1416164",
+   "jeongeup:1415365",
+   "jeongeup:1396624",
+   "jeongeup:1351199",
+   "jbedu-jbjue:6631738",
+   "jbedu-jbnwe:6795849"
   ]
  },
  "items": [
+  {
+   "key": "jbedu-gce:6662984",
+   "source": "gochang_edu",
+   "title": "2026학년도 신림중학교 방과후학교 개인위탁 외부강사 모집공고",
+   "link": "https://office.jbedu.kr/gce/MABBDAEAC/view/6662984.do",
+   "town": "신림면",
+   "firstSeen": "2026-12-25T11:51:07.578Z"
+  },
+  {
+   "key": "daangn:x1ni4q2xbxxf",
+   "source": "daangn_je",
+   "title": "(주)시니어브레인케어 3기모집",
+   "link": "https://jobs.daangn.com/job-posts/%EC%A3%BC-%EC%8B%9C%EB%8B%88%EC%96%B4%EB%B8%8C%EB%A0%88%EC%9D%B8%EC%BC%80%EC%96%B4-3%EA%B8%B0%EB%AA%A8%EC%A7%91-x1ni4q2xbxxf",
+   "town": "연지동",
+   "firstSeen": "2026-12-25T11:51:07.578Z",
+   "deadline": "2027-01-21",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-25"
+  },
   {
    "key": "jangseong-hope:16752",
    "source": "jangseong_hope",
@@ -1216,17 +1253,17 @@
    "postedChecked": true
   },
   {
-   "key": "daangn:x1ni4q2xbxxf",
+   "key": "daangn:udwhv3fm4g9b",
    "source": "daangn_je",
-   "title": "(주)시니어브레인케어 3기모집",
-   "link": "https://jobs.daangn.com/job-posts/%EC%A3%BC-%EC%8B%9C%EB%8B%88%EC%96%B4%EB%B8%8C%EB%A0%88%EC%9D%B8%EC%BC%80%EC%96%B4-3%EA%B8%B0%EB%AA%A8%EC%A7%91-x1ni4q2xbxxf",
-   "town": "연지동",
-   "firstSeen": "2026-12-25T11:46:09.645Z",
-   "deadline": "2027-01-21",
+   "title": "늘푸른실버홈 소규모요양원에서 주야간 요보샘구인",
+   "link": "https://jobs.daangn.com/job-posts/%EB%8A%98%ED%91%B8%EB%A5%B8%EC%8B%A4%EB%B2%84%ED%99%88-%EC%86%8C%EA%B7%9C%EB%AA%A8%EC%9A%94%EC%96%91%EC%9B%90%EC%97%90%EC%84%9C-%EC%A3%BC%EC%95%BC%EA%B0%84-%EC%9A%94%EB%B3%B4%EC%83%98%EA%B5%AC%EC%9D%B8-udwhv3fm4g9b",
+   "town": "",
+   "firstSeen": "2026-12-25T11:51:07.578Z",
+   "deadline": "2027-01-23",
    "closed": false,
    "deadlineChecked": true,
    "postedChecked": true,
-   "posted": "2026-12-25"
+   "posted": "2026-12-24"
   },
   {
    "key": "yeosu-ofr:81877",
@@ -1717,19 +1754,6 @@
    "town": "황산면",
    "firstSeen": "2026-12-25T11:46:09.645Z",
    "deadline": "2026-12-30",
-   "closed": false,
-   "deadlineChecked": true,
-   "postedChecked": true,
-   "posted": "2026-12-24"
-  },
-  {
-   "key": "daangn:udwhv3fm4g9b",
-   "source": "daangn_je",
-   "title": "늘푸른실버홈 소규모요양원에서 주야간 요보샘구인",
-   "link": "https://jobs.daangn.com/job-posts/%EB%8A%98%ED%91%B8%EB%A5%B8%EC%8B%A4%EB%B2%84%ED%99%88-%EC%86%8C%EA%B7%9C%EB%AA%A8%EC%9A%94%EC%96%91%EC%9B%90%EC%97%90%EC%84%9C-%EC%A3%BC%EC%95%BC%EA%B0%84-%EC%9A%94%EB%B3%B4%EC%83%98%EA%B5%AC%EC%9D%B8-udwhv3fm4g9b",
-   "town": "",
-   "firstSeen": "2026-12-25T11:46:09.645Z",
-   "deadline": "2027-01-23",
    "closed": false,
    "deadlineChecked": true,
    "postedChecked": true,
