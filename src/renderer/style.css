@@ -140,3 +140,19 @@ tr { cursor: default; }
 tr.selected td { background: #e0ecff !important; }
 .hint { font-size: 14px; margin: 4px 0 8px; }
 #toast button.undo { margin-left: 12px; padding: 4px 12px; background: #fff; color: #1e3a8a; border: none; font-weight: bold; }
+/* 1.6.0: 지역 추가·삭제 */
+.tabWrap { flex: none; display: inline-flex; }
+.tabWrap .tab.region { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.tabX { padding: 0 14px; border: 1px solid #0f766e; border-left-color: #5eaaa3; border-radius: 0 10px 10px 0; background: #0f766e; color: #fff; font-size: 20px; line-height: 1; }
+.tabX:hover { background: #115e59; }
+.tab.region.add { border-style: dashed; border-color: #0f766e; color: #0f766e; }
+#regionDialog { width: min(620px, calc(100vw - 24px)); max-height: min(760px, calc(100dvh - 32px)); padding: 18px; border: none; border-radius: 16px; color: inherit; overflow: auto; }
+#regionDialog::backdrop { background: rgba(15, 23, 42, 0.45); }
+.dlgHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dlgHead h2 { margin: 0; font-size: 22px; }
+#regionDialog p { margin: 6px 0 10px; }
+#regionSearch { width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; }
+#regionDialog h3 { margin: 16px 0 8px; font-size: 17px; color: #475569; }
+.pickList { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick { padding: 9px 14px; border-radius: 10px; font-size: 16px; }
+.pick.on { background: #0f766e; border-color: #0f766e; color: #fff; font-weight: bold; }

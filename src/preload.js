@@ -8,6 +8,7 @@ contextBridge.exposeInMainWorld('api', {
   deleteItem: (key) => ipcRenderer.invoke('delete-item', key),
   undoDelete: (key) => ipcRenderer.invoke('undo-delete', key),
   markAllRead: () => ipcRenderer.invoke('mark-all-read'),
+  setRegions: (list) => ipcRenderer.invoke('set-regions', list),
   saveSettings: (s) => ipcRenderer.invoke('save-settings', s),
   onState: (cb) => ipcRenderer.on('state', (_e, s) => cb(s)),
 });

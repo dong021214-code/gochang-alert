@@ -35,6 +35,13 @@ function deadlineInfo(i) {
 let hideClosed = false;
 
 let region = localStorage.getItem('region') || '';
+const regionGroups = () => state.regionGroups;
+const myRegions = () => state.regions;
+function setRegions(list) {
+  state.regions = list; // 바로 보이게 먼저 바꾸고, 저장과 새 지역 읽기는 프로그램이 함
+  render();
+  window.api.setRegions(list);
+}
 let town = 'all';
 function sourceName(id) {
   const s = state.sources.find((x) => x.id === id);
@@ -77,25 +84,17 @@ function render() {
   if (state.updateReady) $('updateText').textContent = `새 버전 ${state.updateReady}이 준비됐어요.`;
   $('versionText').textContent = `프로그램 버전 ${state.version} · 새 버전이 나오면 자동으로 업데이트돼요.`;
 
-  const w = $('warnings');
-  w.replaceChildren(...state.warnings.map((m) => el('div', { className: 'warn', textContent: '⚠ ' + m })));
 
-  // 지역(고창군/정읍시) 선택 + 읍면 선택
+  // 지역 선택 + 읍면 선택
   if (!state.regions.includes(region)) region = state.regions[0];
+  const w = $('warnings');
+  w.replaceChildren(...state.warnings.filter((m) => m.startsWith(region) || !myRegions().some((r) => m.startsWith(r))).map((m) => el('div', { className: 'warn', textContent: '⚠ ' + m })));
   const regionItems = state.items.filter((i) => regionOf(i.source) === region);
   const towns = (state.towns && state.towns[region]) || [];
   if (town !== 'all' && !towns.includes(town)) town = 'all';
   const inRegion = (i) => regionOf(i.source) === region && (town === 'all' || i.town === town);
   const unreadOf = (list) => list.filter((i) => !i.read).length;
-  $('regions').replaceChildren(
-    ...state.regions.map((r) => {
-      const b = el('button', { className: 'tab region' + (region === r ? ' active' : '') }, r);
-      const n = unreadOf(state.items.filter((i) => regionOf(i.source) === r));
-      if (n) b.append(el('span', { className: 'cnt', textContent: `(${n})` }));
-      b.onclick = () => { region = r; town = 'all'; tab = 'all'; localStorage.setItem('region', r); render(); };
-      return b;
-    })
-  );
+  $('regions').replaceChildren(...regionTabs((r) => unreadOf(state.items.filter((i) => regionOf(i.source) === r))));
   const sel = $('town');
   sel.replaceChildren(
     el('option', { value: 'all', textContent: `전체 (${regionItems.length})` }),
@@ -151,8 +150,59 @@ function render() {
   );
   if (selectedKey && !items.some((i) => i.key === selectedKey)) selectedKey = null;
   $('empty').hidden = items.length > 0;
+  $('empty').textContent = state.checking && !regionItems.length ? '이 지역 공고를 읽는 중이에요. 1분쯤 걸려요.' : '표시할 공고가 없어요.';
   if (!$('settingsView').hidden) renderSettings();
 }
+
+// ---------- 지역 추가·삭제 ----------
+const josa = (w) => w + ((w.charCodeAt(w.length - 1) - 0xac00) % 28 ? '을' : '를');
+function renderPick() {
+  const q = $('regionSearch').value.trim();
+  $('regionMsg').textContent = '누르면 탭에 추가되고, 다시 누르면 빠져요.';
+  const mine = myRegions();
+  const groups = regionGroups().map((g) => ({ name: g.name, list: g.regions.filter((r) => !q || r.includes(q) || g.name.includes(q)) })).filter((g) => g.list.length);
+  $('regionGroups').replaceChildren(...groups.map((g) => el('section', {}, el('h3', { textContent: g.name }),
+    el('div', { className: 'pickList' }, ...g.list.map((r) => {
+      const on = mine.includes(r);
+      const b = el('button', { type: 'button', className: 'pick' + (on ? ' on' : ''), textContent: (on ? '✓ ' : '+ ') + r });
+      b.setAttribute('aria-pressed', on);
+      b.onclick = () => (on ? removeRegion(r) : addRegion(r));
+      return b;
+    })))));
+  $('regionNone').hidden = groups.length > 0;
+}
+function addRegion(r) {
+  region = r; town = 'all'; tab = 'all';
+  localStorage.setItem('region', r);
+  setRegions([...myRegions(), r]);
+  renderPick();
+}
+function removeRegion(r) {
+  const before = myRegions();
+  if (before.length === 1) { $('regionMsg').textContent = '지역은 하나 이상 있어야 해요. 다른 지역을 먼저 추가해 주세요.'; return; }
+  setRegions(before.filter((x) => x !== r));
+  renderPick();
+  if (!$('regionDialog').open) toast(`${josa(r)} 뺐어요`, () => setRegions(before));
+}
+function regionTabs(unread) {
+  const mine = myRegions();
+  const add = el('button', { className: 'tab region add', textContent: '+ 지역' });
+  add.onclick = () => { $('regionSearch').value = ''; renderPick(); $('regionDialog').showModal(); };
+  return [...mine.map((r) => {
+    const b = el('button', { className: 'tab region' + (region === r ? ' active' : '') }, r);
+    const n = unread(r);
+    if (n) b.append(el('span', { className: 'cnt', textContent: `(${n})` }));
+    b.onclick = () => { region = r; town = 'all'; tab = 'all'; localStorage.setItem('region', r); render(); };
+    if (region !== r || mine.length === 1) return b;
+    const x = el('button', { className: 'tabX', textContent: '×', title: `${r} 탭 빼기` });
+    x.setAttribute('aria-label', `${r} 탭 빼기`);
+    x.onclick = () => removeRegion(r);
+    return el('span', { className: 'tabWrap' }, b, x);
+  }), add];
+}
+$('regionSearch').addEventListener('input', renderPick);
+$('regionClose').onclick = () => $('regionDialog').close();
+$('regionDialog').addEventListener('click', (e) => { if (e.target === $('regionDialog')) $('regionDialog').close(); });
 
 // ---------- 설정 ----------
 function openSettings() {

@@ -3,7 +3,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { REGIONS, SOURCES, fetchAll, fetchDeadline, matchesKeywords, sleep, TOWNS, detectTown, isExpired } = require('../src/scraper');
+const { REGIONS, REGION_GROUPS, DEFAULT_REGIONS, SOURCES, fetchAll, fetchDeadline, matchesKeywords, sleep, TOWNS, detectTown, isExpired } = require('../src/scraper');
 
 const ROOT = path.join(__dirname, '..');
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
@@ -14,29 +14,36 @@ const KEEP_DAYS = 120; // 이보다 오래된 공고는 목록에서 정리
   let prev = { items: [] };
   try { prev = JSON.parse(fs.readFileSync(OUT, 'utf8')); } catch { /* 첫 실행 */ }
   // 가족센터(familynet.or.kr)는 해외 서버(GitHub) 접속을 막아서 웹에서는 뺌 (PC 프로그램에서는 확인됨)
-  const sources = SOURCES.filter((s) => !(CONFIG.skipSources || []).includes(s.id));
+  const sources = SOURCES.filter((s) => !s.id.endsWith('_family') && !(CONFIG.skipSources || []).includes(s.id));
   const ids = new Set(sources.map((s) => s.id));
   const items = new Map(prev.items.filter((i) => ids.has(i.source)).map((i) => [i.key, i]));
 
-  const { items: found, status } = await fetchAll(CONFIG.keywords, [...ids]);
+  const { items: found, status } = await fetchAll(CONFIG.keywords, [...ids], 6);
+  for (const st of Object.values(status)) for (const k of st.dropped || []) items.delete(k); // 당근: 다른 지역 글로 확인된 것
+  const gone = new Set(prev.gone || []); // 2개월 지나 정리한 글: 사이트 목록에 남아 있어도 다시 열어 보지 않음
   const now = new Date().toISOString();
   let added = 0;
   for (const it of found) {
-    if (items.has(it.key)) continue;
+    if (items.has(it.key) || gone.has(it.key)) continue;
     items.set(it.key, { ...it, firstSeen: now });
     added++;
   }
 
-  for (const it of items.values()) {
-    const recheck = it.source.startsWith('daangn') && !it.closed;
-    if (it.deadlineChecked && it.postedChecked && !recheck) continue;
+  const isDaangn = (it) => it.source.startsWith('daangn');
+  const checkOne = async (it) => {
+    const recheck = isDaangn(it) && !it.closed;
+    if (it.deadlineChecked && it.postedChecked && !recheck) return;
     try {
       const r = await fetchDeadline(it);
       Object.assign(it, { deadline: r.deadline, closed: r.closed, deadlineChecked: true, postedChecked: true });
       if (r.posted) it.posted = r.posted;
     } catch { /* 다음 번에 다시 */ }
     await sleep(400);
-  }
+  };
+  // 공공 사이트는 4건씩 같이, 당근은 한 건씩 (많이 물어보면 접속을 막음)
+  const pub = [...items.values()].filter((it) => !isDaangn(it));
+  const runAll = async (queue) => { while (queue.length) await checkOne(queue.shift()); };
+  await Promise.all([runAll([...items.values()].filter(isDaangn)), ...Array.from({ length: 4 }, () => runAll(pub))]);
 
   const warnings = [];
   for (const s of sources) {
@@ -50,6 +57,8 @@ const KEEP_DAYS = 120; // 이보다 오래된 공고는 목록에서 정리
     if (it.town === undefined) it.town = detectTown((sources.find((x) => x.id === it.source) || {}).region, it.title);
   }
 
+  const seenNow = new Set(found.map((it) => it.key));
+  const goneNow = [...new Set([...gone, ...[...items.values()].filter((i) => isExpired(i)).map((i) => i.key)])].filter((k) => seenNow.has(k));
   const cutoff = Date.now() - KEEP_DAYS * 86400000;
   const list = [...items.values()]
     .filter((i) => matchesKeywords(i.title, CONFIG.keywords) && Date.parse(i.firstSeen) >= cutoff && !isExpired(i)) // 올라온 지 2개월 지난 공고 정리
@@ -59,7 +68,7 @@ const KEEP_DAYS = 120; // 이보다 오래된 공고는 목록에서 정리
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(
     OUT,
-    JSON.stringify({ lastCheck: now, warnings, regions: REGIONS, towns: TOWNS, sources, keywords: CONFIG.keywords, pcOnly: CONFIG.pcOnlyNote || '', items: list }, null, 1),
+    JSON.stringify({ lastCheck: now, warnings, regions: REGIONS, groups: REGION_GROUPS, defaultRegions: DEFAULT_REGIONS, towns: TOWNS, sources, keywords: CONFIG.keywords, pcOnly: CONFIG.pcOnlyNote || '', gone: goneNow, items: list }, null, 1),
     'utf8'
   );
   console.log(`새 공고 ${added}건, 전체 ${list.length}건 저장`);

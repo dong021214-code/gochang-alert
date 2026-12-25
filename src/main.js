@@ -3,13 +3,14 @@
 const { app, BrowserWindow, Tray, Menu, Notification, ipcMain, shell, nativeImage } = require('electron');
 const path = require('path');
 const fs = require('fs');
-const { REGIONS, TOWNS, detectTown, SOURCES, fetchAll, fetchDeadline, matchesKeywords, sleep, isExpired } = require('./scraper');
+const { REGIONS, REGION_GROUPS, DEFAULT_REGIONS, TOWNS, detectTown, SOURCES, fetchAll, fetchDeadline, matchesKeywords, sleep, isExpired } = require('./scraper');
 
-const APP_NAME = '고창·정읍 강사 공고 알림';
+const APP_NAME = '강사 공고 알림';
 const DEFAULT_SETTINGS = {
   keywords: ['강사', '지도자', '실버', '시니어', '어르신'],
   intervalHours: 3,
   autoStart: true,
+  regions: DEFAULT_REGIONS,
 };
 
 let win = null;
@@ -42,21 +43,33 @@ function saveData() {
   fs.renameSync(f + '.tmp', f);
 }
 
+// 내가 고른 지역의 출처만 읽고, 보여 주고, 알림
+const cleanRegions = (list) => [...new Set(Array.isArray(list) ? list : [])].filter((r) => REGIONS.includes(r));
+function activeRegions() {
+  const mine = cleanRegions(data.settings.regions);
+  return mine.length ? mine : DEFAULT_REGIONS;
+}
+const activeSources = () => { const mine = activeRegions(); return SOURCES.filter((s) => mine.includes(s.region)); };
+
 // ---------- 화면에 보낼 상태 ----------
 function publicState() {
+  const sources = activeSources();
+  const ids = new Set(sources.map((s) => s.id));
   const items = Object.values(data.items)
+    .filter((it) => ids.has(it.source))
     .filter((it) => matchesKeywords(it.title, data.settings.keywords))
     .map((it) => (it.town !== undefined ? it : { ...it, town: detectTown((SOURCES.find((x) => x.id === it.source) || {}).region, it.title) }))
     .sort((a, b) => (b.posted || (b.firstSeen || '').slice(0, 10)).localeCompare(a.posted || (a.firstSeen || '').slice(0, 10)) ||
       (b.firstSeen || '').localeCompare(a.firstSeen || '') || b.key.localeCompare(a.key));
   return {
     items,
-    sources: SOURCES,
-    regions: REGIONS,
+    sources,
+    regions: activeRegions(),
+    regionGroups: REGION_GROUPS,
     towns: TOWNS,
     settings: data.settings,
     lastCheck: data.lastCheck,
-    warnings: data.warnings,
+    warnings: data.warnings.filter((w) => /^확인 중 오류/.test(w) || activeRegions().some((r) => w.startsWith(r))),
     checking,
     version: app.getVersion(),
     updateReady,
@@ -116,12 +129,15 @@ function sourceName(id) {
 }
 
 // ---------- 확인 ----------
+let checkAgain = false; // 확인하는 중에 지역이 추가되면 끝난 뒤 한 번 더
 async function check({ silent = false } = {}) {
   if (checking) return;
   checking = true;
   pushState();
   try {
-    const { items, status } = await fetchAll(data.settings.keywords);
+    const sources = activeSources();
+    const { items, status } = await fetchAll(data.settings.keywords, sources.map((s) => s.id));
+    for (const st of Object.values(status)) for (const k of st.dropped || []) delete data.items[k]; // 당근: 다른 지역 글로 확인된 것
     const now = new Date().toISOString();
     // 업데이트로 새로 생긴 출처는 처음 읽을 때 알림 없이 목록에만 넣음 (예전 버전 데이터엔 고창 6곳만 있음)
     if (!data.knownSources) {
@@ -139,7 +155,7 @@ async function check({ silent = false } = {}) {
       else { fresh.push(rec); if (!data.initialized) bulk.push(rec); }
     }
     const warnings = [];
-    for (const s of SOURCES) {
+    for (const s of sources) {
       const st = status[s.id];
       if (!st.ok) warnings.push(`${s.region} ${s.name} 확인 실패`);
       else if (st.count === 0) warnings.push(`${s.region} ${s.name}: 글을 하나도 못 읽음 (사이트 구조가 바뀌었을 수 있음)`);
@@ -196,6 +212,7 @@ async function check({ silent = false } = {}) {
   } finally {
     checking = false;
     pushState();
+    if (checkAgain) { checkAgain = false; check({ silent: true }); }
   }
 }
 
@@ -337,15 +354,26 @@ ipcMain.handle('open-item', (_e, key) => openItem(key));
 ipcMain.handle('delete-item', (_e, key) => deleteItem(key));
 ipcMain.handle('undo-delete', (_e, key) => undoDelete(key));
 ipcMain.handle('mark-all-read', () => {
-  for (const it of Object.values(data.items)) it.read = true;
+  const ids = new Set(activeSources().map((s) => s.id));
+  for (const it of Object.values(data.items)) if (ids.has(it.source)) it.read = true;
   saveData();
   pushState();
+});
+ipcMain.handle('set-regions', (_e, list) => {
+  const next = cleanRegions(list);
+  if (!next.length) return;
+  const added = next.some((r) => !activeRegions().includes(r));
+  data.settings.regions = next;
+  saveData();
+  pushState();
+  // 새 지역은 알림 없이 바로 읽음
+  if (added) { if (checking) checkAgain = true; else check({ silent: true }); }
 });
 ipcMain.handle('save-settings', async (_e, s) => {
   const old = data.settings;
   const keywords = [...new Set((s.keywords || []).map((k) => String(k).trim()).filter(Boolean))];
   const intervalHours = Math.min(48, Math.max(0.5, Number(s.intervalHours) || 3));
-  data.settings = { keywords, intervalHours, autoStart: !!s.autoStart };
+  data.settings = { keywords, intervalHours, autoStart: !!s.autoStart, regions: activeRegions() };
   saveData();
   applyLoginItem();
   pushState();

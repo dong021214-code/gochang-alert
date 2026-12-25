@@ -1,5 +1,5 @@
 {
   "keywords": ["강사", "지도자", "실버", "시니어", "어르신"],
-  "skipSources": ["gochang_family", "jeongeup_family", "gochang_culture", "gochang_culture_job"],
-  "pcOnlyNote": "가족센터 채용공고(고창·정읍)와 고창 문화도시센터·문화관광재단 채용은 PC 프로그램에서만 확인돼요 (해당 사이트가 해외 서버 접속을 막아요)."
+  "skipSources": ["gochang_culture", "gochang_culture_job"],
+  "pcOnlyNote": "가족센터 채용공고와 고창 문화도시센터·문화관광재단 채용은 PC 프로그램에서만 확인돼요 (해당 사이트가 해외 서버 접속을 막아요)."
 }

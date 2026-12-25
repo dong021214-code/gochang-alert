@@ -40,6 +40,15 @@ function el(tag, props = {}, ...children) {
   return e;
 }
 let region = localStorage.getItem('region') || '';
+// 내가 고른 지역도 이 기기에만 저장돼요
+let picked = JSON.parse(localStorage.getItem('regions') || 'null');
+const regionGroups = () => data.groups || [{ name: '지역', regions: data.regions || [] }];
+function myRegions() {
+  const all = data.regions || [];
+  const mine = (picked || []).filter((r) => all.includes(r));
+  return mine.length ? mine : data.defaultRegions || all;
+}
+function setRegions(list) { picked = [...new Set(list)]; localStorage.setItem('regions', JSON.stringify(picked)); render(); }
 let town = 'all';
 function sourceName(id) { const s = data.sources.find((x) => x.id === id); return s ? s.name : id; }
 function regionOf(id) { const s = data.sources.find((x) => x.id === id); return s ? s.region : ''; }
@@ -60,23 +69,17 @@ function render() {
   $('lastCheck').textContent = `마지막 확인: ${fmt(data.lastCheck)}`;
   $('keywords').textContent = data.keywords.join(', ');
   $('pcOnly').textContent = data.pcOnly || '';
-  $('warnings').replaceChildren(...data.warnings.map((m) => el('div', { className: 'warn', textContent: '⚠ ' + m })));
 
-  const regions = data.regions || [];
+  const regions = myRegions();
   if (!regions.includes(region)) region = regions[0];
+  $('warnings').replaceChildren(...data.warnings.filter((m) => m.startsWith(region)).map((m) => el('div', { className: 'warn', textContent: '⚠ ' + m })));
   const visible = data.items.filter((i) => !hiddenSet.has(i.key));
   const regionItems = visible.filter((i) => regionOf(i.source) === region);
   const towns = (data.towns && data.towns[region]) || [];
   if (town !== 'all' && !towns.includes(town)) town = 'all';
   const inRegion = (i) => regionOf(i.source) === region && (town === 'all' || i.town === town);
   const unreadOf = (list) => list.filter((i) => !readSet.has(i.key)).length;
-  $('regions').replaceChildren(...regions.map((r) => {
-    const b = el('button', { className: 'tab region' + (region === r ? ' active' : '') }, r);
-    const n = unreadOf(visible.filter((i) => regionOf(i.source) === r));
-    if (n) b.append(el('span', { className: 'cnt', textContent: `(${n})` }));
-    b.onclick = () => { region = r; town = 'all'; tab = 'all'; localStorage.setItem('region', region); render(); };
-    return b;
-  }));
+  $('regions').replaceChildren(...regionTabs((r) => unreadOf(visible.filter((i) => regionOf(i.source) === r))));
   const sel = $('town');
   sel.replaceChildren(
     el('option', { value: 'all', textContent: `전체 (${regionItems.length})` }),
@@ -119,6 +122,56 @@ function render() {
   $('empty').hidden = items.length > 0;
 }
 
+// ---------- 지역 추가·삭제 ----------
+const josa = (w) => w + ((w.charCodeAt(w.length - 1) - 0xac00) % 28 ? '을' : '를');
+function renderPick() {
+  const q = $('regionSearch').value.trim();
+  $('regionMsg').textContent = '누르면 탭에 추가되고, 다시 누르면 빠져요.';
+  const mine = myRegions();
+  const groups = regionGroups().map((g) => ({ name: g.name, list: g.regions.filter((r) => !q || r.includes(q) || g.name.includes(q)) })).filter((g) => g.list.length);
+  $('regionGroups').replaceChildren(...groups.map((g) => el('section', {}, el('h3', { textContent: g.name }),
+    el('div', { className: 'pickList' }, ...g.list.map((r) => {
+      const on = mine.includes(r);
+      const b = el('button', { type: 'button', className: 'pick' + (on ? ' on' : ''), textContent: (on ? '✓ ' : '+ ') + r });
+      b.setAttribute('aria-pressed', on);
+      b.onclick = () => (on ? removeRegion(r) : addRegion(r));
+      return b;
+    })))));
+  $('regionNone').hidden = groups.length > 0;
+}
+function addRegion(r) {
+  region = r; town = 'all'; tab = 'all';
+  localStorage.setItem('region', r);
+  setRegions([...myRegions(), r]);
+  renderPick();
+}
+function removeRegion(r) {
+  const before = myRegions();
+  if (before.length === 1) { $('regionMsg').textContent = '지역은 하나 이상 있어야 해요. 다른 지역을 먼저 추가해 주세요.'; return; }
+  setRegions(before.filter((x) => x !== r));
+  renderPick();
+  if (!$('regionDialog').open) toast(`${josa(r)} 뺐어요`, () => setRegions(before));
+}
+function regionTabs(unread) {
+  const mine = myRegions();
+  const add = el('button', { className: 'tab region add', textContent: '+ 지역' });
+  add.onclick = () => { $('regionSearch').value = ''; renderPick(); $('regionDialog').showModal(); };
+  return [...mine.map((r) => {
+    const b = el('button', { className: 'tab region' + (region === r ? ' active' : '') }, r);
+    const n = unread(r);
+    if (n) b.append(el('span', { className: 'cnt', textContent: `(${n})` }));
+    b.onclick = () => { region = r; town = 'all'; tab = 'all'; localStorage.setItem('region', r); render(); };
+    if (region !== r || mine.length === 1) return b;
+    const x = el('button', { className: 'tabX', textContent: '×', title: `${r} 탭 빼기` });
+    x.setAttribute('aria-label', `${r} 탭 빼기`);
+    x.onclick = () => removeRegion(r);
+    return el('span', { className: 'tabWrap' }, b, x);
+  }), add];
+}
+$('regionSearch').addEventListener('input', renderPick);
+$('regionClose').onclick = () => $('regionDialog').close();
+$('regionDialog').addEventListener('click', (e) => { if (e.target === $('regionDialog')) $('regionDialog').close(); });
+
 async function load() {
   $('btnReload').disabled = true;
   try {
@@ -137,7 +190,7 @@ $('hideClosed').onchange = (e) => { hideClosed = e.target.checked; localStorage.
 $('town').onchange = (e) => { town = e.target.value; tab = 'all'; render(); };
 $('search').addEventListener('input', (e) => { query = e.target.value; render(); });
 $('btnReload').onclick = load;
-$('btnReadAll').onclick = () => { data.items.forEach((i) => readSet.add(i.key)); saveRead(); render(); };
+$('btnReadAll').onclick = () => { const mine = myRegions(); data.items.forEach((i) => { if (mine.includes(regionOf(i.source))) readSet.add(i.key); }); saveRead(); render(); };
 // 목록에서 사라진(2개월 지나 정리된) 공고는 지운 기록에서도 정리
 const pruneHidden = () => { if (!data) return; const keys = new Set(data.items.map((i) => i.key)); for (const k of [...hiddenSet]) if (!keys.has(k)) hiddenSet.delete(k); saveHidden(); };
 setTimeout(pruneHidden, 5000);

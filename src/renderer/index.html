@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'">
-  <title>고창·정읍 강사 공고 알림</title>
+  <title>강사 공고 알림</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <div class="brand">
-      <h1>고창·정읍 강사 공고 알림</h1>
+      <h1>강사 공고 알림</h1>
       <div id="lastCheck" class="muted">마지막 확인: -</div>
     </div>
     <div class="actions">
@@ -81,6 +81,13 @@
     </div>
   </main>
 
+  <dialog id="regionDialog" aria-labelledby="regionTitle">
+    <div class="dlgHead"><h2 id="regionTitle">지역 추가·삭제</h2><button id="regionClose" class="primary">완료</button></div>
+    <p id="regionMsg" class="muted" role="status">누르면 탭에 추가되고, 다시 누르면 빠져요.</p>
+    <input id="regionSearch" type="search" placeholder="지역 이름 찾기 (예: 장성)">
+    <div id="regionGroups"></div>
+    <div id="regionNone" class="empty" hidden>찾는 지역이 없어요. 지금은 전북·전남만 볼 수 있어요.</div>
+  </dialog>
   <div id="toast" hidden></div>
   <script src="app.js"></script>
 </body>

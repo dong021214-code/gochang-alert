@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="고창·정읍 공고">
+  <meta name="apple-mobile-web-app-title" content="강사 공고">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="icon" href="icon.png">
   <link rel="manifest" href="manifest.json">
-  <title>고창·정읍 강사 공고 알림</title>
+  <title>강사 공고 알림</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <div>
-      <h1>고창·정읍 강사 공고</h1>
+      <h1>강사 공고 알림</h1>
       <div id="lastCheck" class="muted">불러오는 중…</div>
     </div>
     <button id="btnReload" class="primary">새로고침</button>
@@ -41,6 +41,13 @@
 
   <main id="list"></main>
   <div id="empty" class="empty" hidden>표시할 공고가 없어요.</div>
+  <dialog id="regionDialog" aria-labelledby="regionTitle">
+    <div class="dlgHead"><h2 id="regionTitle">지역 추가·삭제</h2><button id="regionClose" class="primary">완료</button></div>
+    <p id="regionMsg" class="muted" role="status">누르면 탭에 추가되고, 다시 누르면 빠져요.</p>
+    <input id="regionSearch" type="search" placeholder="지역 이름 찾기 (예: 장성)">
+    <div id="regionGroups"></div>
+    <div id="regionNone" class="empty" hidden>찾는 지역이 없어요. 지금은 전북·전남만 볼 수 있어요.</div>
+  </dialog>
   <div id="toast" hidden></div>
 
   <footer class="muted">

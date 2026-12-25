@@ -4,23 +4,35 @@
 const UA =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
-const REGIONS = ['고창군', '정읍시'];
+const { JEONBUK, JEONNAM } = require('./regions');
+const DEFAULT_REGIONS = ['고창군', '정읍시']; // 처음 켰을 때 보이는 지역
+const EXTRA = [...JEONBUK, ...JEONNAM];
+// 고를 수 있는 지역 전체 (지역 추가 화면에 이 순서로 나옴)
+const REGION_GROUPS = [
+  { name: '전북', regions: [...DEFAULT_REGIONS, ...JEONBUK.map((x) => x.name)] },
+  { name: '전남', regions: JEONNAM.map((x) => x.name) },
+];
+const REGIONS = REGION_GROUPS.flatMap((g) => g.regions);
 
 // 읍면(동). 공고 제목·작성 부서에서 이름을 찾아 어느 읍면 공고인지 표시함
 const TOWNS = {
   고창군: ['고창읍', '고수면', '아산면', '무장면', '공음면', '상하면', '해리면', '성송면', '대산면', '심원면', '흥덕면', '성내면', '신림면', '부안면'],
   정읍시: ['신태인읍', '북면', '입암면', '소성면', '고부면', '영원면', '덕천면', '이평면', '정우면', '태인면', '감곡면', '옹동면', '칠보면', '산내면', '산외면',
     '수성동', '장명동', '내장상동', '시기동', '초산동', '연지동', '농소동', '상교동'],
+  ...Object.fromEntries(EXTRA.map((x) => [x.name, x.towns.split(' ')])),
 };
 // 이름이 다른 지명과 겹치는 곳은 '○○면'처럼 정확히 쓴 것만 인정 (고창=군 이름, 부안·아산=다른 시군, 북면, 내장산)
-const TOWN_STRICT = new Set(['고창읍', '부안면', '아산면', '북면', '내장상동']);
+const COUNTY = REGIONS.map((n) => n.slice(0, -1));
+const TOWN_STRICT = new Set(['고창읍', '부안면', '아산면', '북면', '내장상동',
+  '학교면', '노동면', '동향면', '삼성동', '혁신동', // 흔한 낱말과 겹치는 이름
+  ...EXTRA.flatMap((x) => x.towns.split(' ')).filter((t) => t.length === 2 || COUNTY.includes(t.slice(0, -1)))]);
 const TOWN_SUFFIX = '초등|초|중학|중|고등|고|작은도서관|주민|행복센터|우체국|보건지소|지역아동|경로당|노인|복지|파출소|농협|마을|유치원|체육관|문화의집';
 const TOWN_RE = {};
 for (const [region, towns] of Object.entries(TOWNS)) {
   TOWN_RE[region] = towns.map((t) => {
     const base = t.slice(0, -1);
     const pat = TOWN_STRICT.has(t) ? t : `${base}(?:${t.slice(-1)}|${TOWN_SUFFIX})`;
-    return [t, new RegExp(`(?:(?<![가-힣])|(?<=고창|정읍))${pat}`)];
+    return [t, new RegExp(`(?:(?<![가-힣])|(?<=${COUNTY.join('|')}))${pat}`)];
   });
 }
 function detectTown(region, text) {
@@ -55,6 +67,17 @@ const SOURCES = [
   { id: 'jeongeup_family', region: '정읍시', name: '가족센터 채용' },
   { id: 'jeongeup_edu', region: '정읍시', name: '교육지원청 강사·채용' },
   { id: 'daangn_je', region: '정읍시', name: '당근알바' },
+  // 장성군청은 다른 시군과 홈페이지 방식이 달라서 따로 읽음
+  { id: 'jangseong_job', region: '장성군', name: '군청 채용' },
+  { id: 'jangseong_ofr', region: '장성군', name: '군청 고시공고' },
+  { id: 'jangseong_notice', region: '장성군', name: '군청 공지' },
+  { id: 'jangseong_hope', region: '장성군', name: '희망일자리센터' },
+  { id: 'jangseong_lll', region: '장성군', name: '평생학습관' },
+  ...EXTRA.flatMap((x) => [
+    x.ofr && { id: `${x.slug}_ofr`, region: x.name, name: x.name.endsWith('시') ? '시청 고시공고' : '군청 고시공고' },
+    { id: `${x.slug}_edu`, region: x.name, name: '교육지원청 강사·채용' },
+    x.family && { id: `${x.slug}_family`, region: x.name, name: '가족센터 채용' },
+  ].filter(Boolean)),
 ];
 
 const DAANGN_QUERIES = ['강사', '실버', '시니어', '어르신'];
@@ -195,18 +218,19 @@ async function fetchCityBoard({ host, ext, keyPrefix, sourceId, menuCd, boardId,
   return out;
 }
 
-// 정읍시 고시공고 (새올 전자민원 시스템: POST로 목록 조회)
-const EMINWON = 'http://eminwon.jeongeup.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do';
+// 시·군청 고시공고 (새올 전자민원 시스템: POST로 목록 조회. 정읍시와 전북·전남 대부분이 같은 방식)
+const eminwonUrl = (slug, proto) => `${proto}://eminwon.${slug}.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do`;
 const EMINWON_COMMON = 'jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y';
-const eminwonLink = (id) =>
-  `${EMINWON}?${EMINWON_COMMON}&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=${id}`;
+const eminwonLink = (base, id) =>
+  `${base}?${EMINWON_COMMON}&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=${id}`;
 
-async function fetchJeongeupNotice() {
+async function fetchEminwon({ slug, proto, sourceId }) {
+  const base = eminwonUrl(slug, proto);
   const body =
     `${EMINWON_COMMON}&method=selectListOfrNotAncmt&methodnm=selectListOfrNotAncmtHomepage&ofr_pageSize=30` +
     '&epcCheck=&pageIndex=&not_ancmt_mgt_no=&cha_dep_code_nm=&list_gubun=&not_ancmt_sj=&not_ancmt_cn=&dept_nm=&cgg_code=' +
     '&yyyy=&yyyymmdd=&recent_mm=&last_mm=&nodate_recent_mm=&nodate_last_mm=&not_ancmt_reg_no=&Key=B_Subject&temp=';
-  const res = await fetch(EMINWON, {
+  const res = await fetch(base, {
     method: 'POST',
     headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' },
     body,
@@ -227,27 +251,40 @@ async function fetchJeongeupNotice() {
     // 목록에서 제목이 "..."로 잘리면 글을 열어 전체 제목을 가져옴
     if (/(\.\.\.|…)$/.test(title)) {
       try {
-        const d = await fetchHtml(eminwonLink(id));
+        const d = await fetchHtml(eminwonLink(base, id));
         const full = d.match(/>\s*제\s*목\s*<\/t[hd]>\s*<td[^>]*>([\s\S]*?)<\/td>/);
         if (full && cleanText(full[1])) title = cleanText(full[1]);
       } catch { /* 잘린 제목 그대로 */ }
       await sleep(200);
     }
     if (!title) continue;
-    out.push({ key: `jeongeup-ofr:${id}`, source: 'jeongeup_notice', title, link: eminwonLink(id) });
+    out.push({ key: `${slug}-ofr:${id}`, source: sourceId, title, link: eminwonLink(base, id) });
   }
   return out;
+}
+
+// 당근은 가까운 다른 시군 글도 같이 보여 줘서, 동네 이름이 그 지역인 것만 남김
+const DAANGN_TOWNS = {
+  daangn: new Set(TOWNS.고창군),
+  daangn_je: new Set([...TOWNS.정읍시, '상동', '신정동', '송산동', '용산동', '쌍암동', '내장동', '부전동', '교암동', '하북동', '하모동', '상평동', '과교동', '망제동',
+    '공평동', '금붕동', '삼산동', '신월동', '용계동', '흑암동', '구룡동', '영파동', '진산동']),
+};
+// 목록 한 칸의 글자에서 동네 이름 (예: "시급 15,000원 화,목 · 13:00 ~ 17:00 장성읍 후기 1" → 장성읍). 못 찾으면 ''
+function daangnTown(text) {
+  const hit = text.split(/\s+/).filter((w) => /^[가-힣]+\d*[읍면동]$/.test(w));
+  return (hit[hit.length - 1] || '').replace(/\d+동$/, '동');
 }
 
 // 당근알바
 async function fetchDaangn(sourceId = 'daangn', regionId = 2720) {
   const seen = new Set();
   const out = [];
+  out.dropped = new Set(); // 다른 지역 글: 예전에 저장된 것도 지우라고 알려 줌
   for (let i = 0; i < DAANGN_QUERIES.length; i++) {
     if (i > 0) await sleep(1000 + Math.random() * 1000);
     const q = encodeURIComponent(DAANGN_QUERIES[i]);
     const html = await fetchHtml(`https://jobs.daangn.com/s?regionId=${regionId}&query=${q}`);
-    const re = /href="(\/job-posts\/[^"]+)"[\s\S]*?<h3[^>]*>([\s\S]*?)<\/h3>/g;
+    const re = /href="(\/job-posts\/[^"]+)"[\s\S]*?<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)<\/a>/g;
     let m;
     while ((m = re.exec(html))) {
       const path = decodeEntities(m[1]);
@@ -256,10 +293,13 @@ async function fetchDaangn(sourceId = 'daangn', regionId = 2720) {
       seen.add(idPart);
       const title = cleanText(m[2]);
       if (!title) continue;
+      const place = daangnTown(cleanText(m[3]));
+      if (place && !DAANGN_TOWNS[sourceId].has(place)) { out.dropped.add(`daangn:${idPart}`); continue; }
       out.push({
         key: `daangn:${idPart}`,
         source: sourceId,
         title,
+        townText: `${title} ${place}`,
         link: `https://jobs.daangn.com${path}`,
       });
     }
@@ -285,7 +325,55 @@ async function fetchJbedu({ office, codes, sourceId }) {
   return out;
 }
 
+// 전남 교육지원청 게시판 (<office>.jge.go.kr): 모집공고·방과후 강사 모집
+async function fetchJge({ office, boards, sourceId }) {
+  const out = [];
+  const seen = new Set();
+  for (const no of boards) {
+    const base = `https://${office}.jge.go.kr/${office}/na/ntt`;
+    const html = await fetchHtml(`${base}/selectNttList.do?mi=${no}&bbsId=${no}`);
+    for (const m of html.matchAll(/data-id="(\d+)"[^>]*class="nttInfoBtn"[^>]*>([\s\S]*?)<\/a>/g)) {
+      const title = cleanText(m[2]);
+      if (!title || seen.has(m[1])) continue;
+      seen.add(m[1]);
+      out.push({ key: `jge-${office}:${m[1]}`, source: sourceId, title, link: `${base}/selectNttInfo.do?mi=${no}&nttSn=${m[1]}&bbsId=${no}` });
+    }
+  }
+  return out;
+}
+
+// 장성군청 글의 전체 제목 (목록에서 ...로 잘린 것)
+async function fullTitle(link, short) {
+  try {
+    const m = (await fetchHtml(link)).match(/class="show_info"[^>]*>\s*<h3[^>]*>([\s\S]*?)<\/h3>/);
+    return (m && cleanText(m[1])) || short;
+  } catch { return short; }
+}
+
+// 장성군청 게시판. path: 게시판 주소, board: 글 번호를 같이 쓰는 게시판끼리 같은 이름
+async function fetchJangseong({ path, board, sourceId, pages = 1 }) {
+  const out = [];
+  const seen = new Set();
+  for (let p = 1; p <= pages; p++) {
+    const html = await fetchHtml(`https://www.jangseong.go.kr${path}?page=${p}`);
+    for (const m of html.matchAll(new RegExp(`href="${path}/show/(\\d+)[^"]*"[^>]*>([\\s\\S]*?)</a>`, 'g'))) {
+      let title = cleanText(m[2]);
+      if (!title || seen.has(m[1])) continue;
+      seen.add(m[1]);
+      const link = `https://www.jangseong.go.kr${path}/show/${m[1]}`;
+      if (/(\.\.\.|…)$/.test(title)) title = await fullTitle(link, title);
+      out.push({ key: `jangseong-${board}:${m[1]}`, source: sourceId, title, link });
+    }
+  }
+  return out;
+}
+
 const FETCHERS = {
+  jangseong_job: () => fetchJangseong({ path: '/home/www/news/jangseong/jangseong_12', board: 'ofr', sourceId: 'jangseong_job' }),
+  jangseong_ofr: () => fetchJangseong({ path: '/home/www/news/jangseong/announcement', board: 'ofr', sourceId: 'jangseong_ofr' }),
+  jangseong_notice: () => fetchJangseong({ path: '/home/www/news/jangseong/notice', board: 'notice', sourceId: 'jangseong_notice' }),
+  jangseong_hope: () => fetchJangseong({ path: '/home/hopejob/recruit/recruit_all', board: 'hope', sourceId: 'jangseong_hope', pages: 3 }),
+  jangseong_lll: () => fetchJangseong({ path: '/home/lifelong/lifelong04/lifelong04_01', board: 'lll', sourceId: 'jangseong_lll' }),
   bokun: fetchBokun,
   gochang_job: () => fetchGochang('gochang_job', 'DOM_000000104003005002', 'BBS_0000083'),
   gochang_notice: () => fetchGochang('gochang_notice', 'DOM_000000102003007000', 'BBS_0000180'),
@@ -294,7 +382,7 @@ const FETCHERS = {
   daangn: () => fetchDaangn('daangn', 2720), // 전북 고창군 고창읍
   jeongeup_news: () =>
     fetchCityBoard({ host: 'www.jeongeup.go.kr', ext: 'jeongeup', keyPrefix: 'jeongeup', sourceId: 'jeongeup_news', menuCd: 'DOM_000000101001001000', boardId: 'BBS_0000012' }),
-  jeongeup_notice: fetchJeongeupNotice,
+  jeongeup_notice: () => fetchEminwon({ slug: 'jeongeup', proto: 'http', sourceId: 'jeongeup_notice' }),
   daangn_je: () => fetchDaangn('daangn_je', 2601), // 전북 정읍시 수성동
   // 고창 추가
   gochang_family: () => fetchFamilynet({ host: 'gochang', sourceId: 'gochang_family' }),
@@ -317,6 +405,15 @@ const FETCHERS = {
   gochang_edu: () => fetchJbedu({ office: 'gce', codes: ['M01050701', 'MABBDAEAC'], sourceId: 'gochang_edu' }),
   jeongeup_edu: () => fetchJbedu({ office: 'jbjue', codes: ['M01070501', 'M010701'], sourceId: 'jeongeup_edu' }),
 };
+
+for (const x of EXTRA) {
+  const [office, ...boards] = x.edu;
+  if (x.ofr) FETCHERS[`${x.slug}_ofr`] = () => fetchEminwon({ slug: x.slug, proto: x.ofr, sourceId: `${x.slug}_ofr` });
+  if (x.family) FETCHERS[`${x.slug}_family`] = () => fetchFamilynet({ host: x.slug, sourceId: `${x.slug}_family` });
+  FETCHERS[`${x.slug}_edu`] = JEONBUK.includes(x)
+    ? () => fetchJbedu({ office, codes: boards, sourceId: `${x.slug}_edu` })
+    : () => fetchJge({ office, boards, sourceId: `${x.slug}_edu` });
+}
 
 function jeongeupBoard(sourceId, menuCd, boardId) {
   return fetchCityBoard({ host: 'www.jeongeup.go.kr', ext: 'jeongeup', keyPrefix: 'jeongeup', sourceId, menuCd, boardId });
@@ -385,6 +482,8 @@ function parsePostedHtml(html) {
     html.match(/itemprop="datePublished"\s+content="(\d{4})-(\d{2})-(\d{2})/) ||
     // 문화도시센터: <ul class="ul bo_v_info"> ... <li>26-12-08 14:53</li>
     html.match(/bo_v_info"[\s\S]{0,400}?<li>\s*(\d{2}|\d{4})-(\d{2})-(\d{2})\s+\d{2}:\d{2}\s*<\/li>/) ||
+    // 장성군청: <div class="reg_info">2026-12-24
+    html.match(/class="reg_info"[^>]*>\s*(\d{4})-(\d{2})-(\d{2})/) ||
     // 당근(구조화 데이터가 없는 글): 설명 끝의 "· 2026.12.16 등록"
     html.match(/·\s*(\d{4})\.(\d{1,2})\.(\d{1,2})\s*등록"/);
   if (m) {
@@ -419,7 +518,7 @@ function matchesKeywords(title, keywords) {
 }
 
 // 모든 소스 확인. 반환: { items: [...필터 통과], status: { [id]: { ok, count, matched, error } } }
-async function fetchAll(keywords, onlyIds) {
+async function fetchAll(keywords, onlyIds, workers = 3) {
   const status = {};
   const items = [];
   const LIST = onlyIds ? SOURCES.filter((x) => onlyIds.includes(x.id)) : SOURCES;
@@ -443,7 +542,7 @@ async function fetchAll(keywords, onlyIds) {
       results[idx] = r;
     }
   };
-  await Promise.all([worker(), worker(), worker()]);
+  await Promise.all(Array.from({ length: workers }, worker));
   for (const { s, list, error } of results) {
     if (error) {
       status[s.id] = { ok: false, count: 0, matched: 0, error: String(error.message || error) };
@@ -454,7 +553,7 @@ async function fetchAll(keywords, onlyIds) {
       delete it.townText;
     }
     const matched = list.filter((it) => matchesKeywords(it.title, keywords));
-    status[s.id] = { ok: true, count: list.length, matched: matched.length, all: list };
+    status[s.id] = { ok: true, count: list.length, matched: matched.length, all: list, dropped: [...(list.dropped || [])] };
     items.push(...matched);
   }
   return { items, status };
@@ -471,4 +570,4 @@ function isExpired(it, now = new Date()) {
   return !!ref && ref < cutStr;
 }
 
-module.exports = { REGIONS, TOWNS, detectTown, SOURCES, fetchAll, fetchDeadline, parseDeadline, parsePosted, isExpired, KEEP_MONTHS, decodeEntities, cleanText, matchesKeywords, sleep };
+module.exports = { REGIONS, REGION_GROUPS, DEFAULT_REGIONS, daangnTown, TOWNS, detectTown, SOURCES, fetchAll, fetchDeadline, parseDeadline, parsePosted, isExpired, KEEP_MONTHS, decodeEntities, cleanText, matchesKeywords, sleep };
