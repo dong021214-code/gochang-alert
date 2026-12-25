@@ -66,12 +66,12 @@ function deadlineInfo(i) {
 
 function render() {
   if (!data) return;
-  $('lastCheck').textContent = `마지막 확인: ${fmt(data.lastCheck)}`;
   $('keywords').textContent = data.keywords.join(', ');
   $('pcOnly').textContent = data.pcOnly || '';
 
   const regions = myRegions();
   if (!regions.includes(region)) region = regions[0];
+  $('lastCheck').textContent = `마지막 확인: ${fmt((data.koreaRegions || []).includes(region) ? data.koreaCheck : data.lastCheck)}`;
   $('warnings').replaceChildren(...data.warnings.filter((m) => m.startsWith(region)).map((m) => el('div', { className: 'warn', textContent: '⚠ ' + m })));
   const visible = data.items.filter((i) => !hiddenSet.has(i.key));
   const regionItems = visible.filter((i) => regionOf(i.source) === region);
