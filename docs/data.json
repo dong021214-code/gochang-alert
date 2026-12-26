@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-26T09:43:02.912Z",
+ "lastCheck": "2026-12-26T17:37:46.942Z",
  "koreaCheck": "2026-12-26T15:41:28.730Z",
  "koreaRegions": [
   "전남 전체",
@@ -1578,30 +1578,23 @@
    "jbedu-gce:6644650",
    "jbedu-gce:6444023",
    "jbedu-gce:6441909",
-   "jbedu-jbjue:6631738"
+   "jbedu-jbjue:6631738",
+   "jbedu-gce:6870805"
   ]
  },
  "items": [
-  {
-   "key": "jbedu-gce:6870805",
-   "source": "gochang_edu",
-   "title": "2026학년도 2학기 고창북중학교 방과후학교 개인위탁 강사 모집 공고 (바이올린, 축구)",
-   "link": "https://office.jbedu.kr/gce/MABBDAEAC/view/6870805.do",
-   "town": "",
-   "firstSeen": "2026-12-26T01:03:52.516Z"
-  },
   {
    "key": "daangn:udwhv3fm4g9b",
    "source": "daangn_je",
    "title": "늘푸른실버홈 소규모요양원에서 주야간 요보샘구인",
    "link": "https://jobs.daangn.com/job-posts/%EB%8A%98%ED%91%B8%EB%A5%B8%EC%8B%A4%EB%B2%84%ED%99%88-%EC%86%8C%EA%B7%9C%EB%AA%A8%EC%9A%94%EC%96%91%EC%9B%90%EC%97%90%EC%84%9C-%EC%A3%BC%EC%95%BC%EA%B0%84-%EC%9A%94%EB%B3%B4%EC%83%98%EA%B5%AC%EC%9D%B8-udwhv3fm4g9b",
    "town": "",
-   "firstSeen": "2026-12-26T01:03:52.516Z",
+   "firstSeen": "2026-12-26T17:37:46.942Z",
    "deadline": "2027-01-23",
    "closed": false,
    "deadlineChecked": true,
    "postedChecked": true,
-   "posted": "2026-12-26"
+   "posted": "2026-12-27"
   },
   {
    "key": "daangn:x1ni4q2xbxxf",
