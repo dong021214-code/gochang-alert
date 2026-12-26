@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-26T01:03:52.516Z",
+ "lastCheck": "2026-12-26T09:43:02.912Z",
  "koreaCheck": "2026-12-26T09:41:21.129Z",
  "koreaRegions": [
   "전남 전체",
@@ -27,8 +27,7 @@
   "신안군"
  ],
  "warnings": [
-  "정읍시 장애인복지관 확인 실패",
-  "순창군 교육지원청 강사·채용 확인 실패"
+  "정읍시 장애인복지관 확인 실패"
  ],
  "regions": [
   "고창군",
@@ -1610,7 +1609,7 @@
    "title": "(주)시니어브레인케어 4기모집",
    "link": "https://jobs.daangn.com/job-posts/%EC%A3%BC-%EC%8B%9C%EB%8B%88%EC%96%B4%EB%B8%8C%EB%A0%88%EC%9D%B8%EC%BC%80%EC%96%B4-4%EA%B8%B0%EB%AA%A8%EC%A7%91-x1ni4q2xbxxf",
    "town": "연지동",
-   "firstSeen": "2026-12-26T01:03:52.516Z",
+   "firstSeen": "2026-12-26T09:43:02.912Z",
    "deadline": "2027-01-21",
    "closed": false,
    "deadlineChecked": true,
@@ -4094,19 +4093,6 @@
    "town": "",
    "firstSeen": "2026-12-18T12:30:14.114Z",
    "deadline": null,
-   "closed": false,
-   "deadlineChecked": true,
-   "postedChecked": true,
-   "posted": "2026-12-18"
-  },
-  {
-   "key": "daangn:uvoj2bzoq8jt",
-   "source": "daangn",
-   "title": "[모집]미래의 교육 AI강사님을 찾습니다",
-   "link": "https://jobs.daangn.com/job-posts/%EB%AA%A8%EC%A7%91-%EB%AF%B8%EB%9E%98%EC%9D%98-%EA%B5%90%EC%9C%A1-ai%EA%B0%95%EC%82%AC%EB%8B%98%EC%9D%84-%EC%B0%BE%EC%8A%B5%EB%8B%88%EB%8B%A4-uvoj2bzoq8jt",
-   "town": "",
-   "firstSeen": "2026-12-18T12:30:14.114Z",
-   "deadline": "2026-12-17",
    "closed": false,
    "deadlineChecked": true,
    "postedChecked": true,
