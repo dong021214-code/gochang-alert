@@ -1,6 +1,6 @@
 {
  "lastCheck": "2026-12-27T13:01:31.462Z",
- "koreaCheck": "2026-12-27T12:41:31.885Z",
+ "koreaCheck": "2026-12-27T15:41:35.399Z",
  "koreaRegions": [
   "전남 전체",
   "목포시",
@@ -27,8 +27,6 @@
   "신안군"
  ],
  "warnings": [
-  "광양시 시청 고시공고 확인 실패",
-  "신안군 군청 고시공고 확인 실패",
   "고창군 군청 채용 확인 실패",
   "고창군 군청 고시 확인 실패",
   "고창군 군청 공지 확인 실패",
@@ -43,7 +41,8 @@
   "정읍시 기관단체소식 확인 실패",
   "정읍시 평생학습관 확인 실패",
   "정읍시 여성문화관 확인 실패",
-  "정읍시 장애인복지관 확인 실패"
+  "정읍시 장애인복지관 확인 실패",
+  "영암군 군청 고시공고 확인 실패"
  ],
  "regions": [
   "고창군",
@@ -1595,6 +1594,44 @@
   ]
  },
  "items": [
+  {
+   "key": "yeosu-ofr:81931",
+   "source": "yeosu_ofr",
+   "title": "2027년도 여수시 어르신문화체육센터 기간제근로자 채용시험 최종합격자 공고",
+   "link": "https://eminwon.yeosu.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=81931",
+   "town": "",
+   "firstSeen": "2026-12-27T15:41:35.399Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-28"
+  },
+  {
+   "key": "jeonju-ofr:119892",
+   "source": "jeonju_ofr",
+   "title": "2027년 송천3동 주민자치프로그램 강사 모집 공고",
+   "link": "https://eminwon.jeonju.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=119892",
+   "town": "",
+   "firstSeen": "2026-12-27T15:41:35.399Z",
+   "deadline": "2027-01-15",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-28"
+  },
+  {
+   "key": "hwasun-ofr:39809",
+   "source": "hwasun_ofr",
+   "title": "2027년 화순여성경력온센터 여성 취·창업교실 강사 모집 공고",
+   "link": "https://eminwon.hwasun.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=39809",
+   "town": "",
+   "firstSeen": "2026-12-27T15:41:35.399Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true
+  },
   {
    "key": "daangn:x1ni4q2xbxxf",
    "source": "daangn_je",
