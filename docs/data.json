@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-28T00:54:31.573Z",
+ "lastCheck": "2026-12-28T11:10:55.787Z",
  "koreaCheck": "2026-12-27T18:41:41.659Z",
  "koreaRegions": [
   "전남 전체",
@@ -29,7 +29,7 @@
  "warnings": [
   "여수시 시청 고시공고 확인 실패",
   "곡성군 군청 고시공고 확인 실패",
-  "순창군 교육지원청 강사·채용 확인 실패"
+  "임실군 교육지원청 강사·채용 확인 실패"
  ],
  "regions": [
   "고창군",
@@ -1586,6 +1586,183 @@
  },
  "items": [
   {
+   "key": "jeongeup-ofr:51513",
+   "source": "jeongeup_notice",
+   "title": "2027년 임산물체험단지 기간제근로자 및 목재문화체험장 운영 강사 채용 최종합격자 공고",
+   "link": "http://eminwon.jeongeup.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=51513",
+   "town": "",
+   "firstSeen": "2026-12-28T11:10:55.787Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-28"
+  },
+  {
+   "key": "jbedu-jeonjuedu:7028620",
+   "source": "jeonju_edu",
+   "title": "2027학년도 방과후 과정 특성화프로그램 강사 채용 계획(2차)",
+   "link": "https://office.jbedu.kr/jeonjuedu/M01050901/view/7028620.do",
+   "town": "",
+   "firstSeen": "2026-12-28T11:10:55.787Z"
+  },
+  {
+   "key": "jbedu-jbwje:7029537",
+   "source": "wanju_edu",
+   "title": "2027학년도 용봉초등학교 방과후학교 개인위탁 강사 모집 공고(3차)",
+   "link": "https://office.jbedu.kr/jbwje/M01040601/view/7029537.do",
+   "town": "",
+   "firstSeen": "2026-12-28T11:10:55.787Z",
+   "deadline": "2027-01-04",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-28"
+  },
+  {
+   "key": "jbedu-jbwje:7028392",
+   "source": "wanju_edu",
+   "title": "소양서초등학교 2027학년도 학생동아리 강사 모집 공고",
+   "link": "https://office.jbedu.kr/jbwje/M01040601/view/7028392.do",
+   "town": "",
+   "firstSeen": "2026-12-28T11:10:55.787Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-28"
+  },
+  {
+   "key": "jbedu-jbmje:7028628",
+   "source": "muju_edu",
+   "title": "2027년 무주중앙초 방과후학교 프로그램 개인 위탁 외부강사 채용 공고",
+   "link": "https://office.jbedu.kr/jbmje/M010702/view/7028628.do",
+   "town": "",
+   "firstSeen": "2026-12-28T11:10:55.787Z",
+   "deadline": "2027-01-04",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-28"
+  },
+  {
+   "key": "jbedu-jbjue:7029557",
+   "source": "jeongeup_edu",
+   "title": "2027학년도 정읍남초등학교 방과후학교 프로그램 개인위탁 외부강사 3차 공모",
+   "link": "https://office.jbedu.kr/jbjue/M01070501/view/7029557.do",
+   "town": "",
+   "firstSeen": "2026-12-28T11:10:55.787Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-28"
+  },
+  {
+   "key": "jbedu-jbise:7029441",
+   "source": "iksan_edu",
+   "title": "2027학년도 이리중앙초등학교 방과후학교 프로그램 개인위탁 외부강사 모집 공고",
+   "link": "https://office.jbedu.kr/jbise/M01040201/view/7029441.do",
+   "town": "",
+   "firstSeen": "2026-12-28T11:10:55.787Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-28"
+  },
+  {
+   "key": "jbedu-jbise:7028322",
+   "source": "iksan_edu",
+   "title": "2027년 석불초등학교 학생미술동아리 강사 모집 공고",
+   "link": "https://office.jbedu.kr/jbise/M01040201/view/7028322.do",
+   "town": "",
+   "firstSeen": "2026-12-28T11:10:55.787Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-28"
+  },
+  {
+   "key": "jbedu-jbgse:7029474",
+   "source": "gunsan_edu",
+   "title": "2027 서수초등학교 동아리 프로그램 [태권도] 외부강사 모집 재공고",
+   "link": "https://office.jbedu.kr/jbgse/M01040301/view/7029474.do",
+   "town": "서수면",
+   "firstSeen": "2026-12-28T11:10:55.787Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-28"
+  },
+  {
+   "key": "jbedu-jbgse:7029077",
+   "source": "gunsan_edu",
+   "title": "2027학년도 방과후학교 프로그램 개인위탁 외부강사 공고(3차)",
+   "link": "https://office.jbedu.kr/jbgse/M01040301/view/7029077.do",
+   "town": "",
+   "firstSeen": "2026-12-28T11:10:55.787Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-28"
+  },
+  {
+   "key": "jbedu-jbgje:7028593",
+   "source": "gimje_edu",
+   "title": "2027학년도 백석초 방과후학교 개인위탁 외부강사 모집 공고",
+   "link": "https://office.jbedu.kr/jbgje/M01060201/view/7028593.do",
+   "town": "",
+   "firstSeen": "2026-12-28T11:10:55.787Z",
+   "deadline": "2027-01-04",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-28"
+  },
+  {
+   "key": "imsil-ofr:33718",
+   "source": "imsil_ofr",
+   "title": "2027년 임실군가족센터 강사 채용 재공고(이중언어학습지원, 기초학습지원)",
+   "link": "https://eminwon.imsil.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=33718",
+   "town": "",
+   "firstSeen": "2026-12-28T11:10:55.787Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-28"
+  },
+  {
+   "key": "daangn:udwhv3fm4g9b",
+   "source": "daangn_je",
+   "title": "늘푸른실버홈 소규모요양원에서 주야간 요보샘구인",
+   "link": "https://jobs.daangn.com/job-posts/%EB%8A%98%ED%91%B8%EB%A5%B8%EC%8B%A4%EB%B2%84%ED%99%88-%EC%86%8C%EA%B7%9C%EB%AA%A8%EC%9A%94%EC%96%91%EC%9B%90%EC%97%90%EC%84%9C-%EC%A3%BC%EC%95%BC%EA%B0%84-%EC%9A%94%EB%B3%B4%EC%83%98%EA%B5%AC%EC%9D%B8-udwhv3fm4g9b",
+   "town": "",
+   "firstSeen": "2026-12-28T11:10:55.787Z",
+   "deadline": "2027-01-23",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-28"
+  },
+  {
+   "key": "bokun:170",
+   "source": "bokun",
+   "title": "고창군종합사회복지관 2027년 프로그램 강사 채용 재공고",
+   "link": "http://bokun.or.kr/bbs/board.php?bo_table=sub04_01&wr_id=170",
+   "town": "",
+   "firstSeen": "2026-12-28T11:10:55.787Z",
+   "deadline": "2027-01-04",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-28"
+  },
+  {
    "key": "wanju-ofr:45433",
    "source": "wanju_ofr",
    "title": "2027년 상반기 종합복지관 강사모집 공고",
@@ -1617,7 +1794,12 @@
    "title": "2027학년도 방과후강사 개인위탁 외부강사 공고",
    "link": "https://office.jbedu.kr/jbise/M01040201/view/7028254.do",
    "town": "",
-   "firstSeen": "2026-12-28T00:54:31.573Z"
+   "firstSeen": "2026-12-28T00:54:31.573Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-28"
   },
   {
    "key": "jbedu-jbise:7028187",
@@ -1677,7 +1859,7 @@
    "title": "(주)시니어브레인케어 4기모집",
    "link": "https://jobs.daangn.com/job-posts/%EC%A3%BC-%EC%8B%9C%EB%8B%88%EC%96%B4%EB%B8%8C%EB%A0%88%EC%9D%B8%EC%BC%80%EC%96%B4-4%EA%B8%B0%EB%AA%A8%EC%A7%91-x1ni4q2xbxxf",
    "town": "연지동",
-   "firstSeen": "2026-12-28T00:54:31.573Z",
+   "firstSeen": "2026-12-28T11:10:55.787Z",
    "deadline": "2027-01-21",
    "closed": false,
    "deadlineChecked": true,
@@ -1695,19 +1877,6 @@
    "closed": false,
    "deadlineChecked": true,
    "postedChecked": true
-  },
-  {
-   "key": "daangn:udwhv3fm4g9b",
-   "source": "daangn_je",
-   "title": "늘푸른실버홈 소규모요양원에서 주야간 요보샘구인",
-   "link": "https://jobs.daangn.com/job-posts/%EB%8A%98%ED%91%B8%EB%A5%B8%EC%8B%A4%EB%B2%84%ED%99%88-%EC%86%8C%EA%B7%9C%EB%AA%A8%EC%9A%94%EC%96%91%EC%9B%90%EC%97%90%EC%84%9C-%EC%A3%BC%EC%95%BC%EA%B0%84-%EC%9A%94%EB%B3%B4%EC%83%98%EA%B5%AC%EC%9D%B8-udwhv3fm4g9b",
-   "town": "",
-   "firstSeen": "2026-12-26T21:40:22.695Z",
-   "deadline": "2027-01-23",
-   "closed": false,
-   "deadlineChecked": true,
-   "postedChecked": true,
-   "posted": "2026-12-27"
   },
   {
    "key": "jangseong-hope:16752",
