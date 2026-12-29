@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-29T06:55:56.157Z",
+ "lastCheck": "2026-12-29T17:07:15.008Z",
  "koreaCheck": "2026-12-29T14:17:32.142Z",
  "koreaRegions": [
   "전남 전체",
@@ -28,7 +28,8 @@
  ],
  "warnings": [
   "여수시 시청 고시공고 확인 실패",
-  "순천시 시청 고시공고 확인 실패"
+  "순천시 시청 고시공고 확인 실패",
+  "순창군 교육지원청 강사·채용 확인 실패"
  ],
  "regions": [
   "고창군",
@@ -1584,6 +1585,53 @@
  },
  "items": [
   {
+   "key": "daangn:udwhv3fm4g9b",
+   "source": "daangn_je",
+   "title": "늘푸른실버홈 소규모요양원에서 주야간 요보샘구인",
+   "link": "https://jobs.daangn.com/job-posts/%EB%8A%98%ED%91%B8%EB%A5%B8%EC%8B%A4%EB%B2%84%ED%99%88-%EC%86%8C%EA%B7%9C%EB%AA%A8%EC%9A%94%EC%96%91%EC%9B%90%EC%97%90%EC%84%9C-%EC%A3%BC%EC%95%BC%EA%B0%84-%EC%9A%94%EB%B3%B4%EC%83%98%EA%B5%AC%EC%9D%B8-udwhv3fm4g9b",
+   "town": "",
+   "firstSeen": "2026-12-29T17:07:15.008Z",
+   "deadline": "2027-01-23",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-30"
+  },
+  {
+   "key": "jbedu-jeonjuedu:7030903",
+   "source": "jeonju_edu",
+   "title": "2027학년도 동아리활동 강사 3차 추가모집 재공",
+   "link": "https://office.jbedu.kr/jeonjuedu/M01050902/view/7030903.do",
+   "town": "",
+   "firstSeen": "2026-12-29T17:07:15.008Z",
+   "deadline": "2026-12-31",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-29"
+  },
+  {
+   "key": "iksan-ofr:78226",
+   "source": "iksan_ofr",
+   "title": "2027년 익산글로벌문화관 세계요리체험 교육강사 공개모집공고",
+   "link": "https://eminwon.iksan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=78226",
+   "town": "",
+   "firstSeen": "2026-12-29T17:07:15.008Z"
+  },
+  {
+   "key": "daangn:x1ni4q2xbxxf",
+   "source": "daangn_je",
+   "title": "(주)시니어브레인케어 4기모집",
+   "link": "https://jobs.daangn.com/job-posts/%EC%A3%BC-%EC%8B%9C%EB%8B%88%EC%96%B4%EB%B8%8C%EB%A0%88%EC%9D%B8%EC%BC%80%EC%96%B4-4%EA%B8%B0%EB%AA%A8%EC%A7%91-x1ni4q2xbxxf",
+   "town": "연지동",
+   "firstSeen": "2026-12-29T17:07:15.008Z",
+   "deadline": "2027-01-21",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-29"
+  },
+  {
    "key": "namwon-ofr:65404",
    "source": "namwon_ofr",
    "title": "남원시치매안심센터 경증치매환자쉼터 외부강사 모집공고",
@@ -1966,7 +2014,12 @@
    "title": "2027. 단기보결 수업지원 강사 인력풀 모집 공고(상시)",
    "link": "https://office.jbedu.kr/jbjue/M01070501/view/7030669.do",
    "town": "",
-   "firstSeen": "2026-12-29T06:55:56.157Z"
+   "firstSeen": "2026-12-29T06:55:56.157Z",
+   "deadline": "2027-12-31",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-29"
   },
   {
    "key": "jbedu-jbise:7030073",
@@ -2019,32 +2072,6 @@
    "deadlineChecked": true,
    "postedChecked": true,
    "posted": "2026-12-29"
-  },
-  {
-   "key": "daangn:x1ni4q2xbxxf",
-   "source": "daangn_je",
-   "title": "(주)시니어브레인케어 4기모집",
-   "link": "https://jobs.daangn.com/job-posts/%EC%A3%BC-%EC%8B%9C%EB%8B%88%EC%96%B4%EB%B8%8C%EB%A0%88%EC%9D%B8%EC%BC%80%EC%96%B4-4%EA%B8%B0%EB%AA%A8%EC%A7%91-x1ni4q2xbxxf",
-   "town": "연지동",
-   "firstSeen": "2026-12-29T06:55:56.157Z",
-   "deadline": "2027-01-21",
-   "closed": false,
-   "deadlineChecked": true,
-   "postedChecked": true,
-   "posted": "2026-12-29"
-  },
-  {
-   "key": "daangn:udwhv3fm4g9b",
-   "source": "daangn_je",
-   "title": "늘푸른실버홈 소규모요양원에서 주야간 요보샘구인",
-   "link": "https://jobs.daangn.com/job-posts/%EB%8A%98%ED%91%B8%EB%A5%B8%EC%8B%A4%EB%B2%84%ED%99%88-%EC%86%8C%EA%B7%9C%EB%AA%A8%EC%9A%94%EC%96%91%EC%9B%90%EC%97%90%EC%84%9C-%EC%A3%BC%EC%95%BC%EA%B0%84-%EC%9A%94%EB%B3%B4%EC%83%98%EA%B5%AC%EC%9D%B8-udwhv3fm4g9b",
-   "town": "",
-   "firstSeen": "2026-12-29T06:55:56.157Z",
-   "deadline": "2027-01-23",
-   "closed": false,
-   "deadlineChecked": true,
-   "postedChecked": true,
-   "posted": "2026-12-28"
   },
   {
    "key": "yeonggwang-11:225883",
