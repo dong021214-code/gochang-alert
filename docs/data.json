@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-29T23:27:17.239Z",
+ "lastCheck": "2026-12-30T05:59:38.704Z",
  "koreaCheck": "2026-12-29T14:17:32.142Z",
  "koreaRegions": [
   "전남 전체",
@@ -29,14 +29,7 @@
  "warnings": [
   "여수시 시청 고시공고 확인 실패",
   "순천시 시청 고시공고 확인 실패",
-  "정읍시 시청 고시공고 확인 실패",
-  "군산시 시청 고시공고 확인 실패",
-  "익산시 시청 고시공고 확인 실패",
-  "김제시 시청 고시공고 확인 실패",
-  "완주군 군청 고시공고 확인 실패",
-  "무주군 군청 고시공고 확인 실패",
-  "장수군 군청 고시공고 확인 실패",
-  "임실군 군청 고시공고 확인 실패"
+  "순창군 교육지원청 강사·채용 확인 실패"
  ],
  "regions": [
   "고창군",
@@ -1592,12 +1585,85 @@
  },
  "items": [
   {
+   "key": "jbedu-jeonjuedu:7031798",
+   "source": "jeonju_edu",
+   "title": "2027학년도 전주온샘유치원 특성화프로그램 외부강사 모집 (2차)",
+   "link": "https://office.jbedu.kr/jeonjuedu/M01050901/view/7031798.do",
+   "town": "",
+   "firstSeen": "2026-12-30T05:59:38.704Z"
+  },
+  {
+   "key": "jbedu-jbjse:7032028",
+   "source": "jangsu_edu",
+   "title": "2027학년도 장계초 방과후학교 개인위탁 외부강사(컴퓨터) 모집 공고",
+   "link": "https://office.jbedu.kr/jbjse/M010405/view/7032028.do",
+   "town": "장계면",
+   "firstSeen": "2026-12-30T05:59:38.704Z",
+   "deadline": "2027-01-06",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-30"
+  },
+  {
+   "key": "iksan-ofr:78256",
+   "source": "iksan_ofr",
+   "title": "2027년 수도산장난감도서관 프로그램 강사 최종합격자 공고",
+   "link": "https://eminwon.iksan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=78256",
+   "town": "",
+   "firstSeen": "2026-12-30T05:59:38.704Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-30"
+  },
+  {
+   "key": "iksan-ofr:78250",
+   "source": "iksan_ofr",
+   "title": "2027년 익산시육아종합지원센터 프로그램 강사 최종합격자 공고",
+   "link": "https://eminwon.iksan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=78250",
+   "town": "",
+   "firstSeen": "2026-12-30T05:59:38.704Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-30"
+  },
+  {
+   "key": "iksan-ofr:78248",
+   "source": "iksan_ofr",
+   "title": "2027년 서부권육아종합지원센터 프로그램강사 최종합격자 공고",
+   "link": "https://eminwon.iksan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=78248",
+   "town": "",
+   "firstSeen": "2026-12-30T05:59:38.704Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-30"
+  },
+  {
+   "key": "gunsan-ofr:74978",
+   "source": "gunsan_ofr",
+   "title": "2027년 주민자치프로그램 강사 모집 재공고에 따른 결과 공고",
+   "link": "https://eminwon.gunsan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=74978",
+   "town": "",
+   "firstSeen": "2026-12-30T05:59:38.704Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-30"
+  },
+  {
    "key": "daangn:udwhv3fm4g9b",
    "source": "daangn_je",
    "title": "늘푸른실버홈 소규모요양원에서 주야간 요보샘구인",
    "link": "https://jobs.daangn.com/job-posts/%EB%8A%98%ED%91%B8%EB%A5%B8%EC%8B%A4%EB%B2%84%ED%99%88-%EC%86%8C%EA%B7%9C%EB%AA%A8%EC%9A%94%EC%96%91%EC%9B%90%EC%97%90%EC%84%9C-%EC%A3%BC%EC%95%BC%EA%B0%84-%EC%9A%94%EB%B3%B4%EC%83%98%EA%B5%AC%EC%9D%B8-udwhv3fm4g9b",
    "town": "",
-   "firstSeen": "2026-12-29T23:27:17.239Z",
+   "firstSeen": "2026-12-30T05:59:38.704Z",
    "deadline": "2027-01-23",
    "closed": false,
    "deadlineChecked": true,
@@ -1605,12 +1671,25 @@
    "posted": "2026-12-30"
   },
   {
+   "key": "gimje-ofr:20624",
+   "source": "gimje_ofr",
+   "title": "2027년 김제시평생학습관 상반기 교육프로그램 강사 선발 공고",
+   "link": "https://eminwon.gimje.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=20624",
+   "town": "",
+   "firstSeen": "2026-12-30T05:59:38.704Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-29"
+  },
+  {
    "key": "daangn:x1ni4q2xbxxf",
    "source": "daangn_je",
    "title": "(주)시니어브레인케어 4기모집",
    "link": "https://jobs.daangn.com/job-posts/%EC%A3%BC-%EC%8B%9C%EB%8B%88%EC%96%B4%EB%B8%8C%EB%A0%88%EC%9D%B8%EC%BC%80%EC%96%B4-4%EA%B8%B0%EB%AA%A8%EC%A7%91-x1ni4q2xbxxf",
    "town": "연지동",
-   "firstSeen": "2026-12-29T23:27:17.239Z",
+   "firstSeen": "2026-12-30T05:59:38.704Z",
    "deadline": "2027-01-21",
    "closed": false,
    "deadlineChecked": true,
