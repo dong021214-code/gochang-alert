@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-30T05:59:38.704Z",
+ "lastCheck": "2026-12-30T14:02:36.757Z",
  "koreaCheck": "2026-12-30T12:41:30.664Z",
  "koreaRegions": [
   "전남 전체",
@@ -27,7 +27,6 @@
   "신안군"
  ],
  "warnings": [
-  "순창군 교육지원청 강사·채용 확인 실패",
   "해남군 군청 고시공고 확인 실패"
  ],
  "regions": [
@@ -1584,6 +1583,45 @@
  },
  "items": [
   {
+   "key": "jbedu-jbgse:7032341",
+   "source": "gunsan_edu",
+   "title": "2027학년도 군산명화학교 방과후학교 개인위탁 외부강사 모집 공고(2차)",
+   "link": "https://office.jbedu.kr/jbgse/M01040301/view/7032341.do",
+   "town": "",
+   "firstSeen": "2026-12-30T14:02:36.757Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-30"
+  },
+  {
+   "key": "imsil-ofr:33731",
+   "source": "imsil_ofr",
+   "title": "2027년 임실군가족센터 강사 채용 수정 재공고",
+   "link": "https://eminwon.imsil.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=33731",
+   "town": "",
+   "firstSeen": "2026-12-30T14:02:36.757Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-30"
+  },
+  {
+   "key": "daangn:9onqfkn8cy24",
+   "source": "daangn_je",
+   "title": "피아노학원 강사 선생님",
+   "link": "https://jobs.daangn.com/job-posts/%ED%94%BC%EC%95%84%EB%85%B8%ED%95%99%EC%9B%90-%EA%B0%95%EC%82%AC-%EC%84%A0%EC%83%9D%EB%8B%98-9onqfkn8cy24",
+   "town": "",
+   "firstSeen": "2026-12-30T14:02:36.757Z",
+   "deadline": "2027-01-13",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-30"
+  },
+  {
    "key": "suncheon-ofr:65036",
    "source": "suncheon_ofr",
    "title": "2027년 청소년수련관 방과후아카데미 강사 모집 최종 합격자 공고",
@@ -1992,7 +2030,12 @@
    "title": "2027학년도 전주온샘유치원 특성화프로그램 외부강사 모집 (2차)",
    "link": "https://office.jbedu.kr/jeonjuedu/M01050901/view/7031798.do",
    "town": "",
-   "firstSeen": "2026-12-30T05:59:38.704Z"
+   "firstSeen": "2026-12-30T05:59:38.704Z",
+   "deadline": "2027-01-05",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-30"
   },
   {
    "key": "jbedu-jbjse:7032028",
@@ -2073,6 +2116,19 @@
    "posted": "2026-12-30"
   },
   {
+   "key": "iksan-ofr:78226",
+   "source": "iksan_ofr",
+   "title": "2027년 익산글로벌문화관 세계요리체험 교육강사 공개모집공고",
+   "link": "https://eminwon.iksan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=78226",
+   "town": "",
+   "firstSeen": "2026-12-29T17:07:15.008Z",
+   "deadline": null,
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-30"
+  },
+  {
    "key": "gimje-ofr:20624",
    "source": "gimje_ofr",
    "title": "2027년 김제시평생학습관 상반기 교육프로그램 강사 선발 공고",
@@ -2110,14 +2166,6 @@
    "deadlineChecked": true,
    "postedChecked": true,
    "posted": "2026-12-29"
-  },
-  {
-   "key": "iksan-ofr:78226",
-   "source": "iksan_ofr",
-   "title": "2027년 익산글로벌문화관 세계요리체험 교육강사 공개모집공고",
-   "link": "https://eminwon.iksan.go.kr/emwp/gov/mogaha/ntis/web/ofr/action/OfrAction.do?jndinm=OfrNotAncmtEJB&context=NTIS&homepage_pbs_yn=Y&subCheck=N&not_ancmt_se_code=01,02,03,04,05,06,07&title=%EA%B3%A0%EC%8B%9C%EA%B3%B5%EA%B3%A0&initValue=Y&countYn=Y&method=selectOfrNotAncmt&methodnm=selectOfrNotAncmtRegst&ofr_pageSize=10&not_ancmt_mgt_no=78226",
-   "town": "",
-   "firstSeen": "2026-12-29T17:07:15.008Z"
   },
   {
    "key": "namwon-ofr:65404",
