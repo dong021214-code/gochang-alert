@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-30T14:02:36.757Z",
+ "lastCheck": "2026-12-30T21:14:15.332Z",
  "koreaCheck": "2026-12-30T12:41:30.664Z",
  "koreaRegions": [
   "전남 전체",
@@ -1583,6 +1583,32 @@
  },
  "items": [
   {
+   "key": "daangn:udwhv3fm4g9b",
+   "source": "daangn_je",
+   "title": "늘푸른실버홈 소규모요양원에서 주야간 요보샘구인",
+   "link": "https://jobs.daangn.com/job-posts/%EB%8A%98%ED%91%B8%EB%A5%B8%EC%8B%A4%EB%B2%84%ED%99%88-%EC%86%8C%EA%B7%9C%EB%AA%A8%EC%9A%94%EC%96%91%EC%9B%90%EC%97%90%EC%84%9C-%EC%A3%BC%EC%95%BC%EA%B0%84-%EC%9A%94%EB%B3%B4%EC%83%98%EA%B5%AC%EC%9D%B8-udwhv3fm4g9b",
+   "town": "",
+   "firstSeen": "2026-12-30T21:14:15.332Z",
+   "deadline": "2027-01-23",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-31"
+  },
+  {
+   "key": "daangn:9onqfkn8cy24",
+   "source": "daangn_je",
+   "title": "피아노학원 강사 선생님",
+   "link": "https://jobs.daangn.com/job-posts/%ED%94%BC%EC%95%84%EB%85%B8%ED%95%99%EC%9B%90-%EA%B0%95%EC%82%AC-%EC%84%A0%EC%83%9D%EB%8B%98-9onqfkn8cy24",
+   "town": "",
+   "firstSeen": "2026-12-30T21:14:15.332Z",
+   "deadline": "2027-01-13",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-30"
+  },
+  {
    "key": "jbedu-jbgse:7032341",
    "source": "gunsan_edu",
    "title": "2027학년도 군산명화학교 방과후학교 개인위탁 외부강사 모집 공고(2차)",
@@ -1603,19 +1629,6 @@
    "town": "",
    "firstSeen": "2026-12-30T14:02:36.757Z",
    "deadline": null,
-   "closed": false,
-   "deadlineChecked": true,
-   "postedChecked": true,
-   "posted": "2026-12-30"
-  },
-  {
-   "key": "daangn:9onqfkn8cy24",
-   "source": "daangn_je",
-   "title": "피아노학원 강사 선생님",
-   "link": "https://jobs.daangn.com/job-posts/%ED%94%BC%EC%95%84%EB%85%B8%ED%95%99%EC%9B%90-%EA%B0%95%EC%82%AC-%EC%84%A0%EC%83%9D%EB%8B%98-9onqfkn8cy24",
-   "town": "",
-   "firstSeen": "2026-12-30T14:02:36.757Z",
-   "deadline": "2027-01-13",
    "closed": false,
    "deadlineChecked": true,
    "postedChecked": true,
@@ -2097,19 +2110,6 @@
    "town": "",
    "firstSeen": "2026-12-30T05:59:38.704Z",
    "deadline": null,
-   "closed": false,
-   "deadlineChecked": true,
-   "postedChecked": true,
-   "posted": "2026-12-30"
-  },
-  {
-   "key": "daangn:udwhv3fm4g9b",
-   "source": "daangn_je",
-   "title": "늘푸른실버홈 소규모요양원에서 주야간 요보샘구인",
-   "link": "https://jobs.daangn.com/job-posts/%EB%8A%98%ED%91%B8%EB%A5%B8%EC%8B%A4%EB%B2%84%ED%99%88-%EC%86%8C%EA%B7%9C%EB%AA%A8%EC%9A%94%EC%96%91%EC%9B%90%EC%97%90%EC%84%9C-%EC%A3%BC%EC%95%BC%EA%B0%84-%EC%9A%94%EB%B3%B4%EC%83%98%EA%B5%AC%EC%9D%B8-udwhv3fm4g9b",
-   "town": "",
-   "firstSeen": "2026-12-30T05:59:38.704Z",
-   "deadline": "2027-01-23",
    "closed": false,
    "deadlineChecked": true,
    "postedChecked": true,
