@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-31T14:18:36.800Z",
+ "lastCheck": "2026-12-31T21:19:59.007Z",
  "koreaCheck": "2026-12-31T12:41:21.240Z",
  "koreaRegions": [
   "전남 전체",
@@ -28,8 +28,15 @@
  ],
  "warnings": [
   "여수시 시청 고시공고 확인 실패",
-  "임실군 교육지원청 강사·채용 확인 실패",
-  "순창군 교육지원청 강사·채용 확인 실패"
+  "정읍시 시청 고시공고 확인 실패",
+  "군산시 시청 고시공고 확인 실패",
+  "익산시 시청 고시공고 확인 실패",
+  "김제시 시청 고시공고 확인 실패",
+  "완주군 군청 고시공고 확인 실패",
+  "진안군 교육지원청 강사·채용 확인 실패",
+  "무주군 군청 고시공고 확인 실패",
+  "장수군 군청 고시공고 확인 실패",
+  "임실군 군청 고시공고 확인 실패"
  ],
  "regions": [
   "고창군",
@@ -1585,6 +1592,19 @@
  },
  "items": [
   {
+   "key": "daangn:x1ni4q2xbxxf",
+   "source": "daangn_je",
+   "title": "(주)시니어브레인케어 4기모집",
+   "link": "https://jobs.daangn.com/job-posts/%EC%A3%BC-%EC%8B%9C%EB%8B%88%EC%96%B4%EB%B8%8C%EB%A0%88%EC%9D%B8%EC%BC%80%EC%96%B4-4%EA%B8%B0%EB%AA%A8%EC%A7%91-x1ni4q2xbxxf",
+   "town": "연지동",
+   "firstSeen": "2026-12-31T21:19:59.007Z",
+   "deadline": "2027-01-21",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-31"
+  },
+  {
    "key": "gimje-ofr:20639",
    "source": "gimje_ofr",
    "title": "2027년 금구면 주민자치센터 프로그램 강사 모집",
@@ -1592,19 +1612,6 @@
    "town": "금구면",
    "firstSeen": "2026-12-31T14:18:36.800Z",
    "deadline": "2027-01-06",
-   "closed": false,
-   "deadlineChecked": true,
-   "postedChecked": true,
-   "posted": "2026-12-31"
-  },
-  {
-   "key": "daangn:x1ni4q2xbxxf",
-   "source": "daangn_je",
-   "title": "(주)시니어브레인케어 4기모집",
-   "link": "https://jobs.daangn.com/job-posts/%EC%A3%BC-%EC%8B%9C%EB%8B%88%EC%96%B4%EB%B8%8C%EB%A0%88%EC%9D%B8%EC%BC%80%EC%96%B4-4%EA%B8%B0%EB%AA%A8%EC%A7%91-x1ni4q2xbxxf",
-   "town": "연지동",
-   "firstSeen": "2026-12-31T14:18:36.800Z",
-   "deadline": "2027-01-21",
    "closed": false,
    "deadlineChecked": true,
    "postedChecked": true,
@@ -1967,7 +1974,7 @@
    "title": "피아노학원 강사 선생님",
    "link": "https://jobs.daangn.com/job-posts/%ED%94%BC%EC%95%84%EB%85%B8%ED%95%99%EC%9B%90-%EA%B0%95%EC%82%AC-%EC%84%A0%EC%83%9D%EB%8B%98-9onqfkn8cy24",
    "town": "",
-   "firstSeen": "2026-12-31T14:18:36.800Z",
+   "firstSeen": "2026-12-31T21:19:59.007Z",
    "deadline": "2027-01-13",
    "closed": false,
    "deadlineChecked": true,
