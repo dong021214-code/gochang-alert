@@ -1,5 +1,5 @@
 {
- "lastCheck": "2026-12-30T21:14:15.332Z",
+ "lastCheck": "2026-12-31T06:01:09.533Z",
  "koreaCheck": "2026-12-30T12:41:30.664Z",
  "koreaRegions": [
   "전남 전체",
@@ -27,7 +27,15 @@
   "신안군"
  ],
  "warnings": [
-  "해남군 군청 고시공고 확인 실패"
+  "해남군 군청 고시공고 확인 실패",
+  "정읍시 시청 고시공고 확인 실패",
+  "군산시 시청 고시공고 확인 실패",
+  "익산시 시청 고시공고 확인 실패",
+  "김제시 시청 고시공고 확인 실패",
+  "완주군 군청 고시공고 확인 실패",
+  "무주군 군청 고시공고 확인 실패",
+  "장수군 군청 고시공고 확인 실패",
+  "임실군 군청 고시공고 확인 실패"
  ],
  "regions": [
   "고창군",
@@ -1583,6 +1591,45 @@
  },
  "items": [
   {
+   "key": "jbedu-jbwje:7033045",
+   "source": "wanju_edu",
+   "title": "2027학년도 구이초병설유치원 방과후과정 특성화 프로그램 위탁 외부강사 모집 공고",
+   "link": "https://office.jbedu.kr/jbwje/M01040601/view/7033045.do",
+   "town": "구이면",
+   "firstSeen": "2026-12-31T06:01:09.533Z",
+   "deadline": "2027-01-08",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-31"
+  },
+  {
+   "key": "jbedu-jbise:7032975",
+   "source": "iksan_edu",
+   "title": "익산외국어교육센터 전일제 강사(영어) 채용 공고",
+   "link": "https://office.jbedu.kr/jbise/M01040201/view/7032975.do",
+   "town": "",
+   "firstSeen": "2026-12-31T06:01:09.533Z",
+   "deadline": "2027-01-11",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-31"
+  },
+  {
+   "key": "jbedu-jbise:7032526",
+   "source": "iksan_edu",
+   "title": "2027학년도 이리성심유치원 방과후과정강사(시기간제 보조) 채용 공고",
+   "link": "https://office.jbedu.kr/jbise/M01040201/view/7032526.do",
+   "town": "",
+   "firstSeen": "2026-12-31T06:01:09.533Z",
+   "deadline": "2027-01-15",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "posted": "2026-12-31"
+  },
+  {
    "key": "daangn:udwhv3fm4g9b",
    "source": "daangn_je",
    "title": "늘푸른실버홈 소규모요양원에서 주야간 요보샘구인",
@@ -1601,7 +1648,7 @@
    "title": "피아노학원 강사 선생님",
    "link": "https://jobs.daangn.com/job-posts/%ED%94%BC%EC%95%84%EB%85%B8%ED%95%99%EC%9B%90-%EA%B0%95%EC%82%AC-%EC%84%A0%EC%83%9D%EB%8B%98-9onqfkn8cy24",
    "town": "",
-   "firstSeen": "2026-12-30T21:14:15.332Z",
+   "firstSeen": "2026-12-31T06:01:09.533Z",
    "deadline": "2027-01-13",
    "closed": false,
    "deadlineChecked": true,
