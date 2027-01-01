@@ -1,5 +1,5 @@
 {
- "lastCheck": "2027-01-01T17:16:34.355Z",
+ "lastCheck": "2027-01-01T23:29:15.827Z",
  "koreaCheck": "2027-01-01T12:41:27.542Z",
  "koreaRegions": [
   "전남 전체",
@@ -27,7 +27,16 @@
   "신안군"
  ],
  "warnings": [
-  "여수시 시청 고시공고 확인 실패"
+  "여수시 시청 고시공고 확인 실패",
+  "정읍시 시청 고시공고 확인 실패",
+  "군산시 시청 고시공고 확인 실패",
+  "익산시 시청 고시공고 확인 실패",
+  "김제시 시청 고시공고 확인 실패",
+  "완주군 군청 고시공고 확인 실패",
+  "무주군 군청 고시공고 확인 실패",
+  "무주군 교육지원청 강사·채용 확인 실패",
+  "장수군 군청 고시공고 확인 실패",
+  "임실군 군청 고시공고 확인 실패"
  ],
  "regions": [
   "고창군",
@@ -1576,18 +1585,11 @@
    "jbedu-gce:6444023",
    "jbedu-gce:6441909",
    "jbedu-jbjue:6631738",
-   "jbedu-jbnwe:6795849"
+   "jbedu-jbnwe:6795849",
+   "jbedu-gce:6934303"
   ]
  },
  "items": [
-  {
-   "key": "jbedu-gce:6934303",
-   "source": "gochang_edu",
-   "title": "2026학년도 고창북중학교 방과후학교(축구2명) 외부강사 채용 계획 공고",
-   "link": "https://office.jbedu.kr/gce/MABBDAEAC/view/6934303.do",
-   "town": "",
-   "firstSeen": "2027-01-01T17:16:34.355Z"
-  },
   {
    "key": "jbedu-gce:6870805",
    "source": "gochang_edu",
@@ -1979,7 +1981,7 @@
    "title": "피아노학원 강사 선생님",
    "link": "https://jobs.daangn.com/job-posts/%ED%94%BC%EC%95%84%EB%85%B8%ED%95%99%EC%9B%90-%EA%B0%95%EC%82%AC-%EC%84%A0%EC%83%9D%EB%8B%98-9onqfkn8cy24",
    "town": "",
-   "firstSeen": "2027-01-01T17:16:34.355Z",
+   "firstSeen": "2027-01-01T23:29:15.827Z",
    "deadline": "2027-01-13",
    "closed": false,
    "deadlineChecked": true,
