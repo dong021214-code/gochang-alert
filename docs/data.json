@@ -1,6 +1,6 @@
 {
  "lastCheck": "2027-01-02T05:52:57.296Z",
- "koreaCheck": "2027-01-01T12:41:27.542Z",
+ "koreaCheck": "2027-01-02T10:01:46.932Z",
  "koreaRegions": [
   "전남 전체",
   "목포시",
@@ -27,8 +27,8 @@
   "신안군"
  ],
  "warnings": [
-  "여수시 시청 고시공고 확인 실패",
-  "고창군 교육지원청 강사·채용 확인 실패"
+  "고창군 교육지원청 강사·채용 확인 실패",
+  "광양시 시청 고시공고 확인 실패"
  ],
  "regions": [
   "고창군",
@@ -1574,6 +1574,19 @@
   ]
  },
  "items": [
+  {
+   "key": "jge-main:5206658",
+   "title": "전남체육고등학교 학교운동부지도강사(펜싱) 채용 공고",
+   "link": "https://www.jge.go.kr/jgemain/na/ntt/selectNttInfo.do?mi=2102&bbsId=1103&nttSn=5206658",
+   "posted": "2027-01-02",
+   "deadline": "2027-01-06",
+   "closed": false,
+   "deadlineChecked": true,
+   "postedChecked": true,
+   "source": "jeonnam_school",
+   "town": "",
+   "firstSeen": "2027-01-02T10:01:46.932Z"
+  },
   {
    "key": "daangn:x1ni4q2xbxxf",
    "source": "daangn_je",
